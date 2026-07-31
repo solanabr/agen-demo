@@ -18,6 +18,7 @@ import type {
   PolicyAccount,
   ReputationAccount,
 } from "../lib/types";
+import { ECOSYSTEM_SNAPSHOT, SNAPSHOT_GENERATED_AT } from "../lib/snapshot";
 
 const POLL_MS = 30_000;
 
@@ -43,12 +44,16 @@ const EMPTY: EcosystemData = {
   campaignsAvailable: false,
 };
 
-/** Single program-wide 30s poll powering every Explorer screen. */
+/** Single program-wide 30s poll powering every Explorer screen. Seeded with a
+ * baked snapshot of the seeded devnet so first paint is instantly alive, then
+ * replaced the moment live RPC returns real (non-empty) data. */
 export function useEcosystem() {
   const program = useReadOnlyProgram();
-  const [data, setData] = useState<EcosystemData>(EMPTY);
-  const [loading, setLoading] = useState(true);
+  const [data, setData] = useState<EcosystemData>(ECOSYSTEM_SNAPSHOT ?? EMPTY);
+  const [loading, setLoading] = useState(ECOSYSTEM_SNAPSHOT === null);
+  const [fromSnapshot, setFromSnapshot] = useState(ECOSYSTEM_SNAPSHOT !== null);
   const inFlight = useRef(false);
+  const hydrated = useRef(false);
 
   const refresh = useCallback(async () => {
     // Skip if a previous (possibly slow) refresh is still running so a stalled
@@ -70,7 +75,7 @@ export function useEcosystem() {
         fetchAllClips(program),
         fetchAllCosigners(program),
       ]);
-      setData({
+      const next: EcosystemData = {
         treasuries: treasuries.map((a) => ({
           pubkey: a.publicKey,
           account: a.account as unknown as TreasuryAccount,
@@ -91,7 +96,21 @@ export function useEcosystem() {
         clips,
         cosigners,
         campaignsAvailable,
-      });
+      };
+      // Don't overwrite the alive-looking snapshot with an empty result (RPC
+      // unreachable / cold cluster). Once we've seen real data, trust every
+      // later result — including a legitimately empty one.
+      const isEmpty =
+        next.treasuries.length === 0 &&
+        next.compartments.length === 0 &&
+        next.reputations.length === 0 &&
+        next.campaigns.length === 0 &&
+        next.cosigners.length === 0;
+      if (!isEmpty || hydrated.current) {
+        hydrated.current = true;
+        setData(next);
+        setFromSnapshot(false);
+      }
     } catch (e) {
       // devnet RPC hiccup — keep last good data, next tick retries. debug (not
       // error): quiet in normal use, but still surfaced with verbose logging —
@@ -105,7 +124,13 @@ export function useEcosystem() {
 
   usePolling(refresh, POLL_MS);
 
-  return { data, loading, refresh };
+  return {
+    data,
+    loading,
+    refresh,
+    fromSnapshot,
+    generatedAt: SNAPSHOT_GENERATED_AT,
+  };
 }
 
 export interface EcosystemTotals {

@@ -79,6 +79,18 @@ export function formatTimestamp(unixSecs: number | BN): string {
   return new Date(n * 1000).toLocaleString();
 }
 
+export function relativeTime(iso: string): string {
+  const then = new Date(iso).getTime();
+  if (Number.isNaN(then)) return "recently";
+  const secs = Math.max(0, Math.round((Date.now() - then) / 1000));
+  if (secs < 60) return "just now";
+  const mins = Math.round(secs / 60);
+  if (mins < 60) return `${mins}m ago`;
+  const hours = Math.round(mins / 60);
+  if (hours < 24) return `${hours}h ago`;
+  return `${Math.round(hours / 24)}d ago`;
+}
+
 const ANCHOR_ERROR_RE =
   /Error Code: (\w+)\. Error Number: (\d+)\. Error Message: ([^.]+)\./;
 const CUSTOM_ERROR_RE = /custom program error: (0x[0-9a-fA-F]+)/;

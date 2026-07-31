@@ -1,6 +1,5 @@
 import { Suspense, lazy, useState } from "react";
 import { MintProvider } from "./context/MintContext";
-import { WalletBar } from "./components/WalletBar";
 import { ExplorerApp } from "./explorer/ExplorerApp";
 import { PROGRAM_ID, explorerAddr } from "./lib/constants";
 import { Addr } from "./components/Addr";
@@ -9,6 +8,11 @@ import { Addr } from "./components/Addr";
 // Studio drags in the wallet-adapter signing surface, so it benefits most.
 const StudioApp = lazy(() =>
   import("./studio/StudioApp").then((m) => ({ default: m.StudioApp })),
+);
+// WalletBar pulls the wallet-adapter-react-ui button/modal — keep it out of the
+// landing chunk since the Explore landing view needs no wallet.
+const WalletBar = lazy(() =>
+  import("./components/WalletBar").then((m) => ({ default: m.WalletBar })),
 );
 const GuideApp = lazy(() =>
   import("./guide/GuideApp").then((m) => ({ default: m.GuideApp })),
@@ -88,7 +92,9 @@ function App() {
             }}
           >
             <ModeToggle mode={mode} onChange={setMode} />
-            <WalletBar />
+            <Suspense fallback={<WalletBarFallback />}>
+              <WalletBar />
+            </Suspense>
           </div>
         </header>
 
@@ -102,6 +108,23 @@ function App() {
         )}
       </div>
     </MintProvider>
+  );
+}
+
+function WalletBarFallback() {
+  // Reserve the WalletMultiButton's footprint so the header doesn't jump when
+  // the lazy wallet chunk resolves.
+  return (
+    <div
+      aria-hidden
+      style={{
+        height: 36,
+        width: 148,
+        borderRadius: 8,
+        background: "var(--surface)",
+        border: "1px solid var(--hairline)",
+      }}
+    />
   );
 }
 

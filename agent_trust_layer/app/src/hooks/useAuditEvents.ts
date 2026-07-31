@@ -6,6 +6,7 @@ import type BN from "bn.js";
 import { useReadOnlyProgram } from "./useProgram";
 import { IDL } from "../lib/idl";
 import { PROGRAM_ID } from "../lib/constants";
+import { AUDIT_SNAPSHOT } from "../lib/snapshot";
 
 export interface AuditEntry {
   sig: string;
@@ -33,6 +34,15 @@ const cache: {
   live: boolean;
   inflight: Promise<void> | null;
 } = { events: [], seen: new Set(), head: null, live: false, inflight: null };
+
+// Pre-seed from the baked snapshot so the activity feed is populated on first
+// paint. `head` = newest snapshot signature, so the first live refresh only
+// pulls signatures newer than the snapshot.
+if (AUDIT_SNAPSHOT && AUDIT_SNAPSHOT.events.length > 0) {
+  cache.events = AUDIT_SNAPSHOT.events;
+  for (const e of AUDIT_SNAPSHOT.events) cache.seen.add(e.sig);
+  cache.head = AUDIT_SNAPSHOT.head;
+}
 
 const listeners = new Set<() => void>();
 
@@ -100,7 +110,8 @@ async function ingest(
     const logs = txs[i]?.meta?.logMessages;
     if (!logs || cache.seen.has(s.signature)) return;
     for (const evt of parser.parseLogs(logs)) {
-      if (evt.name !== "auditEvent") continue;
+      // IDL declares "AuditEvent"; older IDLs surfaced it camelCased.
+      if (evt.name.toLowerCase() !== "auditevent") continue;
       fresh.push(eventFromData(s.signature, evt.data as AuditData));
       cache.seen.add(s.signature);
     }
@@ -161,7 +172,7 @@ export function useAuditEvents(agentFilter?: string) {
 
   useEffect(() => {
     const id = program.addEventListener(
-      "auditEvent",
+      "AuditEvent" as Parameters<typeof program.addEventListener>[0],
       (event, _slot, signature) => {
         cache.live = true;
         if (cache.seen.has(signature)) {

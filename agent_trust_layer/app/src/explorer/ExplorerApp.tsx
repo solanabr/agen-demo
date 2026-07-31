@@ -14,7 +14,7 @@ type Screen =
   | { name: "cosigners" };
 
 export function ExplorerApp() {
-  const { data, loading, refresh } = useEcosystem();
+  const { data, loading, refresh, fromSnapshot, generatedAt } = useEcosystem();
   const [screen, setScreen] = useState<Screen>({ name: "overview" });
 
   const selected =
@@ -56,7 +56,12 @@ export function ExplorerApp() {
     <div>
       {nav}
       {screen.name === "overview" && (
-        <EcosystemStats data={data} loading={loading} />
+        <EcosystemStats
+          data={data}
+          loading={loading}
+          fromSnapshot={fromSnapshot}
+          generatedAt={generatedAt}
+        />
       )}
       {screen.name === "campaigns" && (
         <CampaignList

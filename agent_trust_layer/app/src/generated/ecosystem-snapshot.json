@@ -1,0 +1,1646 @@
+{
+  "generatedAt": "2026-07-31T19:49:23.329Z",
+  "campaignsAvailable": true,
+  "headSignature": "5iRr1BdKm4SniqZ3RTVAkrtLspRBEWZyuoEMMiEj45WpiZTFaaSaE8StjP1KheDc3aDoH82TRTvQwkBiRcW7Qoy2",
+  "treasuries": [
+    {
+      "pubkey": "34vV7wTxHMMtw2u2KLjiqstwwASBkKKPHuAy5cqXed9N",
+      "account": {
+        "authority": "56gCrwF9aHYmTinLJQG6VWfTUYzAuc1CF6wh2YPkaNkg",
+        "mint": "n2TaMtQvEAA6irTSP3FBn2VvkuhisgxVYEDHf7VxXXt",
+        "totalDeposited": "4000000000",
+        "totalAllocated": "900000000",
+        "compartmentCount": 3,
+        "bump": 255,
+        "reserved": [
+          0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+          0, 0, 0, 0, 0, 0, 0, 0, 0
+        ]
+      }
+    },
+    {
+      "pubkey": "39m7aGEQNecGf4CpcBkn11k4eaxR22Yqv3DYpkjoYHvQ",
+      "account": {
+        "authority": "9BCsA3gRXEftWBiCMtDxRYsJo4JaPfG2rTG3zyx1ubHD",
+        "mint": "n2TaMtQvEAA6irTSP3FBn2VvkuhisgxVYEDHf7VxXXt",
+        "totalDeposited": "4000000000",
+        "totalAllocated": "900000000",
+        "compartmentCount": 3,
+        "bump": 254,
+        "reserved": [
+          0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+          0, 0, 0, 0, 0, 0, 0, 0, 0
+        ]
+      }
+    },
+    {
+      "pubkey": "3cWrVT7XCzXt3VqpybS5nBA3qdnfqJcb1qbM5MRwJpCp",
+      "account": {
+        "authority": "6VUA6Emk7bG2M7iWZmMZ6UVQP6eMPFwGfaKLWyxYT9rr",
+        "mint": "n2TaMtQvEAA6irTSP3FBn2VvkuhisgxVYEDHf7VxXXt",
+        "totalDeposited": "16000000000",
+        "totalAllocated": "900000000",
+        "compartmentCount": 3,
+        "bump": 253,
+        "reserved": [
+          0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+          0, 0, 0, 0, 0, 0, 0, 0, 0
+        ]
+      }
+    },
+    {
+      "pubkey": "5QcaYasaGd2DutWrF5oMrCCSEx3JHUZYMyoewHUWBgyF",
+      "account": {
+        "authority": "43wofqmZ3SEhykc5yPorNCKhHZLPYX1djqPbECEj5FSa",
+        "mint": "697bthmuJ4MN6XaHsCqXHyx5P99Yf8cTeD4ZC5rVaAUo",
+        "totalDeposited": "5000000000",
+        "totalAllocated": "500000000",
+        "compartmentCount": 1,
+        "bump": 255,
+        "reserved": [
+          0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+          0, 0, 0, 0, 0, 0, 0, 0, 0
+        ]
+      }
+    },
+    {
+      "pubkey": "9GjBPSFnCYMr3HWarQxnGbJXdzjxkGFmKPkA2KwwZHpK",
+      "account": {
+        "authority": "2MTrR79Xxj7nEzsc8D1ENA17nd9Bw838YnhH2aouQsFG",
+        "mint": "n2TaMtQvEAA6irTSP3FBn2VvkuhisgxVYEDHf7VxXXt",
+        "totalDeposited": "4000000000",
+        "totalAllocated": "900000000",
+        "compartmentCount": 3,
+        "bump": 252,
+        "reserved": [
+          0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+          0, 0, 0, 0, 0, 0, 0, 0, 0
+        ]
+      }
+    },
+    {
+      "pubkey": "AXzHpSEMwTBzGHK1BKAP1UPQxFqnFswBmek2Xt4KinaB",
+      "account": {
+        "authority": "2oFQM3U7FECT7o7vYrzLtRriAL9XTvvFtfXvbi3mq2jT",
+        "mint": "n2TaMtQvEAA6irTSP3FBn2VvkuhisgxVYEDHf7VxXXt",
+        "totalDeposited": "16000000000",
+        "totalAllocated": "900000000",
+        "compartmentCount": 3,
+        "bump": 253,
+        "reserved": [
+          0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+          0, 0, 0, 0, 0, 0, 0, 0, 0
+        ]
+      }
+    },
+    {
+      "pubkey": "HyTVsc2357cY7kwsgWR49Z4kTd6m7yNY81jX1HMwrkKx",
+      "account": {
+        "authority": "3pBAQzmZhUCFPZ5dLsQSkYw3vcb7vMCEEm82aQCzWjZB",
+        "mint": "n2TaMtQvEAA6irTSP3FBn2VvkuhisgxVYEDHf7VxXXt",
+        "totalDeposited": "16000000000",
+        "totalAllocated": "900000000",
+        "compartmentCount": 3,
+        "bump": 253,
+        "reserved": [
+          0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+          0, 0, 0, 0, 0, 0, 0, 0, 0
+        ]
+      }
+    }
+  ],
+  "compartments": [
+    {
+      "pubkey": "34mpnRfLiLo5Vt7bHwced92vM45avL32JAHCjzYt8g8v",
+      "account": {
+        "treasury": "3cWrVT7XCzXt3VqpybS5nBA3qdnfqJcb1qbM5MRwJpCp",
+        "agentAuthority": "9aPmS78HPXK8zKdRcZooHAK6t7qxLa4KGrA1fw69XRmf",
+        "mint": "n2TaMtQvEAA6irTSP3FBn2VvkuhisgxVYEDHf7VxXXt",
+        "totalFunded": "300000000",
+        "createdAt": "1785526596",
+        "bump": 255,
+        "reserved": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]
+      }
+    },
+    {
+      "pubkey": "3W5DmFJRPXtddL3arRNRuGJb3yTqamentj2LaAjyahTd",
+      "account": {
+        "treasury": "9GjBPSFnCYMr3HWarQxnGbJXdzjxkGFmKPkA2KwwZHpK",
+        "agentAuthority": "zX4PqnhCovcjLaDEVSuAPVjkQwjxyNkK55ja47oPz27",
+        "mint": "n2TaMtQvEAA6irTSP3FBn2VvkuhisgxVYEDHf7VxXXt",
+        "totalFunded": "300000000",
+        "createdAt": "1785526619",
+        "bump": 255,
+        "reserved": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]
+      }
+    },
+    {
+      "pubkey": "6BJoiHpo2kf1nEKs8HocRpiaFCEXxvgsnbk2w3gkmXsR",
+      "account": {
+        "treasury": "34vV7wTxHMMtw2u2KLjiqstwwASBkKKPHuAy5cqXed9N",
+        "agentAuthority": "DnTMu3Zhjvxagzoz1RQJazPzoqeb4ShL6jUzWKbJ4esy",
+        "mint": "n2TaMtQvEAA6irTSP3FBn2VvkuhisgxVYEDHf7VxXXt",
+        "totalFunded": "300000000",
+        "createdAt": "1785526674",
+        "bump": 255,
+        "reserved": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]
+      }
+    },
+    {
+      "pubkey": "6P4smkT4KNHJpoXQi9tsX4wUUz6vEojxigdUqXcq1Ds6",
+      "account": {
+        "treasury": "39m7aGEQNecGf4CpcBkn11k4eaxR22Yqv3DYpkjoYHvQ",
+        "agentAuthority": "C4QBTzHJR2e1oYSegMKuRdg5B5pV4JnQ554PFfQ3kNEa",
+        "mint": "n2TaMtQvEAA6irTSP3FBn2VvkuhisgxVYEDHf7VxXXt",
+        "totalFunded": "300000000",
+        "createdAt": "1785526651",
+        "bump": 254,
+        "reserved": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]
+      }
+    },
+    {
+      "pubkey": "6PuT47sHCVuv7cUmkgB4M1h8ZJXKJ6HsK9te5uJiVTET",
+      "account": {
+        "treasury": "34vV7wTxHMMtw2u2KLjiqstwwASBkKKPHuAy5cqXed9N",
+        "agentAuthority": "6oAhPjGHRPFiKsa7LtdWfh2VGpq23RyHzGyr42pHUVsd",
+        "mint": "n2TaMtQvEAA6irTSP3FBn2VvkuhisgxVYEDHf7VxXXt",
+        "totalFunded": "300000000",
+        "createdAt": "1785526669",
+        "bump": 254,
+        "reserved": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]
+      }
+    },
+    {
+      "pubkey": "6WgdvqeHgMKmyfhMpN7JaN4xDNG7ic2jynsMtoErt8JT",
+      "account": {
+        "treasury": "3cWrVT7XCzXt3VqpybS5nBA3qdnfqJcb1qbM5MRwJpCp",
+        "agentAuthority": "6AVfYtPXAdLNP6AvM39fsbu1Cj6Grqnf8conS8jdVk3",
+        "mint": "n2TaMtQvEAA6irTSP3FBn2VvkuhisgxVYEDHf7VxXXt",
+        "totalFunded": "300000000",
+        "createdAt": "1785476043",
+        "bump": 252,
+        "reserved": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]
+      }
+    },
+    {
+      "pubkey": "6YfrQHFsEjKRiMd6FLf8MRZqQrYqEGTYW3o8WHDG1KzT",
+      "account": {
+        "treasury": "HyTVsc2357cY7kwsgWR49Z4kTd6m7yNY81jX1HMwrkKx",
+        "agentAuthority": "FYGcsBj1KQkVWXr41BB878ruZxvFfD83sshxtzKpVRDW",
+        "mint": "n2TaMtQvEAA6irTSP3FBn2VvkuhisgxVYEDHf7VxXXt",
+        "totalFunded": "300000000",
+        "createdAt": "1785476028",
+        "bump": 255,
+        "reserved": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]
+      }
+    },
+    {
+      "pubkey": "6cAb9r8Go2G7CzvkWPTnc37FB7zVqYsHP2BtNeNuw8ju",
+      "account": {
+        "treasury": "HyTVsc2357cY7kwsgWR49Z4kTd6m7yNY81jX1HMwrkKx",
+        "agentAuthority": "D7Cf4TF7tV1FNkgmpGiTG7vvLRigNaomdK31FNPphL3u",
+        "mint": "n2TaMtQvEAA6irTSP3FBn2VvkuhisgxVYEDHf7VxXXt",
+        "totalFunded": "300000000",
+        "createdAt": "1785476023",
+        "bump": 255,
+        "reserved": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]
+      }
+    },
+    {
+      "pubkey": "7eH34NCD1JRT7hCx9am27RFmDfpHjRL5UngAhiWoxcWM",
+      "account": {
+        "treasury": "AXzHpSEMwTBzGHK1BKAP1UPQxFqnFswBmek2Xt4KinaB",
+        "agentAuthority": "53MYSAKf445bZhSCDCDawTWhQA39nrJN1RDu2fCwTdPz",
+        "mint": "n2TaMtQvEAA6irTSP3FBn2VvkuhisgxVYEDHf7VxXXt",
+        "totalFunded": "300000000",
+        "createdAt": "1785526606",
+        "bump": 255,
+        "reserved": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]
+      }
+    },
+    {
+      "pubkey": "7kpwr8z5mTxUmmGfmXxmpZsypDwQTBXbFtRB7gcxohDi",
+      "account": {
+        "treasury": "9GjBPSFnCYMr3HWarQxnGbJXdzjxkGFmKPkA2KwwZHpK",
+        "agentAuthority": "2WM9EeVfwmAggA42BS4SbvLdzqrAo4PUkaKW6kuhd7se",
+        "mint": "n2TaMtQvEAA6irTSP3FBn2VvkuhisgxVYEDHf7VxXXt",
+        "totalFunded": "300000000",
+        "createdAt": "1785526624",
+        "bump": 255,
+        "reserved": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]
+      }
+    },
+    {
+      "pubkey": "7yQDUAWAbUWqTohBerBLZuPUAyyi1noSW4dcf3vgf8zC",
+      "account": {
+        "treasury": "5QcaYasaGd2DutWrF5oMrCCSEx3JHUZYMyoewHUWBgyF",
+        "agentAuthority": "BcFXkm9eWbp6U3tyrsvGFZLgZkdJbuDndp1fc1GrhcCN",
+        "mint": "697bthmuJ4MN6XaHsCqXHyx5P99Yf8cTeD4ZC5rVaAUo",
+        "totalFunded": "500000000",
+        "createdAt": "1785458543",
+        "bump": 254,
+        "reserved": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]
+      }
+    },
+    {
+      "pubkey": "BeP1yKizw9Z3d7hs5brWmNbGceNpcZ7qg4VEpRL43XN9",
+      "account": {
+        "treasury": "9GjBPSFnCYMr3HWarQxnGbJXdzjxkGFmKPkA2KwwZHpK",
+        "agentAuthority": "Cuw9F93DVo6XdVcRnVMLGAj3JrZGyxFG5uiSTDEPQMPH",
+        "mint": "n2TaMtQvEAA6irTSP3FBn2VvkuhisgxVYEDHf7VxXXt",
+        "totalFunded": "300000000",
+        "createdAt": "1785526628",
+        "bump": 255,
+        "reserved": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]
+      }
+    },
+    {
+      "pubkey": "EVdH2E1hvAYZWuU43xaSuEFcc46i7mAtUaDkuUw9snJW",
+      "account": {
+        "treasury": "39m7aGEQNecGf4CpcBkn11k4eaxR22Yqv3DYpkjoYHvQ",
+        "agentAuthority": "61wNozrfStm522Le8uGHJFEYfDHmg6cvfC6qVgaxCN4L",
+        "mint": "n2TaMtQvEAA6irTSP3FBn2VvkuhisgxVYEDHf7VxXXt",
+        "totalFunded": "300000000",
+        "createdAt": "1785526642",
+        "bump": 254,
+        "reserved": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]
+      }
+    },
+    {
+      "pubkey": "Fa1x3TpkCSZZLSbQTrBkDUnRRzve3nt5ckPise6ArTDC",
+      "account": {
+        "treasury": "HyTVsc2357cY7kwsgWR49Z4kTd6m7yNY81jX1HMwrkKx",
+        "agentAuthority": "DqiNWc6TqLYut6oWiJoRtXYGyWCLgEPFmYZX5Wz7CxM3",
+        "mint": "n2TaMtQvEAA6irTSP3FBn2VvkuhisgxVYEDHf7VxXXt",
+        "totalFunded": "300000000",
+        "createdAt": "1785526586",
+        "bump": 255,
+        "reserved": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]
+      }
+    },
+    {
+      "pubkey": "FzWYoKsLfPDQnDD51Yx7QSNcer6WqFDAcgTtr84Nn8qs",
+      "account": {
+        "treasury": "3cWrVT7XCzXt3VqpybS5nBA3qdnfqJcb1qbM5MRwJpCp",
+        "agentAuthority": "DPJrJP35gVVVueVebbG71m4VsA1TtUACNDVMb7s6zukk",
+        "mint": "n2TaMtQvEAA6irTSP3FBn2VvkuhisgxVYEDHf7VxXXt",
+        "totalFunded": "300000000",
+        "createdAt": "1785476039",
+        "bump": 255,
+        "reserved": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]
+      }
+    },
+    {
+      "pubkey": "GWh2ob4gWQsqv82gTYrFvq3a3KN4xBJRCvSNhbuMYcBb",
+      "account": {
+        "treasury": "34vV7wTxHMMtw2u2KLjiqstwwASBkKKPHuAy5cqXed9N",
+        "agentAuthority": "HqSbZLJPjd6NxhG1qtxd9PT6mX7B4PZTuBnyKuEAkmCV",
+        "mint": "n2TaMtQvEAA6irTSP3FBn2VvkuhisgxVYEDHf7VxXXt",
+        "totalFunded": "300000000",
+        "createdAt": "1785526664",
+        "bump": 255,
+        "reserved": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]
+      }
+    },
+    {
+      "pubkey": "HWFRZ4syUWGkLG2WK47tKybbt8w4nFuVAJfzbk2VTZSH",
+      "account": {
+        "treasury": "39m7aGEQNecGf4CpcBkn11k4eaxR22Yqv3DYpkjoYHvQ",
+        "agentAuthority": "CjrpuKA5wnCA9Tt2aKxJwxKj1bAG6P2mZVtCF3hSdi9q",
+        "mint": "n2TaMtQvEAA6irTSP3FBn2VvkuhisgxVYEDHf7VxXXt",
+        "totalFunded": "300000000",
+        "createdAt": "1785526646",
+        "bump": 255,
+        "reserved": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]
+      }
+    },
+    {
+      "pubkey": "HcgiDLZkKoVnA4E2NKXVasy4jiQGtwwRLAnJh2MMNvHj",
+      "account": {
+        "treasury": "AXzHpSEMwTBzGHK1BKAP1UPQxFqnFswBmek2Xt4KinaB",
+        "agentAuthority": "BkLuUXtoDqCz4Cfv9YxK5v1yZCzzDZSFg3tJ7xs5RKFu",
+        "mint": "n2TaMtQvEAA6irTSP3FBn2VvkuhisgxVYEDHf7VxXXt",
+        "totalFunded": "300000000",
+        "createdAt": "1785476054",
+        "bump": 255,
+        "reserved": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]
+      }
+    },
+    {
+      "pubkey": "HdfiHqPAksbmJXQmoE6evfcMeecb3ZL2xHpikWPcvweV",
+      "account": {
+        "treasury": "AXzHpSEMwTBzGHK1BKAP1UPQxFqnFswBmek2Xt4KinaB",
+        "agentAuthority": "8ffzEQsDa74VR1oLLa2MJdAQRegFSvvLuSZmSFoRXe7",
+        "mint": "n2TaMtQvEAA6irTSP3FBn2VvkuhisgxVYEDHf7VxXXt",
+        "totalFunded": "300000000",
+        "createdAt": "1785476058",
+        "bump": 255,
+        "reserved": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]
+      }
+    }
+  ],
+  "reputations": [
+    {
+      "pubkey": "2V9J3nvW92eRBeBebUkAehjoYnxZR8iabpd6aZZ9rm86",
+      "account": {
+        "agentAuthority": "FYGcsBj1KQkVWXr41BB878ruZxvFfD83sshxtzKpVRDW",
+        "totalSettled": "252000000",
+        "spendCount": "22",
+        "violationsBlocked": "7",
+        "firstSeen": "1785476026",
+        "lastActivity": "1785526912",
+        "schemaVersion": 1,
+        "bump": 254,
+        "reserved": [
+          0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+          0, 0, 0, 0, 0, 0, 0, 0, 0
+        ]
+      }
+    },
+    {
+      "pubkey": "44XSbpRo4fFZdB8eEFKZVqwhRH4G53YkKP1j2oaJrKWa",
+      "account": {
+        "agentAuthority": "DnTMu3Zhjvxagzoz1RQJazPzoqeb4ShL6jUzWKbJ4esy",
+        "totalSettled": "44000000",
+        "spendCount": "3",
+        "violationsBlocked": "1",
+        "firstSeen": "1785526671",
+        "lastActivity": "1785527131",
+        "schemaVersion": 1,
+        "bump": 254,
+        "reserved": [
+          0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+          0, 0, 0, 0, 0, 0, 0, 0, 0
+        ]
+      }
+    },
+    {
+      "pubkey": "4ZALofFKKox1FcRLnnSiNhLggyt4j7c7iGJyuc427HT9",
+      "account": {
+        "agentAuthority": "6oAhPjGHRPFiKsa7LtdWfh2VGpq23RyHzGyr42pHUVsd",
+        "totalSettled": "89000000",
+        "spendCount": "6",
+        "violationsBlocked": "1",
+        "firstSeen": "1785526666",
+        "lastActivity": "1785527121",
+        "schemaVersion": 1,
+        "bump": 254,
+        "reserved": [
+          0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+          0, 0, 0, 0, 0, 0, 0, 0, 0
+        ]
+      }
+    },
+    {
+      "pubkey": "4cqWNmvSnWSHhvfANAQbTxvo8CFJJx8eeBtYgRgmzJrb",
+      "account": {
+        "agentAuthority": "6AVfYtPXAdLNP6AvM39fsbu1Cj6Grqnf8conS8jdVk3",
+        "totalSettled": "45000000",
+        "spendCount": "3",
+        "violationsBlocked": "7",
+        "firstSeen": "1785476041",
+        "lastActivity": "1785526947",
+        "schemaVersion": 1,
+        "bump": 255,
+        "reserved": [
+          0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+          0, 0, 0, 0, 0, 0, 0, 0, 0
+        ]
+      }
+    },
+    {
+      "pubkey": "4mhPkeb7ZDoGRMTfHRF79gBqDurKPtVPEU6dyfHghsMq",
+      "account": {
+        "agentAuthority": "BkLuUXtoDqCz4Cfv9YxK5v1yZCzzDZSFg3tJ7xs5RKFu",
+        "totalSettled": "900000000",
+        "spendCount": "16",
+        "violationsBlocked": "18",
+        "firstSeen": "1785476051",
+        "lastActivity": "1785526973",
+        "schemaVersion": 1,
+        "bump": 255,
+        "reserved": [
+          0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+          0, 0, 0, 0, 0, 0, 0, 0, 0
+        ]
+      }
+    },
+    {
+      "pubkey": "52dLsBZZjpXsupcHr1idmuraGefMRH9mqWiUoNaGWv8m",
+      "account": {
+        "agentAuthority": "D7Cf4TF7tV1FNkgmpGiTG7vvLRigNaomdK31FNPphL3u",
+        "totalSettled": "500000000",
+        "spendCount": "14",
+        "violationsBlocked": "16",
+        "firstSeen": "1785476021",
+        "lastActivity": "1785526896",
+        "schemaVersion": 1,
+        "bump": 255,
+        "reserved": [
+          0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+          0, 0, 0, 0, 0, 0, 0, 0, 0
+        ]
+      }
+    },
+    {
+      "pubkey": "5Tmw9zXMyVj7Ukc6xLH6w2pGRAJcApf8FpGHYgBeu3D8",
+      "account": {
+        "agentAuthority": "53MYSAKf445bZhSCDCDawTWhQA39nrJN1RDu2fCwTdPz",
+        "totalSettled": "35000000",
+        "spendCount": "3",
+        "violationsBlocked": "1",
+        "firstSeen": "1785526604",
+        "lastActivity": "1785526998",
+        "schemaVersion": 1,
+        "bump": 252,
+        "reserved": [
+          0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+          0, 0, 0, 0, 0, 0, 0, 0, 0
+        ]
+      }
+    },
+    {
+      "pubkey": "5kZ96spQCfeUtNyrbRWVaAn5vm3Xh5G1dgEKpSR3t8dE",
+      "account": {
+        "agentAuthority": "2WM9EeVfwmAggA42BS4SbvLdzqrAo4PUkaKW6kuhd7se",
+        "totalSettled": "83000000",
+        "spendCount": "6",
+        "violationsBlocked": "1",
+        "firstSeen": "1785526621",
+        "lastActivity": "1785527036",
+        "schemaVersion": 1,
+        "bump": 255,
+        "reserved": [
+          0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+          0, 0, 0, 0, 0, 0, 0, 0, 0
+        ]
+      }
+    },
+    {
+      "pubkey": "5zqPp4XcngsjTy22DMgmXbB6dVTeCVxBD1MEchpDqTX4",
+      "account": {
+        "agentAuthority": "C4QBTzHJR2e1oYSegMKuRdg5B5pV4JnQ554PFfQ3kNEa",
+        "totalSettled": "41000000",
+        "spendCount": "3",
+        "violationsBlocked": "1",
+        "firstSeen": "1785526649",
+        "lastActivity": "1785527088",
+        "schemaVersion": 1,
+        "bump": 255,
+        "reserved": [
+          0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+          0, 0, 0, 0, 0, 0, 0, 0, 0
+        ]
+      }
+    },
+    {
+      "pubkey": "6p4NtmNktTZFVbubAPHFAToXm9LiN65Qio8cFRDsdwiU",
+      "account": {
+        "agentAuthority": "BcFXkm9eWbp6U3tyrsvGFZLgZkdJbuDndp1fc1GrhcCN",
+        "totalSettled": "80000000",
+        "spendCount": "1",
+        "violationsBlocked": "1",
+        "firstSeen": "1785458433",
+        "lastActivity": "1785459402",
+        "schemaVersion": 1,
+        "bump": 253,
+        "reserved": [
+          0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+          0, 0, 0, 0, 0, 0, 0, 0, 0
+        ]
+      }
+    },
+    {
+      "pubkey": "84ikPYUD1jeZn1CtoKo2kBgcrRJaR7r8JER9kzATbuEH",
+      "account": {
+        "agentAuthority": "Cuw9F93DVo6XdVcRnVMLGAj3JrZGyxFG5uiSTDEPQMPH",
+        "totalSettled": "38000000",
+        "spendCount": "3",
+        "violationsBlocked": "1",
+        "firstSeen": "1785526626",
+        "lastActivity": "1785527046",
+        "schemaVersion": 1,
+        "bump": 252,
+        "reserved": [
+          0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+          0, 0, 0, 0, 0, 0, 0, 0, 0
+        ]
+      }
+    },
+    {
+      "pubkey": "ABdYTrwQ7CB8imMCoAPxhaapw1zK5TaTa5KbM21N6iyy",
+      "account": {
+        "agentAuthority": "HqSbZLJPjd6NxhG1qtxd9PT6mX7B4PZTuBnyKuEAkmCV",
+        "totalSettled": "89000000",
+        "spendCount": "6",
+        "violationsBlocked": "1",
+        "firstSeen": "1785526662",
+        "lastActivity": "1785527104",
+        "schemaVersion": 1,
+        "bump": 253,
+        "reserved": [
+          0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+          0, 0, 0, 0, 0, 0, 0, 0, 0
+        ]
+      }
+    },
+    {
+      "pubkey": "B6rJNSgyiTwBUfexDEzgQypqCAisrRv42JsZF77jYTTr",
+      "account": {
+        "agentAuthority": "DqiNWc6TqLYut6oWiJoRtXYGyWCLgEPFmYZX5Wz7CxM3",
+        "totalSettled": "29000000",
+        "spendCount": "3",
+        "violationsBlocked": "1",
+        "firstSeen": "1785526583",
+        "lastActivity": "1785526922",
+        "schemaVersion": 1,
+        "bump": 255,
+        "reserved": [
+          0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+          0, 0, 0, 0, 0, 0, 0, 0, 0
+        ]
+      }
+    },
+    {
+      "pubkey": "BFaRXmL4F9GTcDQTJ4uSoiqY9GEatMz7e58ZdRvjJXki",
+      "account": {
+        "agentAuthority": "8ffzEQsDa74VR1oLLa2MJdAQRegFSvvLuSZmSFoRXe7",
+        "totalSettled": "294000000",
+        "spendCount": "22",
+        "violationsBlocked": "7",
+        "firstSeen": "1785476056",
+        "lastActivity": "1785526988",
+        "schemaVersion": 1,
+        "bump": 254,
+        "reserved": [
+          0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+          0, 0, 0, 0, 0, 0, 0, 0, 0
+        ]
+      }
+    },
+    {
+      "pubkey": "DJvZYYajtdqHWqwnrdPytoKMzVHBinBhmHjcww4fieu9",
+      "account": {
+        "agentAuthority": "zX4PqnhCovcjLaDEVSuAPVjkQwjxyNkK55ja47oPz27",
+        "totalSettled": "83000000",
+        "spendCount": "6",
+        "violationsBlocked": "1",
+        "firstSeen": "1785526617",
+        "lastActivity": "1785527014",
+        "schemaVersion": 1,
+        "bump": 254,
+        "reserved": [
+          0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+          0, 0, 0, 0, 0, 0, 0, 0, 0
+        ]
+      }
+    },
+    {
+      "pubkey": "DdwtkPT4rbsUtCM3WKUjWMKdbJbsejLYLNLU9BRxCuu7",
+      "account": {
+        "agentAuthority": "9aPmS78HPXK8zKdRcZooHAK6t7qxLa4KGrA1fw69XRmf",
+        "totalSettled": "32000000",
+        "spendCount": "3",
+        "violationsBlocked": "1",
+        "firstSeen": "1785526594",
+        "lastActivity": "1785526957",
+        "schemaVersion": 1,
+        "bump": 252,
+        "reserved": [
+          0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+          0, 0, 0, 0, 0, 0, 0, 0, 0
+        ]
+      }
+    },
+    {
+      "pubkey": "Gj5mpEhGLRCurKKbhd9kuvZ1oH873yygS2ocfE6hgq3V",
+      "account": {
+        "agentAuthority": "DPJrJP35gVVVueVebbG71m4VsA1TtUACNDVMb7s6zukk",
+        "totalSettled": "305000000",
+        "spendCount": "24",
+        "violationsBlocked": "7",
+        "firstSeen": "1785476037",
+        "lastActivity": "1785526938",
+        "schemaVersion": 1,
+        "bump": 253,
+        "reserved": [
+          0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+          0, 0, 0, 0, 0, 0, 0, 0, 0
+        ]
+      }
+    },
+    {
+      "pubkey": "H2DWEdb3GS62qgZLr4ym4mMD7BMKQghJEXkZRrpgncaG",
+      "account": {
+        "agentAuthority": "CjrpuKA5wnCA9Tt2aKxJwxKj1bAG6P2mZVtCF3hSdi9q",
+        "totalSettled": "86000000",
+        "spendCount": "6",
+        "violationsBlocked": "1",
+        "firstSeen": "1785526644",
+        "lastActivity": "1785527078",
+        "schemaVersion": 1,
+        "bump": 252,
+        "reserved": [
+          0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+          0, 0, 0, 0, 0, 0, 0, 0, 0
+        ]
+      }
+    },
+    {
+      "pubkey": "J4aX7NJCcSk8pPur84kzEdP5vWZTHXMMJNcbMccpMMnA",
+      "account": {
+        "agentAuthority": "61wNozrfStm522Le8uGHJFEYfDHmg6cvfC6qVgaxCN4L",
+        "totalSettled": "86000000",
+        "spendCount": "6",
+        "violationsBlocked": "1",
+        "firstSeen": "1785526639",
+        "lastActivity": "1785527062",
+        "schemaVersion": 1,
+        "bump": 252,
+        "reserved": [
+          0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+          0, 0, 0, 0, 0, 0, 0, 0, 0
+        ]
+      }
+    }
+  ],
+  "policies": [
+    {
+      "pubkey": "2APUAu594aSUDb21nhjHHk3pKxwPLd7iPoCdLR1BrRz8",
+      "account": {
+        "compartment": "7eH34NCD1JRT7hCx9am27RFmDfpHjRL5UngAhiWoxcWM",
+        "authority": "2oFQM3U7FECT7o7vYrzLtRriAL9XTvvFtfXvbi3mq2jT",
+        "humanCosigner": "2oFQM3U7FECT7o7vYrzLtRriAL9XTvvFtfXvbi3mq2jT",
+        "spendCapPerPeriod": "900000000",
+        "periodDuration": "86400",
+        "windowStart": "1785526606",
+        "spentInWindow": "35000000",
+        "maxAmountPerTx": "100000000",
+        "approvalThreshold": "200000000",
+        "allowlist": [],
+        "allowlistEnabled": false,
+        "bump": 255
+      }
+    },
+    {
+      "pubkey": "2E8zaV1jBKnmEU7bTnRFEDSJXT3arWAxR5NaRTxhC4zX",
+      "account": {
+        "compartment": "6P4smkT4KNHJpoXQi9tsX4wUUz6vEojxigdUqXcq1Ds6",
+        "authority": "9BCsA3gRXEftWBiCMtDxRYsJo4JaPfG2rTG3zyx1ubHD",
+        "humanCosigner": "7TX9e58g4q2w7RLm4cLu8P2JhxDrWRPBWDTtXFfdcgzC",
+        "spendCapPerPeriod": "1300000000",
+        "periodDuration": "86400",
+        "windowStart": "1785526651",
+        "spentInWindow": "41000000",
+        "maxAmountPerTx": "100000000",
+        "approvalThreshold": "280000000",
+        "allowlist": [],
+        "allowlistEnabled": false,
+        "bump": 255
+      }
+    },
+    {
+      "pubkey": "2hbccsHVxuqR22CT89zt7FH3st6g8HYjFvnnZWCDKDbJ",
+      "account": {
+        "compartment": "6YfrQHFsEjKRiMd6FLf8MRZqQrYqEGTYW3o8WHDG1KzT",
+        "authority": "3pBAQzmZhUCFPZ5dLsQSkYw3vcb7vMCEEm82aQCzWjZB",
+        "humanCosigner": "3pBAQzmZhUCFPZ5dLsQSkYw3vcb7vMCEEm82aQCzWjZB",
+        "spendCapPerPeriod": "500000000",
+        "periodDuration": "86400",
+        "windowStart": "1785476028",
+        "spentInWindow": "252000000",
+        "maxAmountPerTx": "70000000",
+        "approvalThreshold": "120000000",
+        "allowlist": [],
+        "allowlistEnabled": false,
+        "bump": 252
+      }
+    },
+    {
+      "pubkey": "3AnFuQ9uJEYa91WGWP2GVMrr7AqoMpdruPQL5KFd7DC8",
+      "account": {
+        "compartment": "FzWYoKsLfPDQnDD51Yx7QSNcer6WqFDAcgTtr84Nn8qs",
+        "authority": "6VUA6Emk7bG2M7iWZmMZ6UVQP6eMPFwGfaKLWyxYT9rr",
+        "humanCosigner": "6VUA6Emk7bG2M7iWZmMZ6UVQP6eMPFwGfaKLWyxYT9rr",
+        "spendCapPerPeriod": "700000000",
+        "periodDuration": "86400",
+        "windowStart": "1785476039",
+        "spentInWindow": "305000000",
+        "maxAmountPerTx": "40000000",
+        "approvalThreshold": "160000000",
+        "allowlist": [],
+        "allowlistEnabled": false,
+        "bump": 254
+      }
+    },
+    {
+      "pubkey": "4hmJWfzzHcyG899w9Ccv5zM7uod2EpwM4FhHb93UM7Hk",
+      "account": {
+        "compartment": "34mpnRfLiLo5Vt7bHwced92vM45avL32JAHCjzYt8g8v",
+        "authority": "6VUA6Emk7bG2M7iWZmMZ6UVQP6eMPFwGfaKLWyxYT9rr",
+        "humanCosigner": "6VUA6Emk7bG2M7iWZmMZ6UVQP6eMPFwGfaKLWyxYT9rr",
+        "spendCapPerPeriod": "700000000",
+        "periodDuration": "86400",
+        "windowStart": "1785526596",
+        "spentInWindow": "32000000",
+        "maxAmountPerTx": "100000000",
+        "approvalThreshold": "160000000",
+        "allowlist": [],
+        "allowlistEnabled": false,
+        "bump": 255
+      }
+    },
+    {
+      "pubkey": "57JCsZXaYyoKuxZyL95RiTNuPPnxWuriUc9NPb8imGn",
+      "account": {
+        "compartment": "3W5DmFJRPXtddL3arRNRuGJb3yTqamentj2LaAjyahTd",
+        "authority": "2MTrR79Xxj7nEzsc8D1ENA17nd9Bw838YnhH2aouQsFG",
+        "humanCosigner": "2MTrR79Xxj7nEzsc8D1ENA17nd9Bw838YnhH2aouQsFG",
+        "spendCapPerPeriod": "1100000000",
+        "periodDuration": "86400",
+        "windowStart": "1785526619",
+        "spentInWindow": "83000000",
+        "maxAmountPerTx": "40000000",
+        "approvalThreshold": "240000000",
+        "allowlist": [],
+        "allowlistEnabled": false,
+        "bump": 254
+      }
+    },
+    {
+      "pubkey": "7TFUzdenttvpkScBY9UbHFJxQnNeyVm1fnSzQoatdDE3",
+      "account": {
+        "compartment": "HcgiDLZkKoVnA4E2NKXVasy4jiQGtwwRLAnJh2MMNvHj",
+        "authority": "2oFQM3U7FECT7o7vYrzLtRriAL9XTvvFtfXvbi3mq2jT",
+        "humanCosigner": "HbKtLrKGfv9v1HsmMe7bnSmkXz3LJXDK8C78BDSM11ap",
+        "spendCapPerPeriod": "900000000",
+        "periodDuration": "86400",
+        "windowStart": "1785476054",
+        "spentInWindow": "900000000",
+        "maxAmountPerTx": "40000000",
+        "approvalThreshold": "200000000",
+        "allowlist": [],
+        "allowlistEnabled": false,
+        "bump": 255
+      }
+    },
+    {
+      "pubkey": "ARny7yV4JQ1SmX6nTMHae1LkEhg9E9SuMTNcoGe9Xcw9",
+      "account": {
+        "compartment": "HdfiHqPAksbmJXQmoE6evfcMeecb3ZL2xHpikWPcvweV",
+        "authority": "2oFQM3U7FECT7o7vYrzLtRriAL9XTvvFtfXvbi3mq2jT",
+        "humanCosigner": "2oFQM3U7FECT7o7vYrzLtRriAL9XTvvFtfXvbi3mq2jT",
+        "spendCapPerPeriod": "900000000",
+        "periodDuration": "86400",
+        "windowStart": "1785476058",
+        "spentInWindow": "294000000",
+        "maxAmountPerTx": "70000000",
+        "approvalThreshold": "200000000",
+        "allowlist": [],
+        "allowlistEnabled": false,
+        "bump": 255
+      }
+    },
+    {
+      "pubkey": "AzJwxGvy1E7ZSX4Tgd2xdfgnCpao8SSZt9tWXYkiQWWB",
+      "account": {
+        "compartment": "6PuT47sHCVuv7cUmkgB4M1h8ZJXKJ6HsK9te5uJiVTET",
+        "authority": "56gCrwF9aHYmTinLJQG6VWfTUYzAuc1CF6wh2YPkaNkg",
+        "humanCosigner": "56gCrwF9aHYmTinLJQG6VWfTUYzAuc1CF6wh2YPkaNkg",
+        "spendCapPerPeriod": "1500000000",
+        "periodDuration": "86400",
+        "windowStart": "1785526669",
+        "spentInWindow": "89000000",
+        "maxAmountPerTx": "70000000",
+        "approvalThreshold": "320000000",
+        "allowlist": [],
+        "allowlistEnabled": false,
+        "bump": 255
+      }
+    },
+    {
+      "pubkey": "BibyKNsMVVqkrQk6c5YJWvB56dEYF2HPf1SV7c5MFUYK",
+      "account": {
+        "compartment": "HWFRZ4syUWGkLG2WK47tKybbt8w4nFuVAJfzbk2VTZSH",
+        "authority": "9BCsA3gRXEftWBiCMtDxRYsJo4JaPfG2rTG3zyx1ubHD",
+        "humanCosigner": "9BCsA3gRXEftWBiCMtDxRYsJo4JaPfG2rTG3zyx1ubHD",
+        "spendCapPerPeriod": "1300000000",
+        "periodDuration": "86400",
+        "windowStart": "1785526646",
+        "spentInWindow": "86000000",
+        "maxAmountPerTx": "70000000",
+        "approvalThreshold": "280000000",
+        "allowlist": [],
+        "allowlistEnabled": false,
+        "bump": 255
+      }
+    },
+    {
+      "pubkey": "Cj2CivDayMKUjqTUguZz6qZbVHeyYHCjcvo2dRZur9i1",
+      "account": {
+        "compartment": "6cAb9r8Go2G7CzvkWPTnc37FB7zVqYsHP2BtNeNuw8ju",
+        "authority": "3pBAQzmZhUCFPZ5dLsQSkYw3vcb7vMCEEm82aQCzWjZB",
+        "humanCosigner": "3pBAQzmZhUCFPZ5dLsQSkYw3vcb7vMCEEm82aQCzWjZB",
+        "spendCapPerPeriod": "500000000",
+        "periodDuration": "86400",
+        "windowStart": "1785476023",
+        "spentInWindow": "500000000",
+        "maxAmountPerTx": "40000000",
+        "approvalThreshold": "120000000",
+        "allowlist": [],
+        "allowlistEnabled": false,
+        "bump": 254
+      }
+    },
+    {
+      "pubkey": "CzBr2W5rfxGAL2eHoUBbh8pN7hXDzcs2gRtgn5M1dutq",
+      "account": {
+        "compartment": "6WgdvqeHgMKmyfhMpN7JaN4xDNG7ic2jynsMtoErt8JT",
+        "authority": "6VUA6Emk7bG2M7iWZmMZ6UVQP6eMPFwGfaKLWyxYT9rr",
+        "humanCosigner": "6VUA6Emk7bG2M7iWZmMZ6UVQP6eMPFwGfaKLWyxYT9rr",
+        "spendCapPerPeriod": "700000000",
+        "periodDuration": "86400",
+        "windowStart": "1785476043",
+        "spentInWindow": "45000000",
+        "maxAmountPerTx": "70000000",
+        "approvalThreshold": "160000000",
+        "allowlist": [],
+        "allowlistEnabled": true,
+        "bump": 255
+      }
+    },
+    {
+      "pubkey": "DPL5DGQtpYSvy9PW4XfNMkh7wsRY5CNA2R9h9chVsoLf",
+      "account": {
+        "compartment": "GWh2ob4gWQsqv82gTYrFvq3a3KN4xBJRCvSNhbuMYcBb",
+        "authority": "56gCrwF9aHYmTinLJQG6VWfTUYzAuc1CF6wh2YPkaNkg",
+        "humanCosigner": "7gbT9x6ve1VmDA9BiGXdrE9GKT6yPvVsqdEWNoHP9xhs",
+        "spendCapPerPeriod": "1500000000",
+        "periodDuration": "86400",
+        "windowStart": "1785526664",
+        "spentInWindow": "89000000",
+        "maxAmountPerTx": "40000000",
+        "approvalThreshold": "320000000",
+        "allowlist": [],
+        "allowlistEnabled": false,
+        "bump": 255
+      }
+    },
+    {
+      "pubkey": "FLfE3Dk27FwVyfX7tLTjFx6BCjyGwRXBsvdTuhoC3biu",
+      "account": {
+        "compartment": "6BJoiHpo2kf1nEKs8HocRpiaFCEXxvgsnbk2w3gkmXsR",
+        "authority": "56gCrwF9aHYmTinLJQG6VWfTUYzAuc1CF6wh2YPkaNkg",
+        "humanCosigner": "56gCrwF9aHYmTinLJQG6VWfTUYzAuc1CF6wh2YPkaNkg",
+        "spendCapPerPeriod": "1500000000",
+        "periodDuration": "86400",
+        "windowStart": "1785526674",
+        "spentInWindow": "44000000",
+        "maxAmountPerTx": "100000000",
+        "approvalThreshold": "320000000",
+        "allowlist": [],
+        "allowlistEnabled": false,
+        "bump": 255
+      }
+    },
+    {
+      "pubkey": "FVwBs3FgFugz2FHFGLZTCG4vftSe7DYArXDbTyR2bhLY",
+      "account": {
+        "compartment": "7yQDUAWAbUWqTohBerBLZuPUAyyi1noSW4dcf3vgf8zC",
+        "authority": "43wofqmZ3SEhykc5yPorNCKhHZLPYX1djqPbECEj5FSa",
+        "humanCosigner": "43wofqmZ3SEhykc5yPorNCKhHZLPYX1djqPbECEj5FSa",
+        "spendCapPerPeriod": "1000000000",
+        "periodDuration": "86400",
+        "windowStart": "1785458543",
+        "spentInWindow": "80000000",
+        "maxAmountPerTx": "100000000",
+        "approvalThreshold": "250000000",
+        "allowlist": ["43wofqmZ3SEhykc5yPorNCKhHZLPYX1djqPbECEj5FSa"],
+        "allowlistEnabled": false,
+        "bump": 254
+      }
+    },
+    {
+      "pubkey": "FukWno8vQXi5xNXMK3UTKWVYBJr4u8TsQoKpxHknTx8K",
+      "account": {
+        "compartment": "7kpwr8z5mTxUmmGfmXxmpZsypDwQTBXbFtRB7gcxohDi",
+        "authority": "2MTrR79Xxj7nEzsc8D1ENA17nd9Bw838YnhH2aouQsFG",
+        "humanCosigner": "2ZByCXEfQPGKtMXZJQtZdAj7LbPMKBWscoyAigmwQrc7",
+        "spendCapPerPeriod": "1100000000",
+        "periodDuration": "86400",
+        "windowStart": "1785526624",
+        "spentInWindow": "83000000",
+        "maxAmountPerTx": "70000000",
+        "approvalThreshold": "240000000",
+        "allowlist": [],
+        "allowlistEnabled": false,
+        "bump": 252
+      }
+    },
+    {
+      "pubkey": "GKSFjrjRSJutoWz7ELDNXXCrqZ2T6q9ioaZ9jWacrdYo",
+      "account": {
+        "compartment": "EVdH2E1hvAYZWuU43xaSuEFcc46i7mAtUaDkuUw9snJW",
+        "authority": "9BCsA3gRXEftWBiCMtDxRYsJo4JaPfG2rTG3zyx1ubHD",
+        "humanCosigner": "9BCsA3gRXEftWBiCMtDxRYsJo4JaPfG2rTG3zyx1ubHD",
+        "spendCapPerPeriod": "1300000000",
+        "periodDuration": "86400",
+        "windowStart": "1785526642",
+        "spentInWindow": "86000000",
+        "maxAmountPerTx": "40000000",
+        "approvalThreshold": "280000000",
+        "allowlist": [],
+        "allowlistEnabled": false,
+        "bump": 255
+      }
+    },
+    {
+      "pubkey": "J89QCezN5ypQjiLU8HijRc3agxbHu9YDXmfnviE2jyEs",
+      "account": {
+        "compartment": "Fa1x3TpkCSZZLSbQTrBkDUnRRzve3nt5ckPise6ArTDC",
+        "authority": "3pBAQzmZhUCFPZ5dLsQSkYw3vcb7vMCEEm82aQCzWjZB",
+        "humanCosigner": "3pBAQzmZhUCFPZ5dLsQSkYw3vcb7vMCEEm82aQCzWjZB",
+        "spendCapPerPeriod": "500000000",
+        "periodDuration": "86400",
+        "windowStart": "1785526586",
+        "spentInWindow": "29000000",
+        "maxAmountPerTx": "100000000",
+        "approvalThreshold": "120000000",
+        "allowlist": [],
+        "allowlistEnabled": false,
+        "bump": 255
+      }
+    },
+    {
+      "pubkey": "c7zLN6RhcX5Fux1n9nPqD1vBcNVzjrv4pJ2U8Vy5DBx",
+      "account": {
+        "compartment": "BeP1yKizw9Z3d7hs5brWmNbGceNpcZ7qg4VEpRL43XN9",
+        "authority": "2MTrR79Xxj7nEzsc8D1ENA17nd9Bw838YnhH2aouQsFG",
+        "humanCosigner": "2MTrR79Xxj7nEzsc8D1ENA17nd9Bw838YnhH2aouQsFG",
+        "spendCapPerPeriod": "1100000000",
+        "periodDuration": "86400",
+        "windowStart": "1785526628",
+        "spentInWindow": "38000000",
+        "maxAmountPerTx": "100000000",
+        "approvalThreshold": "240000000",
+        "allowlist": [],
+        "allowlistEnabled": false,
+        "bump": 254
+      }
+    }
+  ],
+  "campaigns": [
+    {
+      "pubkey": "2TgTRYNZXHYcBJ2rzyHjoUiuQrFnzs4cP3BCSGDqeySY",
+      "account": {
+        "sponsorAuthority": "BTPu9uzBfg4mBqaetjQVrG9cQtfZpc22wRSxTgVxGWPW",
+        "mint": "n2TaMtQvEAA6irTSP3FBn2VvkuhisgxVYEDHf7VxXXt",
+        "campaignId": "1",
+        "name": [
+          84, 114, 105, 116, 111, 110, 32, 82, 80, 67, 32, 67, 97, 115, 104, 98,
+          97, 99, 107, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0
+        ],
+        "sponsoredDestinations": [
+          "2w39NavRVz9Kb1MS2qxA5UYib6Un999tWPPXQkzX2X7N"
+        ],
+        "rebateBps": 400,
+        "maxRebatePerCompartment": "20000000",
+        "endTime": "0",
+        "status": 0,
+        "totalFunded": "341250000",
+        "totalRebated": "5400000",
+        "clipCount": 3,
+        "bump": 251,
+        "reserved": [
+          0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+          0, 0, 0, 0, 0, 0, 0, 0, 0
+        ]
+      }
+    },
+    {
+      "pubkey": "5MqeRrZPT72AQZgWGm6mzuQxeQ4uLN5rBbGecqWv84ve",
+      "account": {
+        "sponsorAuthority": "7xjeGu36arj4t3MqkfngdzdyBpgZDVHR6a15ospEn93J",
+        "mint": "n2TaMtQvEAA6irTSP3FBn2VvkuhisgxVYEDHf7VxXXt",
+        "campaignId": "1",
+        "name": [
+          72, 101, 108, 105, 117, 115, 32, 73, 110, 102, 114, 97, 32, 67, 114,
+          101, 100, 105, 116, 115, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0
+        ],
+        "sponsoredDestinations": [
+          "7jx6qNFhJyRpu8sNZgZJMieGLVzwyAZM8atDVtnmHkBZ"
+        ],
+        "rebateBps": 500,
+        "maxRebatePerCompartment": "25000000",
+        "endTime": "0",
+        "status": 0,
+        "totalFunded": "3120000000",
+        "totalRebated": "3850000",
+        "clipCount": 3,
+        "bump": 255,
+        "reserved": [
+          0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+          0, 0, 0, 0, 0, 0, 0, 0, 0
+        ]
+      }
+    },
+    {
+      "pubkey": "7NF8Y4teYRcTjuv8FGQdJU2yNbMtZDaGeTpkgF9E3LSo",
+      "account": {
+        "sponsorAuthority": "5qp2QxwgqpqXpX4NbHwFWtmbSAxq47Hqx1xoGK4sJiAh",
+        "mint": "n2TaMtQvEAA6irTSP3FBn2VvkuhisgxVYEDHf7VxXXt",
+        "campaignId": "1",
+        "name": [
+          74, 117, 112, 105, 116, 101, 114, 32, 83, 119, 97, 112, 32, 82, 101,
+          98, 97, 116, 101, 115, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0
+        ],
+        "sponsoredDestinations": [
+          "7zc2QkBQT9Np65KTpGpbf2chLyZBVC2RjpkznUXchFjs"
+        ],
+        "rebateBps": 300,
+        "maxRebatePerCompartment": "15000000",
+        "endTime": "0",
+        "status": 0,
+        "totalFunded": "2340000000",
+        "totalRebated": "5010000",
+        "clipCount": 4,
+        "bump": 255,
+        "reserved": [
+          0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+          0, 0, 0, 0, 0, 0, 0, 0, 0
+        ]
+      }
+    },
+    {
+      "pubkey": "9pey7kBPu3th5EXFfaTTNsNDcawQUKZnknwYKirpzUso",
+      "account": {
+        "sponsorAuthority": "EbPEQDz43xvExvQvKbj8L7YdwyAczeU1MoGitJ1g48eA",
+        "mint": "n2TaMtQvEAA6irTSP3FBn2VvkuhisgxVYEDHf7VxXXt",
+        "campaignId": "1",
+        "name": [
+          83, 104, 97, 100, 111, 119, 32, 83, 116, 111, 114, 97, 103, 101, 32,
+          67, 114, 101, 100, 105, 116, 115, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0
+        ],
+        "sponsoredDestinations": [
+          "DdeGx33FJe42Rv5rDtdJSP4CkhpBcjepw6pRwQgBSApS"
+        ],
+        "rebateBps": 600,
+        "maxRebatePerCompartment": "18000000",
+        "endTime": "0",
+        "status": 0,
+        "totalFunded": "214500000",
+        "totalRebated": "8100000",
+        "clipCount": 3,
+        "bump": 255,
+        "reserved": [
+          0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+          0, 0, 0, 0, 0, 0, 0, 0, 0
+        ]
+      }
+    },
+    {
+      "pubkey": "Efv1nPo8t57okFJzJyH4ygmzqh47V446AF5sbTueq3DK",
+      "account": {
+        "sponsorAuthority": "8c2sHCbq9Rad6UjFw94H7CqFVY1MHg3vdEJW2rvBZBJa",
+        "mint": "n2TaMtQvEAA6irTSP3FBn2VvkuhisgxVYEDHf7VxXXt",
+        "campaignId": "1",
+        "name": [
+          73, 114, 111, 110, 102, 111, 114, 103, 101, 32, 67, 111, 109, 112,
+          117, 116, 101, 32, 82, 101, 119, 97, 114, 100, 115, 0, 0, 0, 0, 0, 0,
+          0
+        ],
+        "sponsoredDestinations": [
+          "CmmHszMQN7MCmevbppC9UEbjzeYQdVfBXXUNhmTUqN1E"
+        ],
+        "rebateBps": 750,
+        "maxRebatePerCompartment": "30000000",
+        "endTime": "0",
+        "status": 0,
+        "totalFunded": "1950000000",
+        "totalRebated": "2400000",
+        "clipCount": 1,
+        "bump": 254,
+        "reserved": [
+          0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+          0, 0, 0, 0, 0, 0, 0, 0, 0
+        ]
+      }
+    },
+    {
+      "pubkey": "tkcrkKeaenJyhZMHmUEvfm8sksuUiYQSJdnW8Bcb9g3",
+      "account": {
+        "sponsorAuthority": "92fNHLBHGDEbZsjQpVbT4pMkTWmzQFxA672wTkKjaAWW",
+        "mint": "n2TaMtQvEAA6irTSP3FBn2VvkuhisgxVYEDHf7VxXXt",
+        "campaignId": "1",
+        "name": [
+          80, 121, 116, 104, 32, 68, 97, 116, 97, 32, 82, 101, 98, 97, 116, 101,
+          115, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0
+        ],
+        "sponsoredDestinations": [
+          "6Vco6Jhh7nZwewCzaXP3MHaGeYDVLChscF4gFkWS6m4x"
+        ],
+        "rebateBps": 250,
+        "maxRebatePerCompartment": "12000000",
+        "endTime": "0",
+        "status": 0,
+        "totalFunded": "273000000",
+        "totalRebated": "0",
+        "clipCount": 0,
+        "bump": 255,
+        "reserved": [
+          0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+          0, 0, 0, 0, 0, 0, 0, 0, 0
+        ]
+      }
+    }
+  ],
+  "clips": [
+    {
+      "pubkey": "2soXZejFHKYzbYWBPvTmACLqssm8X5HNaeYzBPCmF5NB",
+      "account": {
+        "campaign": "9pey7kBPu3th5EXFfaTTNsNDcawQUKZnknwYKirpzUso",
+        "compartment": "7kpwr8z5mTxUmmGfmXxmpZsypDwQTBXbFtRB7gcxohDi",
+        "rebateClaimed": "2700000",
+        "spendVolume": "45000000",
+        "enrolledAt": "1785526872",
+        "bump": 251,
+        "reserved": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]
+      }
+    },
+    {
+      "pubkey": "45zyxzuimSfrXnLg6dZHJz4U9baoTTYNstTdK68N4Jyg",
+      "account": {
+        "campaign": "Efv1nPo8t57okFJzJyH4ygmzqh47V446AF5sbTueq3DK",
+        "compartment": "FzWYoKsLfPDQnDD51Yx7QSNcer6WqFDAcgTtr84Nn8qs",
+        "rebateClaimed": "2400000",
+        "spendVolume": "32000000",
+        "enrolledAt": "1785476090",
+        "bump": 255,
+        "reserved": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]
+      }
+    },
+    {
+      "pubkey": "4woqydcJXHz9Y92ERE7vXeA2mXkZymQxBrJwRwYgsfeL",
+      "account": {
+        "campaign": "7NF8Y4teYRcTjuv8FGQdJU2yNbMtZDaGeTpkgF9E3LSo",
+        "compartment": "6YfrQHFsEjKRiMd6FLf8MRZqQrYqEGTYW3o8WHDG1KzT",
+        "rebateClaimed": "1350000",
+        "spendVolume": "45000000",
+        "enrolledAt": "1785526858",
+        "bump": 255,
+        "reserved": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]
+      }
+    },
+    {
+      "pubkey": "57Th2HRPMckHW95wyaeqAef3WEbQFXvkoTh84aA9CmPs",
+      "account": {
+        "campaign": "7NF8Y4teYRcTjuv8FGQdJU2yNbMtZDaGeTpkgF9E3LSo",
+        "compartment": "HcgiDLZkKoVnA4E2NKXVasy4jiQGtwwRLAnJh2MMNvHj",
+        "rebateClaimed": "960000",
+        "spendVolume": "32000000",
+        "enrolledAt": "1785476092",
+        "bump": 251,
+        "reserved": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]
+      }
+    },
+    {
+      "pubkey": "6bHB6hh8DpB7QHgu84VKof52gWNrQB9drr2aY5XsLEMe",
+      "account": {
+        "campaign": "5MqeRrZPT72AQZgWGm6mzuQxeQ4uLN5rBbGecqWv84ve",
+        "compartment": "6cAb9r8Go2G7CzvkWPTnc37FB7zVqYsHP2BtNeNuw8ju",
+        "rebateClaimed": "1600000",
+        "spendVolume": "32000000",
+        "enrolledAt": "1785476087",
+        "bump": 255,
+        "reserved": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]
+      }
+    },
+    {
+      "pubkey": "6zeg4gCDFtGoxWopPLfA6D9Was8EPoEBQ8u5r6vPzpVE",
+      "account": {
+        "campaign": "7NF8Y4teYRcTjuv8FGQdJU2yNbMtZDaGeTpkgF9E3LSo",
+        "compartment": "HdfiHqPAksbmJXQmoE6evfcMeecb3ZL2xHpikWPcvweV",
+        "rebateClaimed": "1350000",
+        "spendVolume": "45000000",
+        "enrolledAt": "1785526867",
+        "bump": 254,
+        "reserved": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]
+      }
+    },
+    {
+      "pubkey": "9pbfad6hwMBpamjvMpNcA1FmWiecCLxjot5wRqVYxgj6",
+      "account": {
+        "campaign": "2TgTRYNZXHYcBJ2rzyHjoUiuQrFnzs4cP3BCSGDqeySY",
+        "compartment": "FzWYoKsLfPDQnDD51Yx7QSNcer6WqFDAcgTtr84Nn8qs",
+        "rebateClaimed": "1800000",
+        "spendVolume": "45000000",
+        "enrolledAt": "1785526860",
+        "bump": 254,
+        "reserved": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]
+      }
+    },
+    {
+      "pubkey": "C7zmMo4VWRMqx7FyKc1bSLogw52PsyPrd1E3REJ1oTau",
+      "account": {
+        "campaign": "5MqeRrZPT72AQZgWGm6mzuQxeQ4uLN5rBbGecqWv84ve",
+        "compartment": "HcgiDLZkKoVnA4E2NKXVasy4jiQGtwwRLAnJh2MMNvHj",
+        "rebateClaimed": "0",
+        "spendVolume": "0",
+        "enrolledAt": "1785526865",
+        "bump": 253,
+        "reserved": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]
+      }
+    },
+    {
+      "pubkey": "EX589PxHue5y4b6xzTGCYf6SnHmwtc6ri67UoLZZGoUQ",
+      "account": {
+        "campaign": "2TgTRYNZXHYcBJ2rzyHjoUiuQrFnzs4cP3BCSGDqeySY",
+        "compartment": "GWh2ob4gWQsqv82gTYrFvq3a3KN4xBJRCvSNhbuMYcBb",
+        "rebateClaimed": "1800000",
+        "spendVolume": "45000000",
+        "enrolledAt": "1785526879",
+        "bump": 254,
+        "reserved": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]
+      }
+    },
+    {
+      "pubkey": "EvGvT5qraGV4tAF72G6jDwhtKRxE3KmfxBTwwuofvrs",
+      "account": {
+        "campaign": "9pey7kBPu3th5EXFfaTTNsNDcawQUKZnknwYKirpzUso",
+        "compartment": "6WgdvqeHgMKmyfhMpN7JaN4xDNG7ic2jynsMtoErt8JT",
+        "rebateClaimed": "2700000",
+        "spendVolume": "45000000",
+        "enrolledAt": "1785526863",
+        "bump": 255,
+        "reserved": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]
+      }
+    },
+    {
+      "pubkey": "F8y6X6SWdbrooM8hk66bkTca3hUGRmEgeLYDN82YDh7B",
+      "account": {
+        "campaign": "2TgTRYNZXHYcBJ2rzyHjoUiuQrFnzs4cP3BCSGDqeySY",
+        "compartment": "3W5DmFJRPXtddL3arRNRuGJb3yTqamentj2LaAjyahTd",
+        "rebateClaimed": "1800000",
+        "spendVolume": "45000000",
+        "enrolledAt": "1785526869",
+        "bump": 252,
+        "reserved": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]
+      }
+    },
+    {
+      "pubkey": "FaL1xPaGWEN2a1QifrtwP1K6z8j8KyvUhFoSJtwazU8i",
+      "account": {
+        "campaign": "7NF8Y4teYRcTjuv8FGQdJU2yNbMtZDaGeTpkgF9E3LSo",
+        "compartment": "HWFRZ4syUWGkLG2WK47tKybbt8w4nFuVAJfzbk2VTZSH",
+        "rebateClaimed": "1350000",
+        "spendVolume": "45000000",
+        "enrolledAt": "1785526877",
+        "bump": 255,
+        "reserved": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]
+      }
+    },
+    {
+      "pubkey": "Hw7NTr4NxXq3zGR6HiBTDe9CRKKnt4wxo1fgkVFCCgks",
+      "account": {
+        "campaign": "9pey7kBPu3th5EXFfaTTNsNDcawQUKZnknwYKirpzUso",
+        "compartment": "6PuT47sHCVuv7cUmkgB4M1h8ZJXKJ6HsK9te5uJiVTET",
+        "rebateClaimed": "2700000",
+        "spendVolume": "45000000",
+        "enrolledAt": "1785526881",
+        "bump": 254,
+        "reserved": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]
+      }
+    },
+    {
+      "pubkey": "if6iQqtxvBwrgkJNTWyZe66Smsr5UBzNF1DQaLAXdQq",
+      "account": {
+        "campaign": "5MqeRrZPT72AQZgWGm6mzuQxeQ4uLN5rBbGecqWv84ve",
+        "compartment": "EVdH2E1hvAYZWuU43xaSuEFcc46i7mAtUaDkuUw9snJW",
+        "rebateClaimed": "2250000",
+        "spendVolume": "45000000",
+        "enrolledAt": "1785526875",
+        "bump": 255,
+        "reserved": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]
+      }
+    }
+  ],
+  "cosigners": [
+    {
+      "pubkey": "4tAa2paZY5zH49yMix1DRXPuMWLicEhHchfxp3QTvBaP",
+      "account": {
+        "authority": "7gbT9x6ve1VmDA9BiGXdrE9GKT6yPvVsqdEWNoHP9xhs",
+        "feePerApproval": "2000000",
+        "active": true,
+        "approvalsCount": "0",
+        "totalVolumeCosigned": "0",
+        "registeredAt": "1785527136",
+        "bump": 255,
+        "reserved": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]
+      }
+    },
+    {
+      "pubkey": "BPmWUF7UGKLgLpxbKvaHoCqez46s9W1KQThcLLiAFNxE",
+      "account": {
+        "authority": "Faw2uNZ9WMxBn8sWWe4ZFuhSEYsYmTxktioWRPLE7Etc",
+        "feePerApproval": "750000",
+        "active": true,
+        "approvalsCount": "0",
+        "totalVolumeCosigned": "0",
+        "registeredAt": "1785527139",
+        "bump": 255,
+        "reserved": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]
+      }
+    },
+    {
+      "pubkey": "DjARzWCLrLsYiJXRuyk2NUgdGDCw8otEJ1G6MuNhbBoH",
+      "account": {
+        "authority": "HbKtLrKGfv9v1HsmMe7bnSmkXz3LJXDK8C78BDSM11ap",
+        "feePerApproval": "500000",
+        "active": true,
+        "approvalsCount": "3",
+        "totalVolumeCosigned": "729000000",
+        "registeredAt": "1785476147",
+        "bump": 249,
+        "reserved": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]
+      }
+    },
+    {
+      "pubkey": "GhkQCYQdYqtMD7JD8mYD9Jiki7boqi2KwceKHeWq91NS",
+      "account": {
+        "authority": "2ZByCXEfQPGKtMXZJQtZdAj7LbPMKBWscoyAigmwQrc7",
+        "feePerApproval": "1000000",
+        "active": true,
+        "approvalsCount": "0",
+        "totalVolumeCosigned": "0",
+        "registeredAt": "1785476150",
+        "bump": 255,
+        "reserved": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]
+      }
+    },
+    {
+      "pubkey": "J2kgw9g1WrCxweH4BMAP7kHrAY4mVuqtbHhonNmxBN4Z",
+      "account": {
+        "authority": "7TX9e58g4q2w7RLm4cLu8P2JhxDrWRPBWDTtXFfdcgzC",
+        "feePerApproval": "250000",
+        "active": true,
+        "approvalsCount": "0",
+        "totalVolumeCosigned": "0",
+        "registeredAt": "1785527134",
+        "bump": 255,
+        "reserved": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]
+      }
+    }
+  ],
+  "auditEvents": [
+    {
+      "sig": "32pw3qkJCLfYYXwvDTXRUjRXaVDCjfVsic5MB3ecxuZDe73DLVR445Q2rxoWJ5v6tnn1Eo5ho3t5QSazWVE6P1K",
+      "agent": "DnTMu3Zhjvxagzoz1RQJazPzoqeb4ShL6jUzWKbJ4esy",
+      "compartment": "6BJoiHpo2kf1nEKs8HocRpiaFCEXxvgsnbk2w3gkmXsR",
+      "destination": "8TKNknfmrmVcKktgZAwvcRtXX5EFxqaVxxyL22oM5Mpq",
+      "amount": "120000000",
+      "blocked": true,
+      "reason": 1,
+      "timestamp": "1785527131"
+    },
+    {
+      "sig": "21tEanKT7qv6GyuVPtKjgGbyi7cK1F3pWM9iXWZ8ZLXaZX6MGTjmMu2aBUK9CmvjECrvzxHogRKbPgoVMDsFbcHJ",
+      "agent": "DnTMu3Zhjvxagzoz1RQJazPzoqeb4ShL6jUzWKbJ4esy",
+      "compartment": "6BJoiHpo2kf1nEKs8HocRpiaFCEXxvgsnbk2w3gkmXsR",
+      "destination": "8TKNknfmrmVcKktgZAwvcRtXX5EFxqaVxxyL22oM5Mpq",
+      "amount": "7000000",
+      "blocked": false,
+      "reason": 0,
+      "timestamp": "1785527128"
+    },
+    {
+      "sig": "2K5Vrz7qfhAAUShNgh2YaSsC7RJX7QviDLwj4BcH2FoLV3hDohqDQWyAbpFY6DKseQXvPDkdzTxZQubL7BhxMCGC",
+      "agent": "DnTMu3Zhjvxagzoz1RQJazPzoqeb4ShL6jUzWKbJ4esy",
+      "compartment": "6BJoiHpo2kf1nEKs8HocRpiaFCEXxvgsnbk2w3gkmXsR",
+      "destination": "8TKNknfmrmVcKktgZAwvcRtXX5EFxqaVxxyL22oM5Mpq",
+      "amount": "14000000",
+      "blocked": false,
+      "reason": 0,
+      "timestamp": "1785527126"
+    },
+    {
+      "sig": "4zC8VZgqxGEyhUg7TBrQT8BdCbQcohXDVeoYa7hRQfwbF4oiDaxdgaHAHWAdCQ99mXMS9NxzFDgM5PYPX82GcE2t",
+      "agent": "DnTMu3Zhjvxagzoz1RQJazPzoqeb4ShL6jUzWKbJ4esy",
+      "compartment": "6BJoiHpo2kf1nEKs8HocRpiaFCEXxvgsnbk2w3gkmXsR",
+      "destination": "8TKNknfmrmVcKktgZAwvcRtXX5EFxqaVxxyL22oM5Mpq",
+      "amount": "23000000",
+      "blocked": false,
+      "reason": 0,
+      "timestamp": "1785527124"
+    },
+    {
+      "sig": "5kVbwj62EyLfzzZLwkSfHxYBDmRiiQk34ektcKPucs21EmZV3z3wJ6ycCWRLVXoTgc2PaSeMmc5NQyQaEQ3JRfZg",
+      "agent": "6oAhPjGHRPFiKsa7LtdWfh2VGpq23RyHzGyr42pHUVsd",
+      "compartment": "6PuT47sHCVuv7cUmkgB4M1h8ZJXKJ6HsK9te5uJiVTET",
+      "destination": "8TKNknfmrmVcKktgZAwvcRtXX5EFxqaVxxyL22oM5Mpq",
+      "amount": "90000000",
+      "blocked": true,
+      "reason": 1,
+      "timestamp": "1785527121"
+    },
+    {
+      "sig": "g4njkZnQtYGzKsL3HhrLuZNBxLYFaAxdB4V7H3LHZ3zeJbGXa9K7fs1Hpw84huY36pgzwDh89SuJti78qvB8z8Q",
+      "agent": "6oAhPjGHRPFiKsa7LtdWfh2VGpq23RyHzGyr42pHUVsd",
+      "compartment": "6PuT47sHCVuv7cUmkgB4M1h8ZJXKJ6HsK9te5uJiVTET",
+      "destination": "DdeGx33FJe42Rv5rDtdJSP4CkhpBcjepw6pRwQgBSApS",
+      "amount": "13000000",
+      "blocked": false,
+      "reason": 0,
+      "timestamp": "1785527118"
+    },
+    {
+      "sig": "4H3fwygi1aSeaqZidkpJpi3wBfh3wa6XQKc2Y4aSXbuDa2iyQwxSq3HE7T4bpJkok4ypNXPCeEoLQVNYG1e7Uq5g",
+      "agent": "6oAhPjGHRPFiKsa7LtdWfh2VGpq23RyHzGyr42pHUVsd",
+      "compartment": "6PuT47sHCVuv7cUmkgB4M1h8ZJXKJ6HsK9te5uJiVTET",
+      "destination": "DdeGx33FJe42Rv5rDtdJSP4CkhpBcjepw6pRwQgBSApS",
+      "amount": "12000000",
+      "blocked": false,
+      "reason": 0,
+      "timestamp": "1785527116"
+    },
+    {
+      "sig": "KrW5kMFCpjNymD3zMDjzMmL34tNd5zzZqtNiksURXB3VmcbqFBZMjd4jUU27Z5gwKPto8pvUhDn4HtSswhRfxLK",
+      "agent": "6oAhPjGHRPFiKsa7LtdWfh2VGpq23RyHzGyr42pHUVsd",
+      "compartment": "6PuT47sHCVuv7cUmkgB4M1h8ZJXKJ6HsK9te5uJiVTET",
+      "destination": "DdeGx33FJe42Rv5rDtdJSP4CkhpBcjepw6pRwQgBSApS",
+      "amount": "20000000",
+      "blocked": false,
+      "reason": 0,
+      "timestamp": "1785527114"
+    },
+    {
+      "sig": "3wfjz1NU1dPzjSLbyuoPkVYrW45Q3NAtjH27i4k4wnmJsAiERvNB3kEdSKL2RGWkvkqGGBmpKULHKyiNEqYAwyL2",
+      "agent": "6oAhPjGHRPFiKsa7LtdWfh2VGpq23RyHzGyr42pHUVsd",
+      "compartment": "6PuT47sHCVuv7cUmkgB4M1h8ZJXKJ6HsK9te5uJiVTET",
+      "destination": "8TKNknfmrmVcKktgZAwvcRtXX5EFxqaVxxyL22oM5Mpq",
+      "amount": "7000000",
+      "blocked": false,
+      "reason": 0,
+      "timestamp": "1785527111"
+    },
+    {
+      "sig": "zvwef5YNjvntmfCYqS1mHNiHL3iEnEhpZPqtxWykCTc56GdcJNVH7LvLBPmJXUvaBBrxwv44ccpKERevuBsJU8d",
+      "agent": "6oAhPjGHRPFiKsa7LtdWfh2VGpq23RyHzGyr42pHUVsd",
+      "compartment": "6PuT47sHCVuv7cUmkgB4M1h8ZJXKJ6HsK9te5uJiVTET",
+      "destination": "8TKNknfmrmVcKktgZAwvcRtXX5EFxqaVxxyL22oM5Mpq",
+      "amount": "14000000",
+      "blocked": false,
+      "reason": 0,
+      "timestamp": "1785527109"
+    },
+    {
+      "sig": "3PTgSAuSvAhvRwNrXixsWvFrpeXMBT9WL8FTsrCGn1c4Ek13t85GQDSZ7qturWLRCZNdVySi6cB6UPEdQvNuRkAQ",
+      "agent": "6oAhPjGHRPFiKsa7LtdWfh2VGpq23RyHzGyr42pHUVsd",
+      "compartment": "6PuT47sHCVuv7cUmkgB4M1h8ZJXKJ6HsK9te5uJiVTET",
+      "destination": "8TKNknfmrmVcKktgZAwvcRtXX5EFxqaVxxyL22oM5Mpq",
+      "amount": "23000000",
+      "blocked": false,
+      "reason": 0,
+      "timestamp": "1785527107"
+    },
+    {
+      "sig": "jzXZ4kUxi4XkNegjDXKK8X3tGn21mNT4ohPhApV1QT4gnUPHa9vbH5xVj1X69A759WQNM55qdNHjffb1UqTtWou",
+      "agent": "HqSbZLJPjd6NxhG1qtxd9PT6mX7B4PZTuBnyKuEAkmCV",
+      "compartment": "GWh2ob4gWQsqv82gTYrFvq3a3KN4xBJRCvSNhbuMYcBb",
+      "destination": "8TKNknfmrmVcKktgZAwvcRtXX5EFxqaVxxyL22oM5Mpq",
+      "amount": "60000000",
+      "blocked": true,
+      "reason": 1,
+      "timestamp": "1785527104"
+    },
+    {
+      "sig": "3gyWAWRS6TjcaqcSE3FNwnK2AcmcmcQ2dpD3kCWJttKwKMpGu4SbZseBh62u9atpMCMz28sjV48rdJysXRnSbqi6",
+      "agent": "HqSbZLJPjd6NxhG1qtxd9PT6mX7B4PZTuBnyKuEAkmCV",
+      "compartment": "GWh2ob4gWQsqv82gTYrFvq3a3KN4xBJRCvSNhbuMYcBb",
+      "destination": "2w39NavRVz9Kb1MS2qxA5UYib6Un999tWPPXQkzX2X7N",
+      "amount": "13000000",
+      "blocked": false,
+      "reason": 0,
+      "timestamp": "1785527102"
+    },
+    {
+      "sig": "5hyQrMXvCejRz7xtDWdsp5DkYBXhhZ9J2egRRGrUP2hjf7i8VcW9b8S7J7hyjJ8U1mZo68sNSfxAumY1u1MMD8sW",
+      "agent": "HqSbZLJPjd6NxhG1qtxd9PT6mX7B4PZTuBnyKuEAkmCV",
+      "compartment": "GWh2ob4gWQsqv82gTYrFvq3a3KN4xBJRCvSNhbuMYcBb",
+      "destination": "2w39NavRVz9Kb1MS2qxA5UYib6Un999tWPPXQkzX2X7N",
+      "amount": "12000000",
+      "blocked": false,
+      "reason": 0,
+      "timestamp": "1785527100"
+    },
+    {
+      "sig": "3QmcjVYhBspQdebrJjemfeneE65amYpvmuWLJtJ3xipRDQV1FKuA3AUJ8jTiRRM8dDENav8SgYoDKgktBEghZT6b",
+      "agent": "HqSbZLJPjd6NxhG1qtxd9PT6mX7B4PZTuBnyKuEAkmCV",
+      "compartment": "GWh2ob4gWQsqv82gTYrFvq3a3KN4xBJRCvSNhbuMYcBb",
+      "destination": "2w39NavRVz9Kb1MS2qxA5UYib6Un999tWPPXQkzX2X7N",
+      "amount": "20000000",
+      "blocked": false,
+      "reason": 0,
+      "timestamp": "1785527097"
+    },
+    {
+      "sig": "3hQVrRcxCQ8TMrY9Nh5w3FU8CCw6v87FMQDrpqf5Wxa3Ao4sr7nJcN2FUigysfQuxcZy4PEWFD4CqYCGwXfDo8bf",
+      "agent": "HqSbZLJPjd6NxhG1qtxd9PT6mX7B4PZTuBnyKuEAkmCV",
+      "compartment": "GWh2ob4gWQsqv82gTYrFvq3a3KN4xBJRCvSNhbuMYcBb",
+      "destination": "8TKNknfmrmVcKktgZAwvcRtXX5EFxqaVxxyL22oM5Mpq",
+      "amount": "7000000",
+      "blocked": false,
+      "reason": 0,
+      "timestamp": "1785527095"
+    },
+    {
+      "sig": "Ydav8YYGgCBt1mX8LzRJZuGYgcWPv9w8yCYWyxUtzBKNchDeCDo74kRhSsfiEDdWM6zpQ5QuNA4DKbH22h2fQvH",
+      "agent": "HqSbZLJPjd6NxhG1qtxd9PT6mX7B4PZTuBnyKuEAkmCV",
+      "compartment": "GWh2ob4gWQsqv82gTYrFvq3a3KN4xBJRCvSNhbuMYcBb",
+      "destination": "8TKNknfmrmVcKktgZAwvcRtXX5EFxqaVxxyL22oM5Mpq",
+      "amount": "14000000",
+      "blocked": false,
+      "reason": 0,
+      "timestamp": "1785527093"
+    },
+    {
+      "sig": "39DtZBm5svd4vQWehxAdfkTyiY9LrnTZx527hPMiwEKWvb4Vip4SLm4kDX9YXv9ezGuPgTwT8z48YWZBhj6bKknu",
+      "agent": "HqSbZLJPjd6NxhG1qtxd9PT6mX7B4PZTuBnyKuEAkmCV",
+      "compartment": "GWh2ob4gWQsqv82gTYrFvq3a3KN4xBJRCvSNhbuMYcBb",
+      "destination": "8TKNknfmrmVcKktgZAwvcRtXX5EFxqaVxxyL22oM5Mpq",
+      "amount": "23000000",
+      "blocked": false,
+      "reason": 0,
+      "timestamp": "1785527091"
+    },
+    {
+      "sig": "3A5ZPKaPvt4XCnFZXfPvPonstF1qwWhPSYxZz5u2RSXvThph9WSWxmDkFMGEAQbbBwKWtb5H5WK7sYbsaAoNofWc",
+      "agent": "C4QBTzHJR2e1oYSegMKuRdg5B5pV4JnQ554PFfQ3kNEa",
+      "compartment": "6P4smkT4KNHJpoXQi9tsX4wUUz6vEojxigdUqXcq1Ds6",
+      "destination": "8TKNknfmrmVcKktgZAwvcRtXX5EFxqaVxxyL22oM5Mpq",
+      "amount": "120000000",
+      "blocked": true,
+      "reason": 1,
+      "timestamp": "1785527088"
+    },
+    {
+      "sig": "4y17WhqVvm5Uin8PEwVcKfJ7kWGmrRKwxveN8EybR8iq3XeYBZVLrC9zH8SAxocwqjbuEAJL6giC4SRnQrRG1AEY",
+      "agent": "C4QBTzHJR2e1oYSegMKuRdg5B5pV4JnQ554PFfQ3kNEa",
+      "compartment": "6P4smkT4KNHJpoXQi9tsX4wUUz6vEojxigdUqXcq1Ds6",
+      "destination": "8TKNknfmrmVcKktgZAwvcRtXX5EFxqaVxxyL22oM5Mpq",
+      "amount": "7000000",
+      "blocked": false,
+      "reason": 0,
+      "timestamp": "1785527085"
+    },
+    {
+      "sig": "5uNWy1pVLg48ZeD4CGsAsUXEKLHqwGPZoRV9uKGpPYZJqytCe937aVDRzQs1VKJapCgXbaQ1YWJVCaRCqMLJSGzq",
+      "agent": "C4QBTzHJR2e1oYSegMKuRdg5B5pV4JnQ554PFfQ3kNEa",
+      "compartment": "6P4smkT4KNHJpoXQi9tsX4wUUz6vEojxigdUqXcq1Ds6",
+      "destination": "8TKNknfmrmVcKktgZAwvcRtXX5EFxqaVxxyL22oM5Mpq",
+      "amount": "14000000",
+      "blocked": false,
+      "reason": 0,
+      "timestamp": "1785527083"
+    },
+    {
+      "sig": "5fjuL19P9FMcNSXrp45RgyGRornQa2xTdvC9qzsS7dTMJgoSSZ4sCicwH5cUUFkbvLRfSVi66LdnQVpmwFAVfQXq",
+      "agent": "C4QBTzHJR2e1oYSegMKuRdg5B5pV4JnQ554PFfQ3kNEa",
+      "compartment": "6P4smkT4KNHJpoXQi9tsX4wUUz6vEojxigdUqXcq1Ds6",
+      "destination": "8TKNknfmrmVcKktgZAwvcRtXX5EFxqaVxxyL22oM5Mpq",
+      "amount": "20000000",
+      "blocked": false,
+      "reason": 0,
+      "timestamp": "1785527081"
+    },
+    {
+      "sig": "5g86Er2QBCMgVwiS882QPsaCXfRaXDPXbt6sTSPtEiV94XwMWodUA9JxUZKjd6PkcMP9uNVabReFAnvuStUtkvaG",
+      "agent": "CjrpuKA5wnCA9Tt2aKxJwxKj1bAG6P2mZVtCF3hSdi9q",
+      "compartment": "HWFRZ4syUWGkLG2WK47tKybbt8w4nFuVAJfzbk2VTZSH",
+      "destination": "8TKNknfmrmVcKktgZAwvcRtXX5EFxqaVxxyL22oM5Mpq",
+      "amount": "90000000",
+      "blocked": true,
+      "reason": 1,
+      "timestamp": "1785527078"
+    },
+    {
+      "sig": "3niuHu8cDduHWJQGZqHihqxXGdMxNBAom8eNvrjqqgqJvCMBfU5FVBgguUaPT2UmZ6RSx1ke9s2RATmi2AW7joMq",
+      "agent": "CjrpuKA5wnCA9Tt2aKxJwxKj1bAG6P2mZVtCF3hSdi9q",
+      "compartment": "HWFRZ4syUWGkLG2WK47tKybbt8w4nFuVAJfzbk2VTZSH",
+      "destination": "7zc2QkBQT9Np65KTpGpbf2chLyZBVC2RjpkznUXchFjs",
+      "amount": "13000000",
+      "blocked": false,
+      "reason": 0,
+      "timestamp": "1785527076"
+    },
+    {
+      "sig": "4ppK1AuEFoBwU9YjbpCzXAJNyve7LLZmALJfyEKQLGQcUrg5nPEsmhLBU27mkChRPotDP7uYWeBKhFQZffnKspJ8",
+      "agent": "CjrpuKA5wnCA9Tt2aKxJwxKj1bAG6P2mZVtCF3hSdi9q",
+      "compartment": "HWFRZ4syUWGkLG2WK47tKybbt8w4nFuVAJfzbk2VTZSH",
+      "destination": "7zc2QkBQT9Np65KTpGpbf2chLyZBVC2RjpkznUXchFjs",
+      "amount": "12000000",
+      "blocked": false,
+      "reason": 0,
+      "timestamp": "1785527074"
+    }
+  ]
+}

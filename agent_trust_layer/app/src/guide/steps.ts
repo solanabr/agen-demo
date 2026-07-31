@@ -95,7 +95,7 @@ export const GUIDE_STEPS: GuideStep[] = [
     phase: "Polish",
     title: "Sweat the demo path",
     story:
-      "After everything worked, we tuned the path a viewer actually walks: the app now lands on the wallet-less Explorer so first paint is live network data, heavy modes lazy-load behind it, the activity feed caches between tab switches instead of re-downloading 40 transactions, polling pauses when the tab is hidden, and the seeder ran extra waves so devnet looks alive — including topping compartments back up when demo agents spent them down.",
+      "After everything worked, we tuned the path a viewer actually walks: the app lands on the wallet-less Explorer and paints a baked on-chain snapshot in well under a second — real numbers before any RPC answers — then hydrates live. Heavy modes lazy-load behind it, the activity feed caches between tab switches instead of re-downloading history, polling pauses when the tab is hidden, and the seeder ran extra waves so devnet looks alive — including topping compartments back up when demo agents spent them down.",
     prompt:
       "Seed even more devnet usage data, and review whether we're being efficient with caching so everything feels smooth.",
     tip: "Judges never see your architecture first — they see whether the first ten seconds load fast and look alive. Budget real time for exactly that.",

@@ -1,13 +1,18 @@
 import { ecosystemTotals, type EcosystemData } from "../hooks/useExplorerReads";
 import { Money } from "../studio/ui/Money";
 import { ActivityFeed } from "../studio/ActivityFeed";
+import { relativeTime } from "../lib/format";
 
 export function EcosystemStats({
   data,
   loading,
+  fromSnapshot = false,
+  generatedAt = null,
 }: {
   data: EcosystemData;
   loading: boolean;
+  fromSnapshot?: boolean;
+  generatedAt?: string | null;
 }) {
   const totals = ecosystemTotals(data);
 
@@ -31,6 +36,11 @@ export function EcosystemStats({
             Total settled across the network
           </div>
           <Money amount={totals.totalSettled} big />
+          {fromSnapshot && generatedAt && (
+            <div className="muted" style={{ fontSize: 10.5, marginTop: 6 }}>
+              snapshot · as of {relativeTime(generatedAt)} · refreshing…
+            </div>
+          )}
         </div>
         <div style={{ display: "flex", gap: 22, flexWrap: "wrap" }}>
           <Stat label="Organizations" value={totals.orgCount} />

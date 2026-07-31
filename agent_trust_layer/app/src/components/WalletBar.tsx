@@ -3,6 +3,10 @@ import { useConnection, useWallet } from "@solana/wallet-adapter-react";
 import { WalletMultiButton } from "@solana/wallet-adapter-react-ui";
 import { LAMPORTS_PER_SOL } from "@solana/web3.js";
 import { Addr } from "./Addr";
+// Loaded with the lazy WalletBar chunk (not the landing bundle). WalletBar is
+// Suspense-gated, so its render is deferred until this CSS is applied — no
+// flash-of-unstyled button/modal.
+import "@solana/wallet-adapter-react-ui/styles.css";
 
 export function WalletBar() {
   const { connection } = useConnection();

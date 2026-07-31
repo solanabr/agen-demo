@@ -61,10 +61,15 @@ const USDC = (n) => new BN(Math.round(n * 1_000_000));
 const explorerUrl = (sig) => `https://explorer.solana.com/tx/${sig}?cluster=devnet`;
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 
+// Agent names are `agent/<orgIdx>/<agentIdx>` derived keys — appending agents
+// to an existing org or new orgs at the end keeps all prior PDAs stable.
 const ORGS = [
-  { name: "Acme Research", agents: ["research-scout", "paper-buyer"] },
-  { name: "Nimbus Ops", agents: ["infra-bot", "oncall-agent"] },
-  { name: "Vector Labs", agents: ["data-curator", "eval-runner"] },
+  { name: "Acme Research", agents: ["research-scout", "paper-buyer", "citation-checker"] },
+  { name: "Nimbus Ops", agents: ["infra-bot", "oncall-agent", "cost-optimizer"] },
+  { name: "Vector Labs", agents: ["data-curator", "eval-runner", "label-buyer"] },
+  { name: "Meridian Desk", agents: ["fx-quoter", "settlement-bot", "invoice-payer"] },
+  { name: "Halcyon Studio", agents: ["asset-buyer", "render-agent", "license-bot"] },
+  { name: "Southbank Collective", agents: ["bounty-payer", "grant-scout", "event-agent"] },
 ];
 
 // Fictional-but-plausible sponsored-rule campaigns ("coupons for agents").
@@ -72,11 +77,17 @@ const CAMPAIGNS = [
   { key: "helius", name: "Helius Infra Credits", rebateBps: 500, maxRebate: 25, fund: 400 },
   { key: "jupiter", name: "Jupiter Swap Rebates", rebateBps: 300, maxRebate: 15, fund: 300 },
   { key: "ironforge", name: "Ironforge Compute Rewards", rebateBps: 750, maxRebate: 30, fund: 250 },
+  { key: "triton", name: "Triton RPC Cashback", rebateBps: 400, maxRebate: 20, fund: 350 },
+  { key: "shadow", name: "Shadow Storage Credits", rebateBps: 600, maxRebate: 18, fund: 220 },
+  { key: "pyth", name: "Pyth Data Rebates", rebateBps: 250, maxRebate: 12, fund: 280 },
 ];
 
 const COSIGNERS = [
   { key: "guardian-alice", fee: 0.5 },
   { key: "guardian-bob", fee: 1 },
+  { key: "guardian-carol", fee: 0.25 },
+  { key: "sentinel-dao", fee: 2 },
+  { key: "guardian-eve", fee: 0.75 },
 ];
 
 // ---------------------------------------------------------------------------
@@ -200,7 +211,8 @@ async function main() {
   // -------------------------------------------------------------------
   console.log("\n--- Phase 1: keys & funding ---");
   const orgKeys = ORGS.map((o, i) => derivedKeypair(`org/${i}`));
-  const agentKeys = ORGS.flatMap((o, i) => o.agents.map((_, j) => derivedKeypair(`agent/${i}/${j}`)));
+  const orgAgents = ORGS.map((o, i) => o.agents.map((_, j) => derivedKeypair(`agent/${i}/${j}`)));
+  const agentKeys = orgAgents.flat();
   const sponsorKeys = CAMPAIGNS.map((c) => derivedKeypair(`sponsor/${c.key}`));
   const vendorKeys = CAMPAIGNS.map((c) => derivedKeypair(`vendor/${c.key}`));
   const cosignerKeys = COSIGNERS.map((c) => derivedKeypair(`cosigner/${c.key}`));
@@ -247,9 +259,23 @@ async function main() {
     saveState(state);
     console.log(`  created mint ${mint.toBase58()}`);
   }
-  const deployerUsdc = (
-    await getOrCreateAssociatedTokenAccount(connection, deployer, mint, deployer.publicKey)
-  ).address;
+  // getOrCreateAssociatedTokenAccount can throw TokenAccountNotFoundError on
+  // devnet when the read-back races the just-confirmed create — retry it.
+  async function ensureAta(owner) {
+    for (let attempt = 0; ; attempt++) {
+      try {
+        return (await getOrCreateAssociatedTokenAccount(connection, deployer, mint, owner)).address;
+      } catch (e) {
+        if (attempt < 3 && String(e?.name ?? e).includes("TokenAccountNotFound")) {
+          await sleep(2_000);
+          continue;
+        }
+        throw e;
+      }
+    }
+  }
+
+  const deployerUsdc = await ensureAta(deployer.publicKey);
   await mintTo(connection, deployer, mint, deployerUsdc, deployer, 100_000n * 1_000_000n);
   console.log(`  minted 100,000 tUSDC to deployer ATA ${deployerUsdc.toBase58()}`);
 
@@ -310,9 +336,7 @@ async function main() {
     }
 
     // Give the org tUSDC and deposit into the treasury.
-    const orgUsdc = (
-      await getOrCreateAssociatedTokenAccount(connection, deployer, mint, org.publicKey)
-    ).address;
+    const orgUsdc = await ensureAta(org.publicKey);
     await mintTo(connection, deployer, mint, orgUsdc, deployer, 5_000n * 1_000_000n);
     await sendTx(
       `deposit 2,000 tUSDC (${ORGS[i].name})`,
@@ -331,7 +355,7 @@ async function main() {
     );
 
     for (let j = 0; j < ORGS[i].agents.length; j++) {
-      const agent = agentKeys[i * 2 + j];
+      const agent = orgAgents[i][j];
       const reputation = pdas.reputation(agent.publicKey);
       if (!(await exists(reputation))) {
         await sendTx(
@@ -349,10 +373,13 @@ async function main() {
         );
       }
 
-      // Varied policies. Org 3 agent 1 uses the listed cosigner guardian-alice;
-      // everyone else co-signs with their org key.
+      // Varied policies. A few compartments use listed marketplace co-signers
+      // (so CosignEvents + listing stats accrue); the rest co-sign with the org.
+      const listedCosignerIdx = { "2/0": 0, "3/1": 1, "4/2": 2, "5/0": 3 }[`${i}/${j}`];
       const humanCosigner =
-        i === 2 && j === 0 ? cosignerKeys[0].publicKey : org.publicKey;
+        listedCosignerIdx !== undefined
+          ? cosignerKeys[listedCosignerIdx].publicKey
+          : org.publicKey;
       const cfg = {
         cap: 500 + i * 200, // per-day cap in tUSDC
         maxPerTx: 40 + j * 30,
@@ -414,7 +441,7 @@ async function main() {
       const campaignVault = ata(campaign, mint);
 
       // Vendor destination ATA (where agents pay the sponsor's service).
-      await getOrCreateAssociatedTokenAccount(connection, deployer, mint, vendor.publicKey);
+      await ensureAta(vendor.publicKey);
 
       if (!(await exists(campaign))) {
         await sendTx(
@@ -444,9 +471,7 @@ async function main() {
       }
 
       // Sponsor funds its pool from deployer-minted tUSDC.
-      const sponsorUsdc = (
-        await getOrCreateAssociatedTokenAccount(connection, deployer, mint, sponsor.publicKey)
-      ).address;
+      const sponsorUsdc = await ensureAta(sponsor.publicKey);
       await mintTo(connection, deployer, mint, sponsorUsdc, deployer, BigInt(spec.fund) * 1_000_000n);
       await sendTx(
         `fund_campaign "${spec.name}" +${spec.fund} tUSDC (protocol skims ${PROTOCOL_FEE_BPS} bps)`,
@@ -471,7 +496,7 @@ async function main() {
     // Clip coupons: enroll roughly half the compartments, round-robin campaigns.
     console.log("\n--- Phase 5b: clip coupons ---");
     for (let k = 0; k < compartments.length; k++) {
-      if (k % 2 === 1) continue; // half
+      if (k % 3 === 2) continue; // two thirds enrolled
       const comp = compartments[k];
       const camp = campaignPdas[k % campaignPdas.length];
       const clip = pdas.clip(camp.campaign, comp.compartment);
@@ -522,9 +547,7 @@ async function main() {
   saveState(state);
   console.log(`  wave ${wave}`);
   const genericVendor = derivedKeypair("vendor/generic");
-  const genericVendorAta = (
-    await getOrCreateAssociatedTokenAccount(connection, deployer, mint, genericVendor.publicKey)
-  ).address;
+  const genericVendorAta = await ensureAta(genericVendor.publicKey);
 
   for (const comp of compartments) {
     const spendAccounts = (destinationAta) => ({
@@ -625,9 +648,9 @@ async function main() {
   // The compartment whose policy names guardian-alice as cosigner (org 3 / agent 1)
   // runs the marketplace-fee approval; a plain org-cosigned compartment runs one
   // too so both approve_spend shapes appear in the history every wave.
-  const marketplaceComp = compartments.find((c) => !c.humanCosigner.equals(c.org.publicKey));
+  const marketplaceComps = compartments.filter((c) => !c.humanCosigner.equals(c.org.publicKey));
   const plainComp = compartments.find((c) => c.humanCosigner.equals(c.org.publicKey));
-  for (const comp of [marketplaceComp, plainComp].filter(Boolean)) {
+  for (const comp of [...marketplaceComps, plainComp].filter(Boolean)) {
     const nonce = Date.now();
     // Above threshold, but never more than the compartment can actually settle
     // (the spend burst above already drained part of the 300 tUSDC funding).
@@ -643,7 +666,9 @@ async function main() {
     }
     const amount = USDC(approveUsdc);
     const pending = pdas.pending(comp.compartment, nonce);
-    const cosignerKp = comp.humanCosigner.equals(comp.org.publicKey) ? comp.org : cosignerKeys[0];
+    const cosignerKp = comp.humanCosigner.equals(comp.org.publicKey)
+      ? comp.org
+      : cosignerKeys.find((k) => k.publicKey.equals(comp.humanCosigner));
 
     await sendTx(
       `request_human_approval ${approveUsdc} tUSDC (${comp.agentName})`,
@@ -675,9 +700,7 @@ async function main() {
       tokenProgram: TOKEN_PROGRAM_ID,
     };
     if (hasCampaigns && !comp.humanCosigner.equals(comp.org.publicKey)) {
-      const feeAta = (
-        await getOrCreateAssociatedTokenAccount(connection, deployer, mint, cosignerKp.publicKey)
-      ).address;
+      const feeAta = await ensureAta(cosignerKp.publicKey);
       approveAccounts.listing = pdas.cosigner(cosignerKp.publicKey);
       approveAccounts.cosignerFeeAta = feeAta;
     } else {
