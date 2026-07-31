@@ -3,10 +3,11 @@ import { MintProvider } from "./context/MintContext";
 import { WalletBar } from "./components/WalletBar";
 import { AdvancedPanel } from "./AdvancedPanel";
 import { StudioApp } from "./studio/StudioApp";
+import { ExplorerApp } from "./explorer/ExplorerApp";
 import { PROGRAM_ID, explorerAddr } from "./lib/constants";
 import { Addr } from "./components/Addr";
 
-type Mode = "studio" | "advanced";
+type Mode = "studio" | "explore" | "advanced";
 
 function App() {
   const [mode, setMode] = useState<Mode>("studio");
@@ -71,7 +72,9 @@ function App() {
           </div>
         </header>
 
-        {mode === "studio" ? <StudioApp /> : <AdvancedPanel />}
+        {mode === "studio" && <StudioApp />}
+        {mode === "explore" && <ExplorerApp />}
+        {mode === "advanced" && <AdvancedPanel />}
       </div>
     </MintProvider>
   );
@@ -96,7 +99,7 @@ function ModeToggle({
         gap: 2,
       }}
     >
-      {(["studio", "advanced"] as const).map((m) => (
+      {(["studio", "explore", "advanced"] as const).map((m) => (
         <button
           key={m}
           role="tab"
@@ -114,7 +117,7 @@ function ModeToggle({
             color: mode === m ? "#06140d" : "var(--muted)",
           }}
         >
-          {m === "studio" ? "Simple" : "Advanced"}
+          {m === "studio" ? "Simple" : m === "explore" ? "Explore" : "Advanced"}
         </button>
       ))}
     </div>

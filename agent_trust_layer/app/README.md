@@ -1,32 +1,53 @@
-# React + TypeScript + Vite
+# Agen — app
 
-This template provides a minimal setup to get React working in Vite with HMR and some Oxlint rules.
+Vite + React 19 SPA for the `agent_trust_layer` program. Connects a wallet, reads on-chain accounts, and builds/sends the program's instructions. No backend — everything talks directly to a Solana RPC.
 
-Currently, two official plugins are available:
+## Three modes
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+A pill toggle in the header (`src/App.tsx`) switches between three views of the same on-chain state:
 
-## React Compiler
+| Mode | For | What it shows |
+|---|---|---|
+| **Simple** (`src/studio/`) | Org operators | Plain-language onboarding, agent cards with budget progress bars, an approvals inbox, and an activity feed — no pubkeys or base units on screen unless you ask for them. |
+| **Explore** (`src/explorer/`) | Anyone, no wallet needed | A wallet-less, program-wide view: ecosystem stats (orgs, agents, total settled, violations blocked), the campaign directory with a one-click "clip this coupon" action, an agent trust leaderboard, and the co-signer directory. Polls every 30s via `useEcosystem` (`src/hooks/useExplorerReads.ts`). |
+| **Advanced** (`src/AdvancedPanel.tsx`) | Integrators / debugging | One raw instruction card per program instruction — the accounts and arguments as the program actually sees them. |
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+Explore mode detects whether the connected RPC's on-chain IDL carries the campaign/cosigner instructions (`hasCampaigns()` in `src/lib/campaigns.ts`) and shows a "rolling out" placeholder instead of erroring if it doesn't.
 
-## Expanding the Oxlint configuration
+## Environment setup
 
-If you are developing a production application, we recommend enabling type-aware lint rules by installing `oxlint-tsgolint` and editing `.oxlintrc.json`:
+Copy `app/.env.local.example` if present, or create `app/.env.local` directly:
 
-```json
-{
-  "$schema": "./node_modules/oxlint/configuration_schema.json",
-  "plugins": ["react", "typescript", "oxc"],
-  "options": {
-    "typeAware": true
-  },
-  "rules": {
-    "react/rules-of-hooks": "error",
-    "react/only-export-components": ["warn", { "allowConstantExport": true }]
-  }
-}
+```bash
+VITE_RPC_URL=https://your-devnet-rpc-endpoint
 ```
 
-See the [Oxlint rules documentation](https://oxc.rs/docs/guide/usage/linter/rules) for the full list of rules and categories.
+`app/.env.local` is gitignored — **never commit an RPC URL that embeds an API key**. The app falls back to the public `https://api.devnet.solana.com` endpoint if `VITE_RPC_URL` is unset, which works but rate-limits quickly under repeated polling (Explore mode's 30s ecosystem poll in particular).
+
+## Test-mint flow
+
+The program moves real SPL tokens, so every card needs a mint to work against. The **Devnet Setup** panel (`src/components/DevnetSetupPanel.tsx`, surfaced in Advanced mode) gives two paths:
+
+- **Create new test mint** — mints a fresh 6-decimal SPL token (mint authority = your connected wallet), creates your ATA, and mints 10,000 test tokens to it in one transaction (`createTestMint` in `src/lib/testMint.ts`). "Top up" mints more to the same mint later.
+- **Use an existing mint** — paste a mint pubkey directly. Paste the seeded devnet test mint to see and interact with the demo data populated by `scripts/seed-devnet-demo.mjs`:
+
+  ```
+  n2TaMtQvEAA6irTSP3FBn2VvkuhisgxVYEDHf7VxXXt
+  ```
+
+The selected mint is held in `MintContext` and used as the default across every card and the Explorer.
+
+## Scripts
+
+```bash
+npm install
+npm run dev      # dev server with HMR
+npm run build    # tsc -b && vite build
+npm run lint      # oxlint
+```
+
+Seeding devnet demo data (orgs, agents, campaigns, spend activity) is run from the parent directory, not here:
+
+```bash
+cd .. && node scripts/seed-devnet-demo.mjs
+```

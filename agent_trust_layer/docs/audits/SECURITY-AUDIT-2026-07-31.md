@@ -82,3 +82,27 @@ PDA-gated signing with seeds from validated account-data (never client args) →
 - [ ] Complete qedgen Lean proofs for core invariants.
 - [ ] Independent professional audit before real funds.
 - [ ] Off-chain reputation scorer that filters self-dealing.
+
+---
+
+## Addendum — 2026-07-31 (post-audit): campaigns + co-signer marketplace
+
+This audit's scope (above) predates the sponsored-rules campaign feature and the co-signer marketplace, both shipped after this report was written: 4 new accounts (`ProtocolConfig`, `Campaign`, `CouponClip`, `CosignerListing`) and 11 new instructions (`initialize_protocol`, `update_protocol_config`, `create_campaign`, `fund_campaign`, `set_campaign_status`, `close_campaign`, `clip_coupon`, `unclip_coupon`, `agent_spend_sponsored`, `register_cosigner`, `update_cosigner_listing`), bringing the program to 21 instructions, plus 28 new LiteSVM tests (37 pre-existing + 28 new = 65 total, all green). Design and rationale: [`docs/CAMPAIGNS.md`](../../../docs/CAMPAIGNS.md).
+
+New attack-surface considerations, and what's already mitigated by design (not just noted):
+
+- **Agent self-enrollment in a favorable campaign.** Mitigated: `clip_coupon` requires `policy.authority == org_authority`, so only the org — never the agent — can enroll a compartment. An agent cannot expand its own effective allowlist via a clip.
+- **Rebate-cap reset via unclip → re-clip.** Mitigated: `unclip_coupon` requires the campaign be `CLOSED` or past `end_time`; a `Campaign` account is deliberately kept alive (not closed) by `close_campaign` specifically so this check has something to verify against. Re-clipping while a campaign is live — which would zero `CouponClip.rebate_claimed` and blow through the lifetime cap — is not reachable.
+- **Rebate insolvency blocking a settled spend.** Mitigated: in `agent_spend_sponsored`, the rebate transfer happens strictly after the primary settlement CPI, and its amount is clamped to `min(computed rebate, remaining per-compartment cap, vault balance)`. A paused, expired, or depleted campaign pays a zero rebate rather than failing the instruction — an agent's payment obligation never depends on a sponsor's solvency.
+- **Fee bypass via race on campaign creation.** Mitigated: `CreateCampaign` requires the `ProtocolConfig` singleton account in its context (read, not written), which only exists once `initialize_protocol` has run. A campaign cannot be created — and therefore cannot be funded — before the fee configuration exists, closing the window where funding might slip in unfeed.
+- **Co-signer fee routed to the wrong destination.** Mitigated: `approve_spend`'s optional trailing accounts are checked with `ListingMismatch` — the listing must belong to the policy's own `human_cosigner`, and the fee ATA's owner must match the listing's authority. A client cannot redirect the fee by supplying a mismatched listing/ATA pair.
+- **Co-signer fee blocking an approved settlement.** Mitigated: the fee is paid only if the compartment ATA balance (reloaded post-settlement) still covers it; otherwise it's silently skipped. Same non-blocking principle as the campaign rebate.
+
+Not yet independently re-verified for this feature (carried over as open items, in addition to the pre-existing mainnet-readiness checklist above):
+
+- No dedicated unit-test coverage audit pass on the 28 new tests beyond the fact that they exist and pass — a fresh reviewer should confirm they exercise adversarial paths (wrong-org clip attempts, double-clip, unclip-while-active, mismatched listing) and not only happy paths.
+- Trident fuzz invariants (I1–I8) have not been extended to cover campaign/clip/rebate state — fuzzing to date only exercises the pre-campaign surface.
+- Surfpool E2E (`agent_trust_layer/integration/`) covers the pre-campaign lifecycle only; no campaign-flow E2E exists yet.
+- The `opt-level` change from `3` to `"s"` (see [`docs/ARCHITECTURE.md`](../../../docs/ARCHITECTURE.md#compute-units)) has not been independently reviewed for any behavioral difference beyond CU and binary size — it should be treated as identical logic at a different codegen setting, but that assumption has not been adversarially tested.
+
+**Recommendation: a follow-up audit pass covering the campaign/cosigner surface specifically is required before any mainnet consideration.** This addendum documents what was already designed defensively; it is not a substitute for independent review of the new code.
