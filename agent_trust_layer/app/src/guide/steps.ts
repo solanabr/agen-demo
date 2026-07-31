@@ -86,7 +86,7 @@ export const GUIDE_STEPS: GuideStep[] = [
     phase: "Package",
     title: "Package like a winner",
     story:
-      "Release pass: hardened gitignore and pinned CI before the first public commit, a seeded devnet (78 transactions of realistic activity), the wallet-less Explorer you're looking at, a real README with architecture diagrams, and docs — including the build journal this timeline is distilled from.",
+      "Release pass: hardened gitignore and pinned CI before the first public commit, a seeded devnet (200+ transactions of realistic activity), the wallet-less Explorer you're looking at, a real README with architecture diagrams, and docs — including the build journal this timeline is distilled from.",
     prompt:
       "Final release run: seed devnet with realistic activity, add a public explorer, scan for disclosure risks, and write docs a newcomer can follow.",
     tip: "The last 10% — README, live data, a demo that loads without a wallet — is what separates 'cool repo' from 'winner'.",
@@ -111,7 +111,7 @@ const PHASE_COLORS: Record<string, string> = {
   Audit: "var(--crit)",
   Improve: "#FF8AC6",
   Package: "var(--violet)",
-  Demo: "#FFD27A",
+  Polish: "#FFD27A",
 };
 
 export function phaseColor(phase: string): string {
