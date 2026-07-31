@@ -1,7 +1,8 @@
-import { useCallback, useEffect, useState } from "react";
+import { useCallback, useState } from "react";
 import type { PublicKey } from "@solana/web3.js";
 import { useConnection } from "@solana/wallet-adapter-react";
 import { useReadOnlyProgram } from "./useProgram";
+import { usePolling } from "./usePolling";
 import { treasuryPda, policyPda, reputationPda, ataFor } from "../lib/pda";
 import type {
   TreasuryAccount,
@@ -41,11 +42,7 @@ export function useTreasury(orgAuthority: PublicKey | null) {
     }
   }, [orgAuthority, program]);
 
-  useEffect(() => {
-    refresh();
-    const id = setInterval(refresh, POLL_MS);
-    return () => clearInterval(id);
-  }, [refresh]);
+  usePolling(refresh, POLL_MS);
 
   return { treasury, treasuryPk, loading, refresh };
 }
@@ -67,11 +64,7 @@ export function useTokenBalance(ata: PublicKey | null) {
     }
   }, [ata, connection]);
 
-  useEffect(() => {
-    refresh();
-    const id = setInterval(refresh, POLL_MS);
-    return () => clearInterval(id);
-  }, [refresh]);
+  usePolling(refresh, POLL_MS);
 
   return { balance, refresh };
 }
@@ -106,11 +99,7 @@ export function useCompartments(treasuryPk: PublicKey | null) {
     }
   }, [treasuryPk, program]);
 
-  useEffect(() => {
-    refresh();
-    const id = setInterval(refresh, POLL_MS);
-    return () => clearInterval(id);
-  }, [refresh]);
+  usePolling(refresh, POLL_MS);
 
   return { compartments, loading, refresh };
 }
@@ -132,11 +121,7 @@ export function useCompartment(compartmentPk: PublicKey | null) {
     }
   }, [compartmentPk, program]);
 
-  useEffect(() => {
-    refresh();
-    const id = setInterval(refresh, POLL_MS);
-    return () => clearInterval(id);
-  }, [refresh]);
+  usePolling(refresh, POLL_MS);
 
   return { account, refresh };
 }
@@ -162,11 +147,7 @@ export function usePolicy(compartmentPk: PublicKey | null) {
     }
   }, [compartmentPk, program]);
 
-  useEffect(() => {
-    refresh();
-    const id = setInterval(refresh, POLL_MS);
-    return () => clearInterval(id);
-  }, [refresh]);
+  usePolling(refresh, POLL_MS);
 
   return { policy, policyPk, refresh };
 }
@@ -197,11 +178,7 @@ export function usePendingForCompartment(compartmentPk: PublicKey | null) {
     }
   }, [compartmentPk, program]);
 
-  useEffect(() => {
-    refresh();
-    const id = setInterval(refresh, POLL_MS);
-    return () => clearInterval(id);
-  }, [refresh]);
+  usePolling(refresh, POLL_MS);
 
   return { pending, refresh };
 }
@@ -246,11 +223,7 @@ export function usePendingForOrg(
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [key, program]);
 
-  useEffect(() => {
-    refresh();
-    const id = setInterval(refresh, POLL_MS);
-    return () => clearInterval(id);
-  }, [refresh]);
+  usePolling(refresh, POLL_MS);
 
   return { pending, loading, refresh };
 }
@@ -284,11 +257,7 @@ export function useAggregatedSpend(
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [key, program]);
 
-  useEffect(() => {
-    refresh();
-    const id = setInterval(refresh, POLL_MS);
-    return () => clearInterval(id);
-  }, [refresh]);
+  usePolling(refresh, POLL_MS);
 
   return { total, refresh };
 }
@@ -311,11 +280,7 @@ export function useReputation(agentAuthority: PublicKey | null) {
     }
   }, [agentAuthority, program]);
 
-  useEffect(() => {
-    refresh();
-    const id = setInterval(refresh, POLL_MS);
-    return () => clearInterval(id);
-  }, [refresh]);
+  usePolling(refresh, POLL_MS);
 
   return { reputation, refresh };
 }

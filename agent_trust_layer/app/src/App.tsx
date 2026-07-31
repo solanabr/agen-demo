@@ -1,12 +1,21 @@
-import { useState } from "react";
+import { Suspense, lazy, useState } from "react";
 import { MintProvider } from "./context/MintContext";
 import { WalletBar } from "./components/WalletBar";
-import { AdvancedPanel } from "./AdvancedPanel";
-import { StudioApp } from "./studio/StudioApp";
 import { ExplorerApp } from "./explorer/ExplorerApp";
-import { GuideApp } from "./guide/GuideApp";
 import { PROGRAM_ID, explorerAddr } from "./lib/constants";
 import { Addr } from "./components/Addr";
+
+// Explore is the landing view (eager); the rest split into their own chunks —
+// Studio drags in the wallet-adapter signing surface, so it benefits most.
+const StudioApp = lazy(() =>
+  import("./studio/StudioApp").then((m) => ({ default: m.StudioApp })),
+);
+const GuideApp = lazy(() =>
+  import("./guide/GuideApp").then((m) => ({ default: m.GuideApp })),
+);
+const AdvancedPanel = lazy(() =>
+  import("./AdvancedPanel").then((m) => ({ default: m.AdvancedPanel })),
+);
 
 type Mode = "studio" | "explore" | "guide" | "advanced";
 
@@ -83,12 +92,27 @@ function App() {
           </div>
         </header>
 
-        {mode === "studio" && <StudioApp />}
         {mode === "explore" && <ExplorerApp />}
-        {mode === "guide" && <GuideApp />}
-        {mode === "advanced" && <AdvancedPanel />}
+        {mode !== "explore" && (
+          <Suspense fallback={<ModeLoading />}>
+            {mode === "studio" && <StudioApp />}
+            {mode === "guide" && <GuideApp />}
+            {mode === "advanced" && <AdvancedPanel />}
+          </Suspense>
+        )}
       </div>
     </MintProvider>
+  );
+}
+
+function ModeLoading() {
+  return (
+    <div
+      className="muted"
+      style={{ textAlign: "center", padding: "80px 20px", fontSize: 13 }}
+    >
+      Loading…
+    </div>
   );
 }
 

@@ -1,6 +1,7 @@
-import { useCallback, useEffect, useState } from "react";
+import { useCallback, useRef, useState } from "react";
 import type { PublicKey } from "@solana/web3.js";
 import { useReadOnlyProgram } from "./useProgram";
+import { usePolling } from "./usePolling";
 import {
   fetchAllCampaigns,
   fetchAllClips,
@@ -47,8 +48,13 @@ export function useEcosystem() {
   const program = useReadOnlyProgram();
   const [data, setData] = useState<EcosystemData>(EMPTY);
   const [loading, setLoading] = useState(true);
+  const inFlight = useRef(false);
 
   const refresh = useCallback(async () => {
+    // Skip if a previous (possibly slow) refresh is still running so a stalled
+    // fetch can't overlap the next poll tick.
+    if (inFlight.current) return;
+    inFlight.current = true;
     setLoading(true);
     try {
       const [treasuries, compartments, reputations, policies] =
@@ -86,19 +92,15 @@ export function useEcosystem() {
         cosigners,
         campaignsAvailable,
       });
-    } catch (e) {
-      // devnet RPC hiccup — keep last good data
-      console.error("[explorer] ecosystem refresh failed:", e);
+    } catch {
+      // devnet RPC hiccup — keep last good data, next tick retries
     } finally {
+      inFlight.current = false;
       setLoading(false);
     }
   }, [program]);
 
-  useEffect(() => {
-    refresh();
-    const id = setInterval(refresh, POLL_MS);
-    return () => clearInterval(id);
-  }, [refresh]);
+  usePolling(refresh, POLL_MS);
 
   return { data, loading, refresh };
 }

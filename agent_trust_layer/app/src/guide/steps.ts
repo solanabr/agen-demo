@@ -91,6 +91,15 @@ export const GUIDE_STEPS: GuideStep[] = [
       "Final release run: seed devnet with realistic activity, add a public explorer, scan for disclosure risks, and write docs a newcomer can follow.",
     tip: "The last 10% — README, live data, a demo that loads without a wallet — is what separates 'cool repo' from 'winner'.",
   },
+  {
+    phase: "Polish",
+    title: "Sweat the demo path",
+    story:
+      "After everything worked, we tuned the path a viewer actually walks: the app now lands on the wallet-less Explorer so first paint is live network data, heavy modes lazy-load behind it, the activity feed caches between tab switches instead of re-downloading 40 transactions, polling pauses when the tab is hidden, and the seeder ran extra waves so devnet looks alive — including topping compartments back up when demo agents spent them down.",
+    prompt:
+      "Seed even more devnet usage data, and review whether we're being efficient with caching so everything feels smooth.",
+    tip: "Judges never see your architecture first — they see whether the first ten seconds load fast and look alive. Budget real time for exactly that.",
+  },
 ];
 
 const PHASE_COLORS: Record<string, string> = {
@@ -102,6 +111,7 @@ const PHASE_COLORS: Record<string, string> = {
   Audit: "var(--crit)",
   Improve: "#FF8AC6",
   Package: "var(--violet)",
+  Demo: "#FFD27A",
 };
 
 export function phaseColor(phase: string): string {

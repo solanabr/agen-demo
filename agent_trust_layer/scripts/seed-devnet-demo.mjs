@@ -496,9 +496,31 @@ async function main() {
   }
 
   // -------------------------------------------------------------------
+  // Phase 5c: top up drained compartments. There is deliberately no on-chain
+  // "fund existing compartment" instruction (funding flows through
+  // create_compartment), so the demo mint authority refills the ATAs directly —
+  // note this bypasses treasury.total_allocated accounting; demo-only.
+  // -------------------------------------------------------------------
+  console.log("\n--- Phase 5c: compartment top-ups ---");
+  for (const comp of compartments) {
+    const compAta = ata(comp.compartment, mint);
+    const bal = Number((await splToken.getAccount(connection, compAta)).amount) / 1_000_000;
+    if (bal < 150) {
+      await mintTo(connection, deployer, mint, compAta, deployer, 300n * 1_000_000n);
+      console.log(`  topped up ${comp.agentName}: ${bal} -> ${bal + 300} tUSDC`);
+    }
+  }
+
+  // -------------------------------------------------------------------
   // Phase 6: spend bursts (settled / rebated / blocked / reverted)
   // -------------------------------------------------------------------
   console.log("\n--- Phase 6: agent spend bursts ---");
+  // Wave counter varies amounts run-over-run so repeated seeding reads as
+  // organic activity, not copy-paste.
+  const wave = (state.wave ?? 0) + 1;
+  state.wave = wave;
+  saveState(state);
+  console.log(`  wave ${wave}`);
   const genericVendor = derivedKeypair("vendor/generic");
   const genericVendorAta = (
     await getOrCreateAssociatedTokenAccount(connection, deployer, mint, genericVendor.publicKey)
@@ -517,8 +539,8 @@ async function main() {
     });
 
     if (!comp.cfg.allowlistEnabled) {
-      // 2 settled plain spends.
-      for (const amt of [8 + comp.orgIdx * 3, 14]) {
+      // 3 settled plain spends, amounts varying by wave.
+      for (const amt of [8 + comp.orgIdx * 3, 14, 5 + ((wave * 7) % 11)]) {
         await sendTx(
           `agent_spend ${amt} tUSDC (${comp.agentName}, settles)`,
           program.methods.agentSpend(USDC(amt)).accounts(spendAccounts(genericVendorAta)).instruction(),
@@ -530,7 +552,7 @@ async function main() {
     // Sponsored spends for clipped compartments (earn rebates).
     if (comp.clip) {
       const vendorAta = ata(comp.clip.camp.vendor.publicKey, mint);
-      for (const amt of [20, 12]) {
+      for (const amt of [20, 12, 6 + ((wave * 5) % 9)]) {
         await sendTx(
           `agent_spend_sponsored ${amt} tUSDC -> "${comp.clip.camp.spec.name}" (rebate ${comp.clip.camp.spec.rebateBps} bps)`,
           program.methods
@@ -601,10 +623,11 @@ async function main() {
   }
 
   // The compartment whose policy names guardian-alice as cosigner (org 3 / agent 1)
-  // runs the marketplace-fee approval; org-cosigned compartments run a plain one.
+  // runs the marketplace-fee approval; a plain org-cosigned compartment runs one
+  // too so both approve_spend shapes appear in the history every wave.
   const marketplaceComp = compartments.find((c) => !c.humanCosigner.equals(c.org.publicKey));
   const plainComp = compartments.find((c) => c.humanCosigner.equals(c.org.publicKey));
-  for (const comp of [marketplaceComp, hasCampaigns ? null : plainComp].filter(Boolean)) {
+  for (const comp of [marketplaceComp, plainComp].filter(Boolean)) {
     const nonce = Date.now();
     // Above threshold, but never more than the compartment can actually settle
     // (the spend burst above already drained part of the 300 tUSDC funding).
@@ -662,11 +685,24 @@ async function main() {
       approveAccounts.cosignerFeeAta = null;
     }
 
-    await sendTx(
-      `approve_spend (${comp.agentName}, cosigner ${cosignerKp.publicKey.toBase58().slice(0, 8)}...)`,
-      program.methods.approveSpend().accounts(approveAccounts).instruction(),
-      [deployer, cosignerKp, comp.agent]
-    );
+    try {
+      await sendTx(
+        `approve_spend (${comp.agentName}, cosigner ${cosignerKp.publicKey.toBase58().slice(0, 8)}...)`,
+        program.methods.approveSpend().accounts(approveAccounts).instruction(),
+        [deployer, cosignerKp, comp.agent]
+      );
+    } catch (e) {
+      const msg = e?.message ?? String(e);
+      if (msg.includes("6010") || msg.includes("SpendCapExceeded")) {
+        // The rolling cap binds human approvals too — after several waves in
+        // one window this is the program doing its job, and a realistic event.
+        console.log(
+          `  [ok] approval for ${comp.agentName} blocked by rolling cap (6010) — pending stays until the window rolls`
+        );
+      } else {
+        throw e;
+      }
+    }
   }
 
   // -------------------------------------------------------------------
