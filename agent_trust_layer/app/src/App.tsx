@@ -11,7 +11,9 @@ import { Addr } from "./components/Addr";
 type Mode = "studio" | "explore" | "guide" | "advanced";
 
 function App() {
-  const [mode, setMode] = useState<Mode>("studio");
+  // Explore is the landing view: it's fully wallet-less (read-only program via
+  // useReadOnlyProgram), so first paint shows live network state for everyone.
+  const [mode, setMode] = useState<Mode>("explore");
 
   return (
     <MintProvider>
