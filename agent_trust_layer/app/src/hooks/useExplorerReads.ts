@@ -92,8 +92,11 @@ export function useEcosystem() {
         cosigners,
         campaignsAvailable,
       });
-    } catch {
-      // devnet RPC hiccup — keep last good data, next tick retries
+    } catch (e) {
+      // devnet RPC hiccup — keep last good data, next tick retries. debug (not
+      // error): quiet in normal use, but still surfaced with verbose logging —
+      // a fully silent catch here once hid a broken RPC path for a while.
+      console.debug("[explorer] ecosystem refresh failed:", e);
     } finally {
       inFlight.current = false;
       setLoading(false);
