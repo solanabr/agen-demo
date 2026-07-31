@@ -112,7 +112,7 @@ Full design, lifecycle, and anti-farming reasoning: [`docs/CAMPAIGNS.md`](docs/C
 agen-demo/
 ├── agent_trust_layer/
 │   ├── programs/agent_trust_layer/   On-chain program (Rust, Anchor 1.1.2)
-│   ├── app/                          Vite + React 19 SPA — Simple / Explore / Advanced
+│   ├── app/                          Vite + React 19 SPA — Simple / Explore / How we built it / Advanced
 │   ├── integration/                  Surfpool E2E demo (real mainnet-forked USDC)
 │   ├── trident-tests/                Fuzz harness (Trident)
 │   ├── scripts/                      Devnet seed + smoke-test scripts
@@ -129,6 +129,7 @@ agen-demo/
 - [`docs/CAMPAIGNS.md`](docs/CAMPAIGNS.md) — sponsored-rules design: actors, lifecycle, anti-farming decisions, monetization math, co-signer marketplace, roadmap.
 - [`docs/BUILD-JOURNAL.md`](docs/BUILD-JOURNAL.md) — how this got built, from market research to a fuzzed and audited program.
 - [`docs/SOLANA-101.md`](docs/SOLANA-101.md) — Solana fundamentals taught through this repo's own code, for web2 developers new to the chain.
+- [`docs/DEMO-SCRIPT.md`](docs/DEMO-SCRIPT.md) — run-of-show for recording the product demo.
 - [`agent_trust_layer/app/README.md`](agent_trust_layer/app/README.md) — frontend setup, modes, test-mint flow.
 - [`agent_trust_layer/integration/README.md`](agent_trust_layer/integration/README.md) — Surfpool E2E demo.
 - [`agent_trust_layer/docs/audits/SECURITY-AUDIT-2026-07-31.md`](agent_trust_layer/docs/audits/SECURITY-AUDIT-2026-07-31.md) — security audit + addendum.

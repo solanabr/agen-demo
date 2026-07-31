@@ -4,10 +4,11 @@ import { WalletBar } from "./components/WalletBar";
 import { AdvancedPanel } from "./AdvancedPanel";
 import { StudioApp } from "./studio/StudioApp";
 import { ExplorerApp } from "./explorer/ExplorerApp";
+import { GuideApp } from "./guide/GuideApp";
 import { PROGRAM_ID, explorerAddr } from "./lib/constants";
 import { Addr } from "./components/Addr";
 
-type Mode = "studio" | "explore" | "advanced";
+type Mode = "studio" | "explore" | "guide" | "advanced";
 
 function App() {
   const [mode, setMode] = useState<Mode>("studio");
@@ -66,7 +67,15 @@ function App() {
             )}
           </div>
 
-          <div style={{ display: "flex", alignItems: "center", gap: 16 }}>
+          <div
+            style={{
+              display: "flex",
+              alignItems: "center",
+              justifyContent: "flex-end",
+              flexWrap: "wrap",
+              gap: 16,
+            }}
+          >
             <ModeToggle mode={mode} onChange={setMode} />
             <WalletBar />
           </div>
@@ -74,6 +83,7 @@ function App() {
 
         {mode === "studio" && <StudioApp />}
         {mode === "explore" && <ExplorerApp />}
+        {mode === "guide" && <GuideApp />}
         {mode === "advanced" && <AdvancedPanel />}
       </div>
     </MintProvider>
@@ -99,7 +109,7 @@ function ModeToggle({
         gap: 2,
       }}
     >
-      {(["studio", "explore", "advanced"] as const).map((m) => (
+      {(["studio", "explore", "guide", "advanced"] as const).map((m) => (
         <button
           key={m}
           role="tab"
@@ -117,7 +127,13 @@ function ModeToggle({
             color: mode === m ? "#06140d" : "var(--muted)",
           }}
         >
-          {m === "studio" ? "Simple" : m === "explore" ? "Explore" : "Advanced"}
+          {m === "studio"
+            ? "Simple"
+            : m === "explore"
+              ? "Explore"
+              : m === "guide"
+                ? "How we built it"
+                : "Advanced"}
         </button>
       ))}
     </div>

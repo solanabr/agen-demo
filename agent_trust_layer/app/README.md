@@ -2,14 +2,15 @@
 
 Vite + React 19 SPA for the `agent_trust_layer` program. Connects a wallet, reads on-chain accounts, and builds/sends the program's instructions. No backend — everything talks directly to a Solana RPC.
 
-## Three modes
+## Four modes
 
-A pill toggle in the header (`src/App.tsx`) switches between three views of the same on-chain state:
+A pill toggle in the header (`src/App.tsx`) switches between four views of the same on-chain state:
 
 | Mode | For | What it shows |
 |---|---|---|
 | **Simple** (`src/studio/`) | Org operators | Plain-language onboarding, agent cards with budget progress bars, an approvals inbox, and an activity feed — no pubkeys or base units on screen unless you ask for them. |
 | **Explore** (`src/explorer/`) | Anyone, no wallet needed | A wallet-less, program-wide view: ecosystem stats (orgs, agents, total settled, violations blocked), the campaign directory with a one-click "clip this coupon" action, an agent trust leaderboard, and the co-signer directory. Polls every 30s via `useEcosystem` (`src/hooks/useExplorerReads.ts`). |
+| **How we built it** (`src/guide/`) | Workshop attendees / newcomers | A static visual timeline of the Solana AI Kit playbook that built this project — nine steps, each with the reconstructed prompt (copy button included) and a hard-won tip. No wallet, no RPC. |
 | **Advanced** (`src/AdvancedPanel.tsx`) | Integrators / debugging | One raw instruction card per program instruction — the accounts and arguments as the program actually sees them. |
 
 Explore mode detects whether the connected RPC's on-chain IDL carries the campaign/cosigner instructions (`hasCampaigns()` in `src/lib/campaigns.ts`) and shows a "rolling out" placeholder instead of erroring if it doesn't.
@@ -51,3 +52,17 @@ Seeding devnet demo data (orgs, agents, campaigns, spend activity) is run from t
 ```bash
 cd .. && node scripts/seed-devnet-demo.mjs
 ```
+
+## Deploying to Vercel
+
+The app is a static Vite build; `vercel.json` in this directory carries the build config. From this directory:
+
+```bash
+npx vercel login
+npx vercel          # preview deploy
+npx vercel --prod   # production
+```
+
+If you import the repo through the Vercel dashboard instead, set **Root Directory** to `agent_trust_layer/app`.
+
+Set the `VITE_RPC_URL` environment variable in the Vercel project settings (all environments). Note that any `VITE_`-prefixed value is inlined into the client bundle and therefore public — use a devnet key you are comfortable exposing, ideally one restricted to this app's domain in the Helius dashboard. The public fallback RPC will rate-limit Explore mode's account scans, so a real key is strongly recommended for demos.
