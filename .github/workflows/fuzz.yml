@@ -1,0 +1,87 @@
+name: Fuzz (Trident)
+
+# Fuzzing is heavy, so it is NOT run on every push. It runs nightly and
+# on-demand, encoding the money-safety invariants (conservation, cap-safety,
+# per-tx max, threshold gate, blast-radius isolation, reputation monotonicity,
+# no-overflow). Any invariant break panics and is reported as a crash artifact.
+on:
+  schedule:
+    - cron: "0 6 * * *" # 06:00 UTC nightly
+  workflow_dispatch:
+    inputs:
+      run_time:
+        description: "Fuzz duration in seconds"
+        required: false
+        default: "600"
+
+concurrency:
+  group: fuzz-${{ github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+env:
+  SOLANA_VERSION: "3.1.10"
+  ANCHOR_VERSION: "1.1.2"
+  TRIDENT_VERSION: "0.12.0"
+  CARGO_TERM_COLOR: always
+
+jobs:
+  trident-fuzz:
+    name: Trident fuzz (bounded)
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: agent_trust_layer
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+
+      - name: System deps (Solana build + honggfuzz)
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y pkg-config build-essential libudev-dev libssl-dev \
+            binutils-dev libunwind-dev lld clang
+
+      - name: Install Rust
+        uses: dtolnay/rust-toolchain@4cda84d5c5c54efe2404f9d843567869ab1699d4 # stable
+
+      - name: Cache cargo & build artifacts
+        uses: Swatinem/rust-cache@e18b497796c12c097a38f9edb9d0641fb99eee32 # v2
+        with:
+          workspaces: agent_trust_layer
+
+      - name: Install Solana (Agave ${{ env.SOLANA_VERSION }})
+        run: |
+          sh -c "$(curl -sSfL https://release.anza.xyz/v${SOLANA_VERSION}/install)"
+          echo "$HOME/.local/share/solana/install/active_release/bin" >> "$GITHUB_PATH"
+
+      - name: Install Anchor ${{ env.ANCHOR_VERSION }} via AVM
+        run: |
+          cargo install --git https://github.com/coral-xyz/anchor --tag "v${ANCHOR_VERSION}" avm --locked --force
+          avm install "${ANCHOR_VERSION}"
+          avm use "${ANCHOR_VERSION}"
+
+      - name: Build program (.so for the fuzzer)
+        run: anchor build
+
+      - name: Install Trident ${{ env.TRIDENT_VERSION }}
+        run: cargo install trident-cli --version "${TRIDENT_VERSION}" --locked
+
+      - name: Run bounded fuzz session
+        working-directory: agent_trust_layer/trident-tests
+        env:
+          RUN_TIME: ${{ github.event.inputs.run_time || '600' }}
+        run: |
+          HFUZZ_RUN_ARGS="--run_time ${RUN_TIME} -Q" trident fuzz run fuzz_0
+
+      - name: Upload crash artifacts (if any)
+        if: failure()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
+        with:
+          name: trident-crashes
+          path: |
+            agent_trust_layer/trident-tests/**/*.fuzz
+            agent_trust_layer/trident-tests/**/hfuzz_workspace/**
+          if-no-files-found: ignore
+          retention-days: 30

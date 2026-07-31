@@ -1,0 +1,414 @@
+<title>Agen — The trust layer for AI agents</title>
+<style>
+  :root{
+    color-scheme: dark;
+    --ink:#0A0B0E; --ink-2:#0d0f13; --surface:#131519; --surface-2:#171a1f;
+    --line:#22252B; --line-2:#2c3037;
+    --text:#F2F3F5; --text-2:#B7BBC2; --muted:#8B909A; --faint:#5b606a;
+    --green:#14F195; --violet:#9945FF;
+    --good:#14F195; --warn:#F5B14C; --crit:#FF5C5C;
+    --grad:linear-gradient(120deg,#14F195 0%,#3ad6c0 42%,#9945FF 100%);
+    --sans:"SF Pro Display","Segoe UI",Roboto,Helvetica,Arial,system-ui,sans-serif;
+    --mono:ui-monospace,"SF Mono","JetBrains Mono","Menlo",monospace;
+    --maxw:1120px;
+  }
+  /* single deliberate visual world: force dark even if viewer toggles light */
+  :root[data-theme="light"]{ --ink:#0A0B0E; --text:#F2F3F5; }
+
+  *{box-sizing:border-box}
+  html{-webkit-text-size-adjust:100%}
+  body{
+    margin:0; background:var(--ink); color:var(--text);
+    font-family:var(--sans); font-size:16px; line-height:1.55;
+    -webkit-font-smoothing:antialiased; letter-spacing:-0.011em;
+    background-image:
+      radial-gradient(900px 480px at 78% -8%, rgba(153,69,255,0.10), transparent 60%),
+      radial-gradient(760px 420px at 10% 6%, rgba(20,241,149,0.07), transparent 55%);
+  }
+  a{color:inherit;text-decoration:none}
+  ::selection{background:rgba(20,241,149,0.24);color:#fff}
+  :focus-visible{outline:2px solid var(--green);outline-offset:2px;border-radius:4px}
+
+  .wrap{max-width:var(--maxw);margin:0 auto;padding:0 28px}
+  .eyebrow{font-family:var(--mono);font-size:12.5px;letter-spacing:0.04em;color:var(--muted);text-transform:none}
+  .grad-text{background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+
+  /* ---- nav ---- */
+  nav{position:sticky;top:0;z-index:50;backdrop-filter:blur(12px);
+    background:rgba(10,11,14,0.66);border-bottom:1px solid var(--line)}
+  .nav-in{display:flex;align-items:center;justify-content:space-between;height:64px}
+  .brand{display:flex;align-items:center;gap:11px;font-weight:600;letter-spacing:-0.03em;font-size:19px}
+  .brand svg{display:block}
+  .nav-links{display:flex;align-items:center;gap:30px}
+  .nav-links a{color:var(--text-2);font-size:14.5px}
+  .nav-links a:hover{color:var(--text)}
+  .btn{font-family:var(--sans);font-weight:560;font-size:14.5px;border-radius:9px;
+    padding:9px 16px;border:1px solid transparent;cursor:pointer;transition:.18s ease;line-height:1}
+  .btn-primary{background:var(--green);color:#04120b;box-shadow:0 0 0 1px rgba(20,241,149,.4),0 8px 26px -10px rgba(20,241,149,.5)}
+  .btn-primary:hover{background:#2ff6a5;transform:translateY(-1px)}
+  .btn-ghost{background:var(--surface);color:var(--text);border-color:var(--line-2)}
+  .btn-ghost:hover{border-color:var(--faint);background:var(--surface-2)}
+  @media(max-width:760px){.nav-links a:not(.btn){display:none}}
+
+  /* ---- hero ---- */
+  header.hero{padding:72px 0 40px}
+  .hero-grid{display:grid;grid-template-columns:1.02fr 0.98fr;gap:56px;align-items:center}
+  .tag{display:inline-flex;align-items:center;gap:9px;font-family:var(--mono);font-size:12.5px;
+    color:var(--text-2);border:1px solid var(--line-2);background:var(--surface);
+    padding:6px 12px;border-radius:100px;margin-bottom:26px}
+  .tag .dot{width:7px;height:7px;border-radius:50%;background:var(--green);box-shadow:0 0 10px 1px var(--green)}
+  h1{font-size:clamp(38px,5.4vw,60px);line-height:1.02;letter-spacing:-0.035em;font-weight:600;
+    margin:0 0 22px;text-wrap:balance}
+  .sub{font-size:19px;line-height:1.5;color:var(--text-2);max-width:33ch;margin:0 0 32px}
+  .cta-row{display:flex;gap:12px;align-items:center;flex-wrap:wrap}
+  .btn-lg{padding:13px 22px;font-size:15.5px;border-radius:11px}
+  .trust{display:flex;gap:22px;flex-wrap:wrap;margin-top:34px;font-family:var(--mono);
+    font-size:12.5px;color:var(--muted)}
+  .trust span{display:flex;align-items:center;gap:8px}
+  .trust span::before{content:"";width:5px;height:5px;border-radius:50%;background:var(--faint)}
+  @media(max-width:900px){.hero-grid{grid-template-columns:1fr;gap:40px}.sub{max-width:44ch}}
+
+  /* ---- gate visual ---- */
+  .gate{border:1px solid var(--line);border-radius:16px;background:
+    linear-gradient(180deg,var(--surface),var(--ink-2));overflow:hidden;
+    box-shadow:0 40px 80px -40px rgba(0,0,0,.8)}
+  .gate-top{display:flex;align-items:center;gap:9px;padding:13px 16px;border-bottom:1px solid var(--line);
+    font-family:var(--mono);font-size:12px;color:var(--muted)}
+  .gate-top .k{width:9px;height:9px;border-radius:50%;background:#34373d}
+  .gate-top .title{margin-left:6px;color:var(--text-2)}
+  .gate-body{padding:18px 16px 20px;font-family:var(--mono);font-size:13px}
+  .feed{display:flex;flex-direction:column;gap:10px;min-height:236px}
+  .row{display:grid;grid-template-columns:1fr auto;gap:10px;align-items:center;
+    border:1px solid var(--line);border-radius:10px;padding:11px 13px;background:var(--ink);
+    opacity:0;transform:translateY(6px);animation:pop .4s ease forwards}
+  .row .who{color:var(--text-2)}
+  .row .who b{color:var(--text);font-weight:560}
+  .row .amt{color:var(--text);font-variant-numeric:tabular-nums}
+  .row .rule{grid-column:1/-1;color:var(--faint);font-size:11.5px;margin-top:2px}
+  .verdict{font-size:11.5px;letter-spacing:.02em;padding:4px 9px;border-radius:100px;white-space:nowrap;font-weight:600}
+  .v-ok{color:var(--good);background:rgba(20,241,149,.10);border:1px solid rgba(20,241,149,.32)}
+  .v-no{color:var(--crit);background:rgba(255,92,92,.10);border:1px solid rgba(255,92,92,.32)}
+  .v-hold{color:var(--warn);background:rgba(245,177,76,.10);border:1px solid rgba(245,177,76,.32)}
+  .gate-foot{display:flex;justify-content:space-between;align-items:center;border-top:1px solid var(--line);
+    padding:11px 16px;font-family:var(--mono);font-size:11.5px;color:var(--muted)}
+  .meter{display:flex;align-items:center;gap:9px}
+  .meter-track{width:120px;height:6px;border-radius:100px;background:#23262c;overflow:hidden}
+  .meter-fill{height:100%;width:38%;background:var(--grad);transition:width .5s ease}
+  @keyframes pop{to{opacity:1;transform:none}}
+  @media(prefers-reduced-motion:reduce){.row{animation:none;opacity:1;transform:none}}
+
+  /* ---- generic section ---- */
+  section{padding:78px 0;border-top:1px solid var(--line)}
+  .sec-eyebrow{font-family:var(--mono);font-size:12.5px;color:var(--green);margin-bottom:16px}
+  h2{font-size:clamp(27px,3.4vw,38px);letter-spacing:-0.03em;font-weight:600;margin:0 0 16px;line-height:1.08;text-wrap:balance}
+  .lead{color:var(--text-2);font-size:18px;max-width:60ch;margin:0}
+  .sec-head{max-width:64ch;margin-bottom:44px}
+
+  /* problem cards */
+  .cards{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+  .card{border:1px solid var(--line);border-radius:14px;background:var(--surface);padding:24px 22px}
+  .card .n{font-family:var(--mono);font-size:12px;color:var(--faint);margin-bottom:16px}
+  .card .big{font-size:30px;letter-spacing:-0.03em;font-weight:600;margin-bottom:8px}
+  .card p{margin:0;color:var(--text-2);font-size:14.5px;line-height:1.5}
+  @media(max-width:820px){.cards{grid-template-columns:1fr}}
+
+  /* how it works */
+  .steps{display:grid;grid-template-columns:repeat(3,1fr);gap:0;border:1px solid var(--line);border-radius:14px;overflow:hidden;background:var(--surface)}
+  .step{padding:26px 24px;border-right:1px solid var(--line)}
+  .step:last-child{border-right:none}
+  .step .idx{font-family:var(--mono);font-size:12px;color:var(--green);margin-bottom:18px}
+  .step h3{margin:0 0 8px;font-size:18px;letter-spacing:-0.02em;font-weight:560}
+  .step p{margin:0;color:var(--text-2);font-size:14px;line-height:1.5}
+  @media(max-width:820px){.steps{grid-template-columns:1fr}.step{border-right:none;border-bottom:1px solid var(--line)}.step:last-child{border-bottom:none}}
+
+  /* policy split */
+  .split{display:grid;grid-template-columns:0.9fr 1.1fr;gap:44px;align-items:center}
+  @media(max-width:900px){.split{grid-template-columns:1fr;gap:32px}}
+  .code{border:1px solid var(--line);border-radius:14px;background:var(--ink-2);overflow:hidden;
+    box-shadow:0 30px 60px -40px rgba(0,0,0,.9)}
+  .code-top{display:flex;align-items:center;gap:8px;padding:11px 15px;border-bottom:1px solid var(--line);
+    font-family:var(--mono);font-size:12px;color:var(--muted)}
+  .code pre{margin:0;padding:18px 18px;font-family:var(--mono);font-size:13px;line-height:1.72;overflow-x:auto}
+  .code .c-key{color:#8fb7ff}.code .c-str{color:var(--green)}.code .c-num{color:#e6c07b}
+  .code .c-com{color:var(--faint)}.code .c-fn{color:var(--violet)}
+  .feat{display:flex;flex-direction:column;gap:20px}
+  .feat-item{display:flex;gap:14px}
+  .feat-mark{flex:0 0 auto;width:34px;height:34px;border-radius:9px;border:1px solid var(--line-2);
+    background:var(--surface);display:grid;place-items:center;font-family:var(--mono);color:var(--green);font-size:15px}
+  .feat-item h4{margin:0 0 4px;font-size:15.5px;font-weight:560;letter-spacing:-0.01em}
+  .feat-item p{margin:0;color:var(--text-2);font-size:14px;line-height:1.5}
+
+  /* reputation */
+  .rep{display:grid;grid-template-columns:1.1fr 0.9fr;gap:44px;align-items:center}
+  @media(max-width:900px){.rep{grid-template-columns:1fr;gap:32px}}
+  .score-card{border:1px solid var(--line);border-radius:16px;background:linear-gradient(180deg,var(--surface),var(--ink-2));padding:26px}
+  .score-head{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:20px}
+  .score-head .id{font-family:var(--mono);font-size:12.5px;color:var(--muted)}
+  .score-num{font-size:52px;font-weight:600;letter-spacing:-0.03em;line-height:1}
+  .score-num small{font-size:18px;color:var(--faint);font-weight:500}
+  .bars{display:flex;flex-direction:column;gap:13px;margin-top:22px}
+  .bar-row{display:grid;grid-template-columns:120px 1fr;gap:14px;align-items:center;font-family:var(--mono);font-size:12px;color:var(--text-2)}
+  .bar{height:7px;border-radius:100px;background:#23262c;overflow:hidden}
+  .bar i{display:block;height:100%;background:var(--grad)}
+
+  /* final cta */
+  .final{text-align:center;padding:96px 0}
+  .final h2{margin-bottom:14px}
+  .final .lead{margin:0 auto 30px}
+  .waitlist{display:flex;gap:10px;max-width:440px;margin:0 auto;flex-wrap:wrap;justify-content:center}
+  .waitlist input{flex:1;min-width:220px;background:var(--surface);border:1px solid var(--line-2);
+    border-radius:11px;padding:13px 16px;color:var(--text);font-family:var(--mono);font-size:14px}
+  .waitlist input::placeholder{color:var(--faint)}
+  .waitlist input:focus{border-color:var(--green);outline:none}
+  .note{font-family:var(--mono);font-size:12px;color:var(--muted);margin-top:16px}
+
+  footer{border-top:1px solid var(--line);padding:34px 0}
+  .foot-in{display:flex;justify-content:space-between;align-items:center;gap:20px;flex-wrap:wrap}
+  .foot-in .brand{font-size:16px}
+  .foot-links{display:flex;gap:24px;font-family:var(--mono);font-size:12.5px;color:var(--muted)}
+  .foot-links a:hover{color:var(--text)}
+</style>
+
+<nav>
+  <div class="wrap nav-in">
+    <a class="brand" href="#top" aria-label="Agen home">
+      <svg width="26" height="26" viewBox="0 0 32 32" fill="none" aria-hidden="true">
+        <defs><linearGradient id="g1" x1="20" y1="10" x2="31" y2="22" gradientUnits="userSpaceOnUse">
+          <stop stop-color="#14F195"/><stop offset="1" stop-color="#9945FF"/></linearGradient></defs>
+        <path d="M11 6 H21 A5 5 0 0 1 26 11 V12 M26 20 V21 A5 5 0 0 1 21 26 H11 A5 5 0 0 1 6 21 V11 A5 5 0 0 1 11 6 Z"
+          stroke="#F2F3F5" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+        <path d="M22 16 H30.5" stroke="url(#g1)" stroke-width="2.4" stroke-linecap="round"/>
+        <circle cx="26.4" cy="16" r="2.7" fill="url(#g1)"/>
+      </svg>
+      agen
+    </a>
+    <div class="nav-links">
+      <a href="#how">How it works</a>
+      <a href="#policy">Policy</a>
+      <a href="#reputation">Reputation</a>
+      <a href="#waitlist" class="btn btn-primary">Join waitlist</a>
+    </div>
+  </div>
+</nav>
+
+<header class="hero" id="top">
+  <div class="wrap hero-grid">
+    <div>
+      <span class="tag"><span class="dot"></span>the trust layer for AI agents</span>
+      <h1>Ship agents that can spend. Without handing them the keys.</h1>
+      <p class="sub">Agen is an onchain policy layer that sits between your agents and their money — budgets, allowlists, and approvals enforced before a transaction ever settles.</p>
+      <div class="cta-row">
+        <a href="#waitlist" class="btn btn-primary btn-lg">Join the waitlist</a>
+        <a href="#how" class="btn btn-ghost btn-lg">See how it works</a>
+      </div>
+      <div class="trust">
+        <span>Non-custodial</span>
+        <span>Protocol-neutral</span>
+        <span>Onchain audit trail</span>
+      </div>
+    </div>
+
+    <div class="gate" aria-label="Live policy evaluation demo">
+      <div class="gate-top">
+        <span class="k"></span><span class="k"></span><span class="k"></span>
+        <span class="title">agen · policy gate</span>
+      </div>
+      <div class="gate-body">
+        <div class="feed" id="feed"></div>
+      </div>
+      <div class="gate-foot">
+        <span id="foot-label">daily budget · 1,000 USDC</span>
+        <span class="meter"><span id="spent">380 spent</span>
+          <span class="meter-track"><span class="meter-fill" id="mfill"></span></span></span>
+      </div>
+    </div>
+  </div>
+</header>
+
+<section id="problem">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="sec-eyebrow">// the gap</div>
+      <h2>Agents are getting wallets faster than anyone can govern them.</h2>
+      <p class="lead">An autonomous agent with a private key can drain it in one bad loop, one prompt injection, one hallucinated API call. Approvals meant for humans don't scale to software that acts thousands of times a day.</p>
+    </div>
+    <div class="cards">
+      <div class="card">
+        <div class="n">// exposure</div>
+        <div class="big grad-text">24/7</div>
+        <p>Agents transact continuously. A single unbounded key is a standing liability the moment it's issued.</p>
+      </div>
+      <div class="card">
+        <div class="n">// oversight</div>
+        <div class="big grad-text">0 checks</div>
+        <p>Most agent stacks send raw transactions with no budget, no allowlist, and no record of why a payment fired.</p>
+      </div>
+      <div class="card">
+        <div class="n">// trust</div>
+        <div class="big grad-text">unknown</div>
+        <p>You can't tell a reliable counterparty agent from a fresh one built to drain you. There's no shared reputation.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="how">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="sec-eyebrow">// how it works</div>
+      <h2>Every agent spend passes through one gate.</h2>
+      <p class="lead">Agen wraps the agent's funds in a policy vault — a program-derived account it can propose from but never override. Rules are checked onchain, in the same transaction that moves the money.</p>
+    </div>
+    <div class="steps">
+      <div class="step">
+        <div class="idx">01 · request</div>
+        <h3>Agent proposes</h3>
+        <p>Your agent submits an intent — pay this vendor, swap this amount — against its policy vault instead of signing directly.</p>
+      </div>
+      <div class="step">
+        <div class="idx">02 · policy</div>
+        <h3>Gate evaluates</h3>
+        <p>Budget, per-transaction cap, allowlist, and approval threshold are enforced onchain. Over-limit spends are blocked or routed to a human.</p>
+      </div>
+      <div class="step">
+        <div class="idx">03 · settle</div>
+        <h3>Rail executes</h3>
+        <p>Approved intents settle through any rail — SPL transfer, x402, a DeFi CPI — and land in a tamper-proof audit log.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="policy">
+  <div class="wrap split">
+    <div>
+      <div class="sec-eyebrow">// policy as code</div>
+      <h2>Spending rules you can read.</h2>
+      <p class="lead" style="margin-bottom:30px">Declare what an agent is allowed to do once. Agen enforces it on every transaction — no middleware to trust, no custody to hand over.</p>
+      <div class="feat">
+        <div class="feat-item"><div class="feat-mark">$</div><div><h4>Budgets &amp; caps</h4><p>Rolling daily and per-transaction limits, denominated in the token you settle in.</p></div></div>
+        <div class="feat-item"><div class="feat-mark">⛓</div><div><h4>Allowlists</h4><p>Restrict spend to known programs and counterparties. Everything else is denied by default.</p></div></div>
+        <div class="feat-item"><div class="feat-mark">◎</div><div><h4>Human-in-the-loop</h4><p>Anything over threshold pauses for a co-signer instead of failing silently.</p></div></div>
+      </div>
+    </div>
+    <div class="code">
+      <div class="code-top">policy.agen · vault authority</div>
+<pre><span class="c-com"># what this agent may spend, enforced onchain</span>
+<span class="c-key">vault</span>: <span class="c-str">"support-bot"</span>
+<span class="c-key">settle_in</span>: <span class="c-str">"USDC"</span>
+
+<span class="c-key">limits</span>:
+  <span class="c-key">per_tx</span>:        <span class="c-num">250</span>
+  <span class="c-key">daily</span>:         <span class="c-num">1000</span>
+
+<span class="c-key">allow</span>:
+  - <span class="c-str">"jup.ag/swap"</span>
+  - <span class="c-str">"vendor:acme-api"</span>
+
+<span class="c-key">approval</span>:
+  <span class="c-key">over</span>: <span class="c-num">250</span>
+  <span class="c-key">require</span>: <span class="c-fn">cosigner</span>(<span class="c-str">"ops.sol"</span>)
+
+<span class="c-com"># everything not listed → denied</span>
+</pre>
+    </div>
+  </div>
+</section>
+
+<section id="reputation">
+  <div class="wrap rep">
+    <div>
+      <div class="sec-eyebrow">// the moat</div>
+      <h2>Portable reputation for every agent.</h2>
+      <p class="lead" style="margin-bottom:26px">Every gated transaction is signal. Agen turns an agent's onchain history — volume settled, disputes, policy adherence — into a portable score other protocols can read before they transact with it.</p>
+      <p class="lead">Spend control is the wedge. A shared trust graph for autonomous agents is the network that compounds — and it can't be copied by a dashboard.</p>
+    </div>
+    <div class="score-card">
+      <div class="score-head">
+        <span class="id">agent://support-bot.sol</span>
+        <span style="font-family:var(--mono);font-size:11.5px;color:var(--good)">verified</span>
+      </div>
+      <div class="score-num grad-text">742<small> / 900</small></div>
+      <div class="bars">
+        <div class="bar-row">settled volume<span class="bar"><i style="width:88%"></i></span></div>
+        <div class="bar-row">policy adherence<span class="bar"><i style="width:96%"></i></span></div>
+        <div class="bar-row">dispute rate<span class="bar"><i style="width:12%"></i></span></div>
+        <div class="bar-row">account age<span class="bar"><i style="width:54%"></i></span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="final" id="waitlist">
+  <div class="wrap">
+    <div class="sec-eyebrow" style="text-align:center">// early access</div>
+    <h2>Give your agents money. Keep the control.</h2>
+    <p class="lead">Agen is launching on Solana. Join the waitlist for early SDK access and a design-partner slot.</p>
+    <form class="waitlist" onsubmit="return joinWaitlist(event)">
+      <input type="email" required placeholder="you@company.com" aria-label="Work email"/>
+      <button class="btn btn-primary btn-lg" type="submit">Request access</button>
+    </form>
+    <div class="note" id="wl-note">Built on Solana · non-custodial by design</div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap foot-in">
+    <a class="brand" href="#top">
+      <svg width="22" height="22" viewBox="0 0 32 32" fill="none" aria-hidden="true">
+        <path d="M11 6 H21 A5 5 0 0 1 26 11 V12 M26 20 V21 A5 5 0 0 1 21 26 H11 A5 5 0 0 1 6 21 V11 A5 5 0 0 1 11 6 Z"
+          stroke="#F2F3F5" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+        <path d="M22 16 H30.5" stroke="#14F195" stroke-width="2.4" stroke-linecap="round"/>
+        <circle cx="26.4" cy="16" r="2.7" fill="#14F195"/>
+      </svg>
+      agen
+    </a>
+    <div class="foot-links">
+      <a href="#how">Docs</a><a href="#policy">Thesis</a>
+      <a href="https://twitter.com" rel="noopener">X</a><a href="#top">agen.so</a>
+    </div>
+    <span style="font-family:var(--mono);font-size:12px;color:var(--faint)">© 2026 Agen</span>
+  </div>
+</footer>
+
+<script>
+  // Live policy-gate feed: cycles realistic agent spend intents through the gate.
+  var SAMPLES = [
+    {who:"support-bot", act:"refund", to:"acme-api", amt:"120 USDC", rule:"per_tx ≤ 250 · allow ✓", v:"ok",  label:"approved"},
+    {who:"data-agent",  act:"pay",    to:"jup.ag/swap", amt:"48 USDC", rule:"allowlist ✓ · daily 428/1000", v:"ok", label:"approved"},
+    {who:"support-bot", act:"pay",    to:"unknown.sol", amt:"90 USDC", rule:"counterparty not in allowlist", v:"no", label:"blocked"},
+    {who:"ops-agent",   act:"payout", to:"payroll", amt:"640 USDC", rule:"over threshold 250 → cosigner", v:"hold", label:"needs co-sign"},
+    {who:"data-agent",  act:"pay",    to:"vendor:acme-api", amt:"300 USDC", rule:"exceeds per_tx cap 250", v:"no", label:"blocked"}
+  ];
+  var feed = document.getElementById('feed');
+  var mfill = document.getElementById('mfill');
+  var spent = document.getElementById('spent');
+  var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var i = 0, running = 380;
+  function vclass(v){return v==='ok'?'v-ok':v==='no'?'v-no':'v-hold';}
+  function render(s){
+    var row = document.createElement('div');
+    row.className = 'row';
+    row.innerHTML = '<div class="who"><b>'+s.who+'</b> · '+s.act+' → '+s.to+'</div>'+
+      '<div class="verdict '+vclass(s.v)+'">'+s.label+'</div>'+
+      '<div class="amt" style="grid-column:1/-1;color:var(--text)">'+s.amt+'</div>'+
+      '<div class="rule">'+s.rule+'</div>';
+    feed.appendChild(row);
+    if(s.v==='ok'){ running += parseInt(s.amt); if(running>1000) running=1000;
+      mfill.style.width = (running/1000*100)+'%'; spent.textContent = running+' spent'; }
+    while(feed.children.length > 4) feed.removeChild(feed.firstChild);
+  }
+  function tick(){ render(SAMPLES[i % SAMPLES.length]); i++; }
+  SAMPLES.slice(0,3).forEach(function(s){render(s);});
+  i = 3;
+  if(!reduce) setInterval(tick, 2200);
+
+  function joinWaitlist(e){
+    e.preventDefault();
+    var n = document.getElementById('wl-note');
+    n.textContent = "You're on the list — we'll reach out from agen.so.";
+    n.style.color = "var(--green)";
+    e.target.reset();
+    return false;
+  }
+</script>

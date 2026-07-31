@@ -1,0 +1,305 @@
+<title>Agen — Brand Guide</title>
+<style>
+  :root{
+    color-scheme: dark;
+    --ink:#0A0B0E; --ink-2:#0d0f13; --surface:#131519; --surface-2:#171a1f;
+    --line:#22252B; --line-2:#2c3037;
+    --text:#F2F3F5; --text-2:#B7BBC2; --muted:#8B909A; --faint:#5b606a;
+    --green:#14F195; --violet:#9945FF;
+    --good:#14F195; --warn:#F5B14C; --crit:#FF5C5C;
+    --grad:linear-gradient(120deg,#14F195 0%,#3ad6c0 42%,#9945FF 100%);
+    --sans:"SF Pro Display","Segoe UI",Roboto,Helvetica,Arial,system-ui,sans-serif;
+    --mono:ui-monospace,"SF Mono","JetBrains Mono","Menlo",monospace;
+    --maxw:1000px;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--ink);color:var(--text);font-family:var(--sans);
+    font-size:16px;line-height:1.55;-webkit-font-smoothing:antialiased;letter-spacing:-0.011em}
+  a{color:var(--green);text-decoration:none}
+  ::selection{background:rgba(20,241,149,.24);color:#fff}
+  :focus-visible{outline:2px solid var(--green);outline-offset:2px}
+  .wrap{max-width:var(--maxw);margin:0 auto;padding:0 28px}
+  .mono{font-family:var(--mono)}
+  .grad-text{background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+
+  /* header */
+  .doc-head{border-bottom:1px solid var(--line);padding:60px 0 46px;
+    background:radial-gradient(700px 340px at 80% -20%,rgba(153,69,255,.10),transparent 60%),
+               radial-gradient(560px 300px at 8% 0%,rgba(20,241,149,.07),transparent 55%)}
+  .brand{display:flex;align-items:center;gap:14px;margin-bottom:26px}
+  .brand .word{font-size:34px;font-weight:600;letter-spacing:-0.035em}
+  .doc-head p.k{font-family:var(--mono);font-size:13px;color:var(--muted);margin:0 0 6px}
+  .doc-head h1{font-size:clamp(30px,4vw,44px);letter-spacing:-0.03em;font-weight:600;margin:0 0 14px;text-wrap:balance}
+  .doc-head .intro{color:var(--text-2);font-size:18px;max-width:60ch;margin:0}
+
+  section{padding:56px 0;border-bottom:1px solid var(--line)}
+  .sec-num{font-family:var(--mono);font-size:12.5px;color:var(--green);margin-bottom:12px}
+  h2{font-size:26px;letter-spacing:-0.02em;font-weight:600;margin:0 0 8px}
+  .sec-lead{color:var(--text-2);font-size:16px;max-width:64ch;margin:0 0 34px}
+  h3{font-size:14px;font-family:var(--mono);color:var(--muted);font-weight:500;margin:0 0 14px;letter-spacing:.02em}
+
+  /* logo showcase */
+  .logo-grid{display:grid;grid-template-columns:1.1fr 1fr;gap:16px}
+  @media(max-width:760px){.logo-grid{grid-template-columns:1fr}}
+  .logo-tile{border:1px solid var(--line);border-radius:14px;padding:34px;display:grid;place-items:center;min-height:170px}
+  .tile-dark{background:var(--surface)}
+  .tile-grad{background:linear-gradient(120deg,#0e2a22,#1a1030)}
+  .tile-light{background:#F2F3F5}
+  .lockup{display:flex;align-items:center;gap:16px}
+  .lockup .w{font-size:40px;font-weight:600;letter-spacing:-0.035em}
+  .tile-light .lockup .w{color:#0A0B0E}
+  .cap{font-family:var(--mono);font-size:11.5px;color:var(--faint);margin-top:14px;text-align:center}
+  .logo-tile .cap{grid-row:2}
+  .marks{display:flex;gap:14px;flex-wrap:wrap;margin-top:16px}
+  .mark-chip{border:1px solid var(--line);border-radius:12px;background:var(--surface);width:88px;height:88px;display:grid;place-items:center}
+
+  /* clearspace / dont */
+  .rules{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:8px}
+  @media(max-width:760px){.rules{grid-template-columns:1fr}}
+  .rule-card{border:1px solid var(--line);border-radius:12px;background:var(--surface);padding:20px}
+  .rule-card .lbl{font-family:var(--mono);font-size:12px;margin-bottom:12px}
+  .lbl.do{color:var(--good)} .lbl.dont{color:var(--crit)}
+  .rule-card ul{margin:0;padding-left:18px;color:var(--text-2);font-size:14px;line-height:1.7}
+
+  /* colors */
+  .swatches{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+  @media(max-width:760px){.swatches{grid-template-columns:repeat(2,1fr)}}
+  .sw{border:1px solid var(--line);border-radius:12px;overflow:hidden;background:var(--surface)}
+  .sw .chip{height:76px}
+  .sw .meta{padding:11px 13px}
+  .sw .name{font-size:13.5px;font-weight:560;margin-bottom:3px}
+  .sw .hex{font-family:var(--mono);font-size:12px;color:var(--muted);text-transform:uppercase}
+  .grad-band{height:60px;border-radius:12px;background:var(--grad);border:1px solid var(--line);margin-top:16px}
+  .grad-cap{font-family:var(--mono);font-size:12px;color:var(--muted);margin-top:10px}
+
+  /* type */
+  .type-row{border:1px solid var(--line);border-radius:12px;background:var(--surface);padding:22px 24px;margin-bottom:12px}
+  .type-row .meta{font-family:var(--mono);font-size:12px;color:var(--muted);margin-bottom:10px;display:flex;gap:14px;flex-wrap:wrap}
+  .t-display{font-size:40px;font-weight:600;letter-spacing:-0.035em;line-height:1.05}
+  .t-h2{font-size:26px;font-weight:600;letter-spacing:-0.02em}
+  .t-body{font-size:17px;color:var(--text-2);max-width:60ch}
+  .t-mono{font-family:var(--mono);font-size:15px;color:var(--text)}
+  .scale{display:flex;flex-wrap:wrap;gap:8px;margin-top:6px}
+  .scale span{font-family:var(--mono);font-size:11.5px;color:var(--muted);border:1px solid var(--line);border-radius:100px;padding:5px 11px}
+
+  /* voice */
+  .voice{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+  @media(max-width:760px){.voice{grid-template-columns:1fr}}
+  .voice-card{border:1px solid var(--line);border-radius:12px;background:var(--surface);padding:20px}
+  .voice-card .h{font-family:var(--mono);font-size:12px;margin-bottom:14px}
+  .voice-card .say .h{color:var(--good)}
+  .ex{font-size:14.5px;line-height:1.6;padding:9px 0;border-top:1px solid var(--line);color:var(--text-2)}
+  .ex:first-of-type{border-top:none}
+  .ex b{color:var(--text);font-weight:560}
+
+  /* usage tokens */
+  .tokens{border:1px solid var(--line);border-radius:12px;overflow:hidden}
+  .tok{display:grid;grid-template-columns:180px 1fr;gap:14px;padding:12px 16px;border-top:1px solid var(--line);font-size:14px}
+  .tok:first-child{border-top:none;background:var(--surface)}
+  .tok .var{font-family:var(--mono);font-size:12.5px;color:var(--text)}
+  .tok .use{color:var(--text-2);font-family:var(--mono);font-size:12.5px}
+  footer{padding:34px 0 60px;color:var(--faint);font-family:var(--mono);font-size:12px}
+</style>
+
+<div class="doc-head">
+  <div class="wrap">
+    <div class="brand">
+      <svg width="46" height="46" viewBox="0 0 32 32" fill="none" aria-hidden="true">
+        <defs><linearGradient id="gh" x1="20" y1="10" x2="31" y2="22" gradientUnits="userSpaceOnUse">
+          <stop stop-color="#14F195"/><stop offset="1" stop-color="#9945FF"/></linearGradient></defs>
+        <path d="M11 6 H21 A5 5 0 0 1 26 11 V12 M26 20 V21 A5 5 0 0 1 21 26 H11 A5 5 0 0 1 6 21 V11 A5 5 0 0 1 11 6 Z"
+          stroke="#F2F3F5" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+        <path d="M22 16 H30.5" stroke="url(#gh)" stroke-width="2.4" stroke-linecap="round"/>
+        <circle cx="26.4" cy="16" r="2.7" fill="url(#gh)"/>
+      </svg>
+      <span class="word">agen</span>
+    </div>
+    <p class="k">Brand Guide · v1.0 · 2026</p>
+    <h1>The trust layer for AI agents.</h1>
+    <p class="intro">A minimal, Solana-aligned identity for onchain agent spend control. Restrained by default, technical in texture, one accent used with intent.</p>
+  </div>
+</div>
+
+<section>
+  <div class="wrap">
+    <div class="sec-num">01 · logo</div>
+    <h2>The mark</h2>
+    <p class="sec-lead">The mark is a <b>vault frame broken by a single controlled aperture</b>. A gated opening with a node passing through it — value leaves an agent's account only through the policy gate. It carries the whole thesis in one glyph and reduces cleanly to a favicon.</p>
+    <div class="logo-grid">
+      <div class="logo-tile tile-dark">
+        <div class="lockup">
+          <svg width="52" height="52" viewBox="0 0 32 32" fill="none" aria-hidden="true">
+            <defs><linearGradient id="g2" x1="20" y1="10" x2="31" y2="22" gradientUnits="userSpaceOnUse">
+              <stop stop-color="#14F195"/><stop offset="1" stop-color="#9945FF"/></linearGradient></defs>
+            <path d="M11 6 H21 A5 5 0 0 1 26 11 V12 M26 20 V21 A5 5 0 0 1 21 26 H11 A5 5 0 0 1 6 21 V11 A5 5 0 0 1 11 6 Z"
+              stroke="#F2F3F5" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+            <path d="M22 16 H30.5" stroke="url(#g2)" stroke-width="2.4" stroke-linecap="round"/>
+            <circle cx="26.4" cy="16" r="2.7" fill="url(#g2)"/>
+          </svg>
+          <span class="w">agen</span>
+        </div>
+        <div class="cap">primary lockup · dark</div>
+      </div>
+      <div class="logo-tile tile-light">
+        <div class="lockup">
+          <svg width="52" height="52" viewBox="0 0 32 32" fill="none" aria-hidden="true">
+            <path d="M11 6 H21 A5 5 0 0 1 26 11 V12 M26 20 V21 A5 5 0 0 1 21 26 H11 A5 5 0 0 1 6 21 V11 A5 5 0 0 1 11 6 Z"
+              stroke="#0A0B0E" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+            <path d="M22 16 H30.5" stroke="#0A0B0E" stroke-width="2.4" stroke-linecap="round"/>
+            <circle cx="26.4" cy="16" r="2.7" fill="#0A0B0E"/>
+          </svg>
+          <span class="w">agen</span>
+        </div>
+        <div class="cap" style="color:#5b606a">mono · light ground</div>
+      </div>
+    </div>
+    <div class="marks">
+      <div class="mark-chip">
+        <svg width="44" height="44" viewBox="0 0 32 32" fill="none" aria-hidden="true">
+          <defs><linearGradient id="g3" x1="20" y1="10" x2="31" y2="22" gradientUnits="userSpaceOnUse">
+            <stop stop-color="#14F195"/><stop offset="1" stop-color="#9945FF"/></linearGradient></defs>
+          <path d="M11 6 H21 A5 5 0 0 1 26 11 V12 M26 20 V21 A5 5 0 0 1 21 26 H11 A5 5 0 0 1 6 21 V11 A5 5 0 0 1 11 6 Z"
+            stroke="#F2F3F5" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+          <path d="M22 16 H30.5" stroke="url(#g3)" stroke-width="2.4" stroke-linecap="round"/>
+          <circle cx="26.4" cy="16" r="2.7" fill="url(#g3)"/>
+        </svg>
+      </div>
+      <div class="mark-chip">
+        <svg width="26" height="26" viewBox="0 0 32 32" fill="none" aria-hidden="true">
+          <path d="M11 6 H21 A5 5 0 0 1 26 11 V12 M26 20 V21 A5 5 0 0 1 21 26 H11 A5 5 0 0 1 6 21 V11 A5 5 0 0 1 11 6 Z"
+            stroke="#F2F3F5" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+          <path d="M22 16 H30.5" stroke="#14F195" stroke-width="2.6" stroke-linecap="round"/>
+          <circle cx="26.4" cy="16" r="2.9" fill="#14F195"/>
+        </svg>
+      </div>
+      <div class="mark-chip" style="background:var(--grad)">
+        <svg width="30" height="30" viewBox="0 0 32 32" fill="none" aria-hidden="true">
+          <path d="M11 6 H21 A5 5 0 0 1 26 11 V12 M26 20 V21 A5 5 0 0 1 21 26 H11 A5 5 0 0 1 6 21 V11 A5 5 0 0 1 11 6 Z"
+            stroke="#0A0B0E" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+          <path d="M22 16 H30.5" stroke="#0A0B0E" stroke-width="2.6" stroke-linecap="round"/>
+          <circle cx="26.4" cy="16" r="2.9" fill="#0A0B0E"/>
+        </svg>
+      </div>
+    </div>
+    <div class="cap" style="text-align:left;margin-top:10px">mark only · favicon (16–32px) · reversed on accent</div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <div class="sec-num">02 · logo rules</div>
+    <h2>Clearspace &amp; misuse</h2>
+    <div class="rules">
+      <div class="rule-card">
+        <div class="lbl do">// do</div>
+        <ul>
+          <li>Keep clearspace equal to the mark's cap-height on all sides.</li>
+          <li>Set the wordmark <b>lowercase</b>, weight 600, tracking −0.035em.</li>
+          <li>Use the gradient node on dark; use the solid-green node when print or single-color is required.</li>
+          <li>Minimum mark size 16px; minimum lockup width 88px.</li>
+        </ul>
+      </div>
+      <div class="rule-card">
+        <div class="lbl dont">// don't</div>
+        <ul>
+          <li>Don't rotate, outline, or add shadow to the mark.</li>
+          <li>Don't fill the vault frame or close the aperture — the gap is the idea.</li>
+          <li>Don't capitalize "Agen" in the wordmark or restretch the tracking.</li>
+          <li>Don't place the gradient mark on busy or mid-tone backgrounds.</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <div class="sec-num">03 · color</div>
+    <h2>Palette</h2>
+    <p class="sec-lead">A near-mono dark system with one accent. Green is the working accent; violet exists only as the gradient partner. Neutrals carry a faint cool bias — chosen, not defaulted.</p>
+    <div class="swatches">
+      <div class="sw"><div class="chip" style="background:#0A0B0E"></div><div class="meta"><div class="name">Ink</div><div class="hex">#0A0B0E</div></div></div>
+      <div class="sw"><div class="chip" style="background:#131519"></div><div class="meta"><div class="name">Surface</div><div class="hex">#131519</div></div></div>
+      <div class="sw"><div class="chip" style="background:#22252B"></div><div class="meta"><div class="name">Hairline</div><div class="hex">#22252B</div></div></div>
+      <div class="sw"><div class="chip" style="background:#F2F3F5"></div><div class="meta"><div class="name">Text</div><div class="hex">#F2F3F5</div></div></div>
+      <div class="sw"><div class="chip" style="background:#8B909A"></div><div class="meta"><div class="name">Muted</div><div class="hex">#8B909A</div></div></div>
+      <div class="sw"><div class="chip" style="background:#14F195"></div><div class="meta"><div class="name">Accent · Green</div><div class="hex">#14F195</div></div></div>
+      <div class="sw"><div class="chip" style="background:#9945FF"></div><div class="meta"><div class="name">Violet</div><div class="hex">#9945FF</div></div></div>
+      <div class="sw"><div class="chip" style="background:#FF5C5C"></div><div class="meta"><div class="name">Critical</div><div class="hex">#FF5C5C</div></div></div>
+    </div>
+    <div class="grad-band"></div>
+    <div class="grad-cap">Signature gradient · linear 120° · #14F195 → #9945FF · reserved for the mark and one hero moment per surface. Semantic green / amber / red are separate from the accent and never used decoratively.</div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <div class="sec-num">04 · typography</div>
+    <h2>Type system</h2>
+    <p class="sec-lead">A tight geometric grotesque for display and body, paired with a monospace utility face. The mono is the crypto-native texture — eyebrows, labels, metrics, addresses, and policy code all set in it.</p>
+    <div class="type-row">
+      <div class="meta"><span>Display / Grotesque</span><span>600</span><span>−0.035em</span><span>lowercase wordmark</span></div>
+      <div class="t-display">Ship agents that can spend.</div>
+    </div>
+    <div class="type-row">
+      <div class="meta"><span>Heading</span><span>600</span><span>−0.02em</span></div>
+      <div class="t-h2">Every agent spend passes through one gate.</div>
+    </div>
+    <div class="type-row">
+      <div class="meta"><span>Body</span><span>400–500</span><span>~65ch measure</span></div>
+      <div class="t-body">Agen wraps an agent's funds in a policy vault it can propose from but never override — budgets and allowlists enforced in the same transaction that moves the money.</div>
+    </div>
+    <div class="type-row">
+      <div class="meta"><span>Mono / Utility</span><span>ui-monospace</span><span>labels · data · code</span></div>
+      <div class="t-mono">// daily_budget: 1000 USDC · per_tx ≤ 250 · allow[jup.ag] · agent://support-bot.sol</div>
+    </div>
+    <div class="scale">
+      <span>60 display</span><span>38 h2</span><span>26 h3</span><span>19 lead</span><span>16 body</span><span>14.5 small</span><span>12.5 eyebrow</span>
+    </div>
+    <p class="cap" style="text-align:left;margin-top:14px">Ships on a system-grotesque stack (SF Pro Display / Segoe UI / system-ui) to stay fast and CSP-safe. Swap in a licensed grotesque (e.g. Söhne, Neue Montreal) at production without changing the scale.</p>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <div class="sec-num">05 · voice</div>
+    <h2>Tone</h2>
+    <p class="sec-lead">Direct, technical, concrete. Name real primitives — budgets, allowlists, co-signers — never abstract "trust." Active voice. A control says exactly what it does.</p>
+    <div class="voice">
+      <div class="voice-card say">
+        <div class="h">// say this</div>
+        <div class="ex"><b>"Ship agents that can spend. Without handing them the keys."</b> — concrete tension, no hype.</div>
+        <div class="ex"><b>"Over threshold → routed to a co-signer."</b> — states the exact behavior.</div>
+        <div class="ex"><b>"Everything not listed is denied by default."</b> — security posture as a promise.</div>
+      </div>
+      <div class="voice-card">
+        <div class="h" style="color:var(--crit)">// not this</div>
+        <div class="ex">"Revolutionizing the future of trustless AI-powered agentic finance." — abstract, unfalsifiable.</div>
+        <div class="ex">"Seamlessly empowering your agents to do more." — says nothing specific.</div>
+        <div class="ex">"The #1 platform agents love." — hype without substance.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <div class="sec-num">06 · tokens</div>
+    <h2>Design tokens</h2>
+    <p class="sec-lead">Drop-in custom properties for the landing page and future product surfaces.</p>
+    <div class="tokens">
+      <div class="tok"><span class="var">--ink</span><span class="use">#0A0B0E · page ground</span></div>
+      <div class="tok"><span class="var">--surface</span><span class="use">#131519 · cards, raised panels</span></div>
+      <div class="tok"><span class="var">--line</span><span class="use">#22252B · hairline borders</span></div>
+      <div class="tok"><span class="var">--text / --muted</span><span class="use">#F2F3F5 / #8B909A</span></div>
+      <div class="tok"><span class="var">--green (accent)</span><span class="use">#14F195 · CTA, active, good</span></div>
+      <div class="tok"><span class="var">--grad</span><span class="use">120° #14F195 → #9945FF · mark + hero</span></div>
+      <div class="tok"><span class="var">--warn / --crit</span><span class="use">#F5B14C / #FF5C5C · semantic only</span></div>
+      <div class="tok"><span class="var">--radius</span><span class="use">9–16px · never fully pill except chips</span></div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">agen · brand guide v1.0 · the trust layer for AI agents · agen.so</div>
+</footer>

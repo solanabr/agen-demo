@@ -1,0 +1,44 @@
+
+# External Claude skill submodules (re-fetched via: git submodule update --init)
+.claude/skills/ext/
+
+# >>> solana-ai-kit config — gitignored by default; run /commit-claude-config to version it >>>
+.gitmodules
+.claude/
+CLAUDE.md
+.mcp.json
+# <<< solana-ai-kit config <<<
+
+# solana-ai-kit local-only (never committed)
+CLAUDE.local.md
+.claude/context/
+.env
+.env.local
+
+# Build outputs & tooling caches
+**/target/
+**/node_modules/
+**/.anchor/
+**/test-ledger/
+**/.surfpool/
+**/hfuzz_workspace/
+**/trident-tests/**/Cargo.lock
+.DS_Store
+
+# Private keypairs — NEVER commit (CI generates ephemeral ones)
+**/keys/
+*-keypair.json
+agent1.json
+*-keypair*.json
+/*.json
+# Local run logs
+**/logs/
+
+# Session memory (memsearch) — internal build notes, never published
+.memsearch/
+
+# Reproducible via `anchor build`; CI uploads the .so as an artifact
+agent_trust_layer/deploy-artifacts/*.so
+
+# Devnet seed-script state (derived addresses, local only)
+agent_trust_layer/scripts/.seed-state.json

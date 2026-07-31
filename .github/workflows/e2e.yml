@@ -1,0 +1,105 @@
+name: E2E (Surfpool)
+
+# Live end-to-end run of the integration demo against a Surfpool mainnet-fork
+# surfnet with real forked USDC (integration/src/demo.ts, 49 assertions).
+#
+# NOT part of PR CI: it needs the surfpool CLI on the runner and outbound RPC
+# (surfpool lazily forks the mainnet USDC mint). Runs on pushes to main, nightly,
+# and on-demand. It reports failures but does not gate pull requests.
+on:
+  push:
+    branches: [main, master]
+  schedule:
+    - cron: "30 6 * * *" # 06:30 UTC nightly (staggered after the fuzz job)
+  workflow_dispatch:
+
+concurrency:
+  group: e2e-${{ github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+env:
+  SOLANA_VERSION: "3.1.10"
+  ANCHOR_VERSION: "1.1.2"
+  CARGO_TERM_COLOR: always
+
+jobs:
+  surfpool-e2e:
+    name: Surfpool mainnet-fork E2E
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: agent_trust_layer
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+
+      - name: System deps (Solana build)
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y pkg-config build-essential libudev-dev libssl-dev
+
+      - name: Install Rust
+        uses: dtolnay/rust-toolchain@4cda84d5c5c54efe2404f9d843567869ab1699d4 # stable
+
+      - name: Cache cargo & build artifacts
+        uses: Swatinem/rust-cache@e18b497796c12c097a38f9edb9d0641fb99eee32 # v2
+        with:
+          workspaces: agent_trust_layer
+
+      - name: Setup Node
+        uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4
+        with:
+          node-version: 20
+
+      - name: Install Solana (Agave ${{ env.SOLANA_VERSION }})
+        run: |
+          sh -c "$(curl -sSfL https://release.anza.xyz/v${SOLANA_VERSION}/install)"
+          echo "$HOME/.local/share/solana/install/active_release/bin" >> "$GITHUB_PATH"
+
+      - name: Install Anchor ${{ env.ANCHOR_VERSION }} via AVM
+        run: |
+          cargo install --git https://github.com/coral-xyz/anchor --tag "v${ANCHOR_VERSION}" avm --locked --force
+          avm install "${ANCHOR_VERSION}"
+          avm use "${ANCHOR_VERSION}"
+
+      - name: Install Surfpool CLI
+        # snap ships surfpool for Linux; --classic is the fallback confinement.
+        # Known-unpinned (audit INFRA-06, accepted): this job is non-gating and
+        # nightly-only. To pin, swap for a checksummed release-binary download
+        # from https://github.com/txtx/surfpool/releases.
+        run: |
+          sudo snap install surfpool || sudo snap install surfpool --classic
+          surfpool --version
+
+      - name: Build program & sync program id (reproducible, no committed keys)
+        # Fresh checkout has no program keypair (keys are gitignored). Generate one,
+        # sync declare_id + IDL address to it, and rebuild so deploy address, .so,
+        # and the client's IDL-derived program id all agree.
+        run: |
+          anchor build
+          anchor keys sync
+          anchor build
+
+      - name: Generate ephemeral deployer keypair
+        run: |
+          mkdir -p keys
+          solana-keygen new --no-bip39-passphrase -s -o keys/deployer.json
+
+      - name: Install E2E dependencies
+        working-directory: agent_trust_layer/integration
+        run: npm ci || npm install
+
+      - name: Run Surfpool E2E (boots surfnet, deploys, asserts)
+        working-directory: agent_trust_layer/integration
+        run: npm run demo
+
+      - name: Upload surfpool + E2E logs
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
+        with:
+          name: e2e-logs
+          path: agent_trust_layer/integration/logs/**
+          if-no-files-found: ignore
+          retention-days: 14
