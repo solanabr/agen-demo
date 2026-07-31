@@ -189,3 +189,80 @@ fn cu_per_instruction() {
     );
     assert!(cu_create > 0 && cu_approve > 0 && cu_close > 0);
 }
+
+/// agent_spend_sponsored = agent_spend + campaign/clip accounting + one extra
+/// token CPI (the rebate). Budget: plain settled spend is ~23.5k CU; allow the
+/// sponsored path ~2x that before flagging a regression.
+#[test]
+fn cu_sponsored_spend() {
+    let mut s = setup_scenario(PolicyConfig::permissive(Pubkey::new_unique()));
+    let fee_dest = Pubkey::new_unique();
+    install_protocol_config(&mut s.svm, &s.org.pubkey(), 0, &fee_dest);
+
+    let sponsor = funded_keypair(&mut s.svm);
+    let sponsor_usdc =
+        create_token_account(&mut s.svm, &sponsor.pubkey(), &s.mint, 10_000 * ONE_USDC);
+    let vendor_owner = Pubkey::new_unique();
+    let vendor_ata = create_token_account(&mut s.svm, &vendor_owner, &s.mint, 0);
+    let fee_ata = create_token_account(&mut s.svm, &fee_dest, &s.mint, 0);
+
+    let (campaign, _) = campaign_pda(&sponsor.pubkey(), 1);
+    send(
+        &mut s.svm,
+        ix_create_campaign(
+            &sponsor.pubkey(),
+            &s.mint,
+            1,
+            campaign_name("CU probe"),
+            500,
+            50 * ONE_USDC,
+            0,
+            vec![vendor_owner],
+        ),
+        &sponsor,
+        &[],
+    )
+    .unwrap();
+    send(
+        &mut s.svm,
+        ix_fund_campaign(
+            &sponsor.pubkey(),
+            &sponsor_usdc,
+            &campaign,
+            &s.mint,
+            &fee_ata,
+            1_000 * ONE_USDC,
+        ),
+        &sponsor,
+        &[],
+    )
+    .unwrap();
+    let org = s.org.insecure_clone();
+    send(
+        &mut s.svm,
+        ix_clip_coupon(&org.pubkey(), &s.compartment, &campaign),
+        &org,
+        &[],
+    )
+    .unwrap();
+
+    let agent = s.agent.insecure_clone();
+    let cu_sponsored = send_cu(
+        &mut s.svm,
+        ix_agent_spend_sponsored(
+            &agent.pubkey(),
+            &s.compartment,
+            &campaign,
+            &s.mint,
+            &vendor_ata,
+            10 * ONE_USDC,
+        ),
+        &agent,
+        &[],
+    );
+    println!("agent_spend_sponsored   : {:>7} CU", cu_sponsored);
+    assert!(
+        cu_sponsored < 50_000,
+        "sponsored spend CU regression: {cu_sponsored}"
+    );
+}

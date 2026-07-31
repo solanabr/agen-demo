@@ -4,8 +4,8 @@ use anchor_spl::token_interface::{self, Mint, TokenAccount, TokenInterface, Tran
 use crate::{
     constants::*,
     error::AtlError,
-    events::AuditEvent,
-    state::{AgentCompartment, PendingSpend, Policy, ReputationRecord},
+    events::{AuditEvent, CosignEvent},
+    state::{AgentCompartment, CosignerListing, PendingSpend, Policy, ReputationRecord},
 };
 
 // ---------------------------------------------------------------------------
@@ -138,6 +138,22 @@ pub struct ApproveSpend<'info> {
 
     pub mint: Box<InterfaceAccount<'info, Mint>>,
     pub token_program: Interface<'info, TokenInterface>,
+
+    // Trailing optionals: pre-listing clients simply omit them (Anchor resolves
+    // exhausted trailing accounts to None), so the original approve flow is
+    // untouched. When present, the marketplace listing gets stats + a fee.
+    #[account(
+        mut,
+        seeds = [COSIGNER_SEED, listing.authority.as_ref()],
+        bump = listing.bump,
+    )]
+    pub listing: Option<Box<Account<'info, CosignerListing>>>,
+
+    #[account(
+        mut,
+        token::mint = mint,
+    )]
+    pub cosigner_fee_ata: Option<Box<InterfaceAccount<'info, TokenAccount>>>,
 }
 
 pub fn handle_approve_spend(ctx: Context<ApproveSpend>) -> Result<()> {
@@ -242,6 +258,60 @@ pub fn handle_approve_spend(ctx: Context<ApproveSpend>) -> Result<()> {
         reason: REASON_OK,
         timestamp: now,
     });
+
+    // --- Optional co-signer marketplace listing: stats + fee routing ---
+    if let Some(listing) = ctx.accounts.listing.as_mut() {
+        require!(
+            listing.authority == ctx.accounts.policy.human_cosigner,
+            AtlError::ListingMismatch
+        );
+
+        listing.approvals_count = listing
+            .approvals_count
+            .checked_add(1)
+            .ok_or(AtlError::Overflow)?;
+        listing.total_volume_cosigned = listing
+            .total_volume_cosigned
+            .checked_add(amount)
+            .ok_or(AtlError::Overflow)?;
+
+        let mut fee_paid = 0u64;
+        let fee = listing.fee_per_approval;
+        if listing.active && fee > 0 {
+            if let Some(fee_ata) = ctx.accounts.cosigner_fee_ata.as_ref() {
+                require!(
+                    fee_ata.owner == listing.authority,
+                    AtlError::ListingMismatch
+                );
+                // The settle CPI drained the compartment ATA; reload before
+                // deciding whether the fee is affordable. A short balance skips
+                // the fee — a service fee never blocks an approved settlement.
+                ctx.accounts.compartment_ata.reload()?;
+                if ctx.accounts.compartment_ata.amount >= fee {
+                    let cpi_ctx = CpiContext::new_with_signer(
+                        ctx.accounts.token_program.key(),
+                        TransferChecked {
+                            from: ctx.accounts.compartment_ata.to_account_info(),
+                            mint: ctx.accounts.mint.to_account_info(),
+                            to: fee_ata.to_account_info(),
+                            authority: ctx.accounts.compartment.to_account_info(),
+                        },
+                        signer_seeds,
+                    );
+                    token_interface::transfer_checked(cpi_ctx, fee, decimals)?;
+                    fee_paid = fee;
+                }
+            }
+        }
+
+        emit!(CosignEvent {
+            cosigner: ctx.accounts.human_cosigner.key(),
+            compartment: ctx.accounts.compartment.key(),
+            amount,
+            fee_paid,
+            timestamp: now,
+        });
+    }
 
     Ok(())
 }

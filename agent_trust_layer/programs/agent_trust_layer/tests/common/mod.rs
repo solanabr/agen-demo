@@ -8,7 +8,7 @@
 
 #![allow(dead_code)]
 
-use anchor_lang::{AccountDeserialize, InstructionData, ToAccountMetas};
+use anchor_lang::{AccountDeserialize, AccountSerialize, InstructionData, ToAccountMetas};
 use litesvm::LiteSVM;
 use solana_account::Account;
 use solana_clock::Clock;
@@ -19,7 +19,8 @@ use solana_signer::Signer;
 use solana_transaction::Transaction;
 
 use agent_trust_layer::state::{
-    AgentCompartment, PendingSpend, Policy, ReputationRecord, Treasury,
+    AgentCompartment, Campaign, CosignerListing, CouponClip, PendingSpend, Policy, ProtocolConfig,
+    ReputationRecord, Treasury,
 };
 
 // ---------------------------------------------------------------------------
@@ -95,10 +96,18 @@ pub const fn atl_err(n: u32) -> u32 {
     6000 + n
 }
 pub const ERR_INVALID_AMOUNT: u32 = atl_err(1);
+pub const ERR_UNAUTHORIZED: u32 = atl_err(8);
 pub const ERR_SPEND_CAP_EXCEEDED: u32 = atl_err(10);
 pub const ERR_NOT_ALLOWLISTED: u32 = atl_err(11);
 pub const ERR_COSIGNER_CANNOT_BE_AGENT: u32 = atl_err(12);
 pub const ERR_STALE_PENDING: u32 = atl_err(13);
+pub const ERR_INVALID_BPS: u32 = atl_err(14);
+pub const ERR_CAMPAIGN_INACTIVE: u32 = atl_err(15);
+pub const ERR_CAMPAIGN_EXPIRED: u32 = atl_err(16);
+pub const ERR_TOO_MANY_SPONSORED: u32 = atl_err(17);
+pub const ERR_NOT_SPONSORED: u32 = atl_err(18);
+pub const ERR_CLIP_MISMATCH: u32 = atl_err(19);
+pub const ERR_LISTING_MISMATCH: u32 = atl_err(20);
 
 /// Assert a transaction failed with a specific Anchor custom error code.
 pub fn expect_err_custom(
@@ -153,6 +162,36 @@ pub fn pending_pda(compartment: &Pubkey, nonce: u64) -> (Pubkey, u8) {
         &[b"pending", compartment.as_ref(), &nonce.to_le_bytes()],
         &program_id(),
     )
+}
+
+pub fn protocol_pda() -> (Pubkey, u8) {
+    Pubkey::find_program_address(&[b"protocol"], &program_id())
+}
+
+pub fn campaign_pda(sponsor: &Pubkey, campaign_id: u64) -> (Pubkey, u8) {
+    Pubkey::find_program_address(
+        &[b"campaign", sponsor.as_ref(), &campaign_id.to_le_bytes()],
+        &program_id(),
+    )
+}
+
+pub fn clip_pda(campaign: &Pubkey, compartment: &Pubkey) -> (Pubkey, u8) {
+    Pubkey::find_program_address(
+        &[b"clip", campaign.as_ref(), compartment.as_ref()],
+        &program_id(),
+    )
+}
+
+pub fn cosigner_pda(authority: &Pubkey) -> (Pubkey, u8) {
+    Pubkey::find_program_address(&[b"cosigner", authority.as_ref()], &program_id())
+}
+
+/// Pack a &str into the campaign's fixed `[u8; 32]` name (utf8, zero-padded).
+pub fn campaign_name(s: &str) -> [u8; 32] {
+    let mut out = [0u8; 32];
+    let bytes = s.as_bytes();
+    out[..bytes.len()].copy_from_slice(bytes);
+    out
 }
 
 pub fn ata(owner: &Pubkey, mint: &Pubkey) -> Pubkey {
@@ -284,6 +323,26 @@ pub fn fetch_reputation(svm: &LiteSVM, key: &Pubkey) -> ReputationRecord {
 pub fn fetch_pending(svm: &LiteSVM, key: &Pubkey) -> PendingSpend {
     let acc = svm.get_account(key).expect("pending missing");
     PendingSpend::try_deserialize(&mut acc.data.as_slice()).unwrap()
+}
+
+pub fn fetch_protocol(svm: &LiteSVM, key: &Pubkey) -> ProtocolConfig {
+    let data = svm.get_account(key).expect("protocol config exists").data;
+    ProtocolConfig::try_deserialize(&mut data.as_slice()).expect("valid protocol config")
+}
+
+pub fn fetch_campaign(svm: &LiteSVM, key: &Pubkey) -> Campaign {
+    let data = svm.get_account(key).expect("campaign exists").data;
+    Campaign::try_deserialize(&mut data.as_slice()).expect("valid campaign")
+}
+
+pub fn fetch_clip(svm: &LiteSVM, key: &Pubkey) -> CouponClip {
+    let data = svm.get_account(key).expect("clip exists").data;
+    CouponClip::try_deserialize(&mut data.as_slice()).expect("valid clip")
+}
+
+pub fn fetch_listing(svm: &LiteSVM, key: &Pubkey) -> CosignerListing {
+    let data = svm.get_account(key).expect("listing exists").data;
+    CosignerListing::try_deserialize(&mut data.as_slice()).expect("valid listing")
 }
 
 pub fn account_exists(svm: &LiteSVM, key: &Pubkey) -> bool {
@@ -521,6 +580,48 @@ pub fn ix_approve_spend(
         destination_ata: *destination_ata,
         mint: *mint,
         token_program: TOKEN_PROGRAM_ID,
+        listing: None,
+        cosigner_fee_ata: None,
+    };
+    Instruction {
+        program_id: program_id(),
+        accounts: accounts.to_account_metas(None),
+        data: agent_trust_layer::instruction::ApproveSpend {}.data(),
+    }
+}
+
+/// `approve_spend` with the optional co-signer marketplace accounts attached.
+#[allow(clippy::too_many_arguments)]
+pub fn ix_approve_spend_with_listing(
+    rent_destination: &Pubkey,
+    human_cosigner: &Pubkey,
+    agent: &Pubkey,
+    compartment: &Pubkey,
+    nonce: u64,
+    mint: &Pubkey,
+    destination_ata: &Pubkey,
+    listing_authority: &Pubkey,
+    cosigner_fee_ata: &Pubkey,
+) -> Instruction {
+    let (policy, _) = policy_pda(compartment);
+    let (reputation, _) = reputation_pda(agent);
+    let (pending, _) = pending_pda(compartment, nonce);
+    let (listing, _) = cosigner_pda(listing_authority);
+    let compartment_ata = ata(compartment, mint);
+    let accounts = agent_trust_layer::accounts::ApproveSpend {
+        rent_destination: *rent_destination,
+        human_cosigner: *human_cosigner,
+        agent_authority: *agent,
+        compartment: *compartment,
+        policy,
+        reputation,
+        pending,
+        compartment_ata,
+        destination_ata: *destination_ata,
+        mint: *mint,
+        token_program: TOKEN_PROGRAM_ID,
+        listing: Some(listing),
+        cosigner_fee_ata: Some(*cosigner_fee_ata),
     };
     Instruction {
         program_id: program_id(),
@@ -554,6 +655,291 @@ pub fn ix_close_compartment(
         program_id: program_id(),
         accounts: accounts.to_account_metas(None),
         data: agent_trust_layer::instruction::CloseCompartment {}.data(),
+    }
+}
+
+/// Install the ProtocolConfig singleton directly (LiteSVM `set_account`).
+/// `initialize_protocol` is gated to the real deployer key, which tests cannot
+/// sign for — this writes the exact account that instruction would produce so
+/// campaign flows (and `update_protocol_config`, gated on `config.admin`) are
+/// fully testable. The negative admin-gate case is tested via the real ix.
+pub fn install_protocol_config(
+    svm: &mut LiteSVM,
+    admin: &Pubkey,
+    fee_bps: u16,
+    fee_destination: &Pubkey,
+) -> Pubkey {
+    let (protocol_config, bump) = protocol_pda();
+    let config = ProtocolConfig {
+        admin: *admin,
+        fee_destination: *fee_destination,
+        fee_bps,
+        bump,
+        _reserved: [0u8; 32],
+    };
+    let mut data = Vec::new();
+    config.try_serialize(&mut data).unwrap();
+    svm.set_account(
+        protocol_config,
+        Account {
+            lamports: 10_000_000,
+            data,
+            owner: program_id(),
+            executable: false,
+            rent_epoch: 0,
+        },
+    )
+    .unwrap();
+    protocol_config
+}
+
+// ---------------------------------------------------------------------------
+// Campaign / clip / protocol / cosigner instruction builders
+// ---------------------------------------------------------------------------
+
+pub fn ix_initialize_protocol(
+    admin: &Pubkey,
+    fee_bps: u16,
+    fee_destination: Pubkey,
+) -> Instruction {
+    let (protocol_config, _) = protocol_pda();
+    let accounts = agent_trust_layer::accounts::InitializeProtocol {
+        admin: *admin,
+        protocol_config,
+        system_program: SYSTEM_PROGRAM_ID,
+    };
+    Instruction {
+        program_id: program_id(),
+        accounts: accounts.to_account_metas(None),
+        data: agent_trust_layer::instruction::InitializeProtocol {
+            fee_bps,
+            fee_destination,
+        }
+        .data(),
+    }
+}
+
+pub fn ix_update_protocol_config(
+    admin: &Pubkey,
+    fee_bps: u16,
+    fee_destination: Pubkey,
+) -> Instruction {
+    let (protocol_config, _) = protocol_pda();
+    let accounts = agent_trust_layer::accounts::UpdateProtocolConfig {
+        admin: *admin,
+        protocol_config,
+    };
+    Instruction {
+        program_id: program_id(),
+        accounts: accounts.to_account_metas(None),
+        data: agent_trust_layer::instruction::UpdateProtocolConfig {
+            fee_bps,
+            fee_destination,
+        }
+        .data(),
+    }
+}
+
+#[allow(clippy::too_many_arguments)]
+pub fn ix_create_campaign(
+    sponsor: &Pubkey,
+    mint: &Pubkey,
+    campaign_id: u64,
+    name: [u8; 32],
+    rebate_bps: u16,
+    max_rebate_per_compartment: u64,
+    end_time: i64,
+    sponsored_destinations: Vec<Pubkey>,
+) -> Instruction {
+    let (protocol_config, _) = protocol_pda();
+    let (campaign, _) = campaign_pda(sponsor, campaign_id);
+    let campaign_vault = ata(&campaign, mint);
+    let accounts = agent_trust_layer::accounts::CreateCampaign {
+        sponsor: *sponsor,
+        protocol_config,
+        campaign,
+        mint: *mint,
+        campaign_vault,
+        token_program: TOKEN_PROGRAM_ID,
+        associated_token_program: ATA_PROGRAM_ID,
+        system_program: SYSTEM_PROGRAM_ID,
+    };
+    Instruction {
+        program_id: program_id(),
+        accounts: accounts.to_account_metas(None),
+        data: agent_trust_layer::instruction::CreateCampaign {
+            campaign_id,
+            name,
+            rebate_bps,
+            max_rebate_per_compartment,
+            end_time,
+            sponsored_destinations,
+        }
+        .data(),
+    }
+}
+
+pub fn ix_fund_campaign(
+    funder: &Pubkey,
+    funder_ata: &Pubkey,
+    campaign: &Pubkey,
+    mint: &Pubkey,
+    protocol_fee_ata: &Pubkey,
+    amount: u64,
+) -> Instruction {
+    let (protocol_config, _) = protocol_pda();
+    let campaign_vault = ata(campaign, mint);
+    let accounts = agent_trust_layer::accounts::FundCampaign {
+        funder: *funder,
+        funder_ata: *funder_ata,
+        campaign: *campaign,
+        campaign_vault,
+        protocol_config,
+        protocol_fee_ata: *protocol_fee_ata,
+        mint: *mint,
+        token_program: TOKEN_PROGRAM_ID,
+    };
+    Instruction {
+        program_id: program_id(),
+        accounts: accounts.to_account_metas(None),
+        data: agent_trust_layer::instruction::FundCampaign { amount }.data(),
+    }
+}
+
+pub fn ix_set_campaign_status(sponsor: &Pubkey, campaign: &Pubkey, status: u8) -> Instruction {
+    let accounts = agent_trust_layer::accounts::SetCampaignStatus {
+        sponsor: *sponsor,
+        campaign: *campaign,
+    };
+    Instruction {
+        program_id: program_id(),
+        accounts: accounts.to_account_metas(None),
+        data: agent_trust_layer::instruction::SetCampaignStatus { status }.data(),
+    }
+}
+
+pub fn ix_close_campaign(
+    sponsor: &Pubkey,
+    campaign: &Pubkey,
+    mint: &Pubkey,
+    sponsor_ata: &Pubkey,
+) -> Instruction {
+    let campaign_vault = ata(campaign, mint);
+    let accounts = agent_trust_layer::accounts::CloseCampaign {
+        sponsor: *sponsor,
+        campaign: *campaign,
+        campaign_vault,
+        sponsor_ata: *sponsor_ata,
+        mint: *mint,
+        token_program: TOKEN_PROGRAM_ID,
+    };
+    Instruction {
+        program_id: program_id(),
+        accounts: accounts.to_account_metas(None),
+        data: agent_trust_layer::instruction::CloseCampaign {}.data(),
+    }
+}
+
+pub fn ix_clip_coupon(org: &Pubkey, compartment: &Pubkey, campaign: &Pubkey) -> Instruction {
+    let (policy, _) = policy_pda(compartment);
+    let (clip, _) = clip_pda(campaign, compartment);
+    let accounts = agent_trust_layer::accounts::ClipCoupon {
+        org_authority: *org,
+        compartment: *compartment,
+        policy,
+        campaign: *campaign,
+        clip,
+        system_program: SYSTEM_PROGRAM_ID,
+    };
+    Instruction {
+        program_id: program_id(),
+        accounts: accounts.to_account_metas(None),
+        data: agent_trust_layer::instruction::ClipCoupon {}.data(),
+    }
+}
+
+pub fn ix_unclip_coupon(org: &Pubkey, compartment: &Pubkey, campaign: &Pubkey) -> Instruction {
+    let (policy, _) = policy_pda(compartment);
+    let (clip, _) = clip_pda(campaign, compartment);
+    let accounts = agent_trust_layer::accounts::UnclipCoupon {
+        org_authority: *org,
+        compartment: *compartment,
+        policy,
+        campaign: *campaign,
+        clip,
+    };
+    Instruction {
+        program_id: program_id(),
+        accounts: accounts.to_account_metas(None),
+        data: agent_trust_layer::instruction::UnclipCoupon {}.data(),
+    }
+}
+
+pub fn ix_agent_spend_sponsored(
+    agent: &Pubkey,
+    compartment: &Pubkey,
+    campaign: &Pubkey,
+    mint: &Pubkey,
+    destination_ata: &Pubkey,
+    amount: u64,
+) -> Instruction {
+    let (policy, _) = policy_pda(compartment);
+    let (reputation, _) = reputation_pda(agent);
+    let (clip, _) = clip_pda(campaign, compartment);
+    let compartment_ata = ata(compartment, mint);
+    let campaign_vault = ata(campaign, mint);
+    let accounts = agent_trust_layer::accounts::AgentSpendSponsored {
+        agent_authority: *agent,
+        compartment: *compartment,
+        policy,
+        reputation,
+        campaign: *campaign,
+        clip,
+        compartment_ata,
+        destination_ata: *destination_ata,
+        campaign_vault,
+        mint: *mint,
+        token_program: TOKEN_PROGRAM_ID,
+    };
+    Instruction {
+        program_id: program_id(),
+        accounts: accounts.to_account_metas(None),
+        data: agent_trust_layer::instruction::AgentSpendSponsored { amount }.data(),
+    }
+}
+
+pub fn ix_register_cosigner(authority: &Pubkey, fee_per_approval: u64) -> Instruction {
+    let (listing, _) = cosigner_pda(authority);
+    let accounts = agent_trust_layer::accounts::RegisterCosigner {
+        authority: *authority,
+        listing,
+        system_program: SYSTEM_PROGRAM_ID,
+    };
+    Instruction {
+        program_id: program_id(),
+        accounts: accounts.to_account_metas(None),
+        data: agent_trust_layer::instruction::RegisterCosigner { fee_per_approval }.data(),
+    }
+}
+
+pub fn ix_update_cosigner_listing(
+    authority: &Pubkey,
+    fee_per_approval: u64,
+    active: bool,
+) -> Instruction {
+    let (listing, _) = cosigner_pda(authority);
+    let accounts = agent_trust_layer::accounts::UpdateCosignerListing {
+        authority: *authority,
+        listing,
+    };
+    Instruction {
+        program_id: program_id(),
+        accounts: accounts.to_account_metas(None),
+        data: agent_trust_layer::instruction::UpdateCosignerListing {
+            fee_per_approval,
+            active,
+        }
+        .data(),
     }
 }
 

@@ -74,4 +74,87 @@ pub mod agent_trust_layer {
     pub fn close_compartment(ctx: Context<CloseCompartment>) -> Result<()> {
         instructions::close_compartment::handle_close_compartment(ctx)
     }
+
+    /// One-time protocol bootstrap (deployer-gated): fee config singleton.
+    pub fn initialize_protocol(
+        ctx: Context<InitializeProtocol>,
+        fee_bps: u16,
+        fee_destination: Pubkey,
+    ) -> Result<()> {
+        instructions::protocol::handle_initialize_protocol(ctx, fee_bps, fee_destination)
+    }
+
+    /// Update protocol fee config (admin only).
+    pub fn update_protocol_config(
+        ctx: Context<UpdateProtocolConfig>,
+        fee_bps: u16,
+        fee_destination: Pubkey,
+    ) -> Result<()> {
+        instructions::protocol::handle_update_protocol_config(ctx, fee_bps, fee_destination)
+    }
+
+    /// Sponsor publishes a "sponsored rule": a rebate campaign over its destinations.
+    pub fn create_campaign(
+        ctx: Context<CreateCampaign>,
+        campaign_id: u64,
+        name: [u8; 32],
+        rebate_bps: u16,
+        max_rebate_per_compartment: u64,
+        end_time: i64,
+        sponsored_destinations: Vec<Pubkey>,
+    ) -> Result<()> {
+        instructions::campaign::handle_create_campaign(
+            ctx,
+            campaign_id,
+            name,
+            rebate_bps,
+            max_rebate_per_compartment,
+            end_time,
+            sponsored_destinations,
+        )
+    }
+
+    /// Fund a campaign's rebate vault (protocol fee skimmed here).
+    pub fn fund_campaign(ctx: Context<FundCampaign>, amount: u64) -> Result<()> {
+        instructions::campaign::handle_fund_campaign(ctx, amount)
+    }
+
+    /// Pause or resume a campaign (sponsor only).
+    pub fn set_campaign_status(ctx: Context<SetCampaignStatus>, status: u8) -> Result<()> {
+        instructions::campaign::handle_set_campaign_status(ctx, status)
+    }
+
+    /// Drain the vault to the sponsor and mark the campaign CLOSED (terminal).
+    pub fn close_campaign(ctx: Context<CloseCampaign>) -> Result<()> {
+        instructions::campaign::handle_close_campaign(ctx)
+    }
+
+    /// Org enrolls a compartment in a campaign ("clips the coupon").
+    pub fn clip_coupon(ctx: Context<ClipCoupon>) -> Result<()> {
+        instructions::clip::handle_clip_coupon(ctx)
+    }
+
+    /// Org releases a clip after the campaign ended (rent reclaimed).
+    pub fn unclip_coupon(ctx: Context<UnclipCoupon>) -> Result<()> {
+        instructions::clip::handle_unclip_coupon(ctx)
+    }
+
+    /// Agent spend routed through a clipped campaign; earns a vault-paid rebate.
+    pub fn agent_spend_sponsored(ctx: Context<AgentSpendSponsored>, amount: u64) -> Result<()> {
+        instructions::agent_spend_sponsored::handle_agent_spend_sponsored(ctx, amount)
+    }
+
+    /// List yourself in the public co-signer marketplace directory.
+    pub fn register_cosigner(ctx: Context<RegisterCosigner>, fee_per_approval: u64) -> Result<()> {
+        instructions::cosigner::handle_register_cosigner(ctx, fee_per_approval)
+    }
+
+    /// Update your co-signer listing (fee / active flag).
+    pub fn update_cosigner_listing(
+        ctx: Context<UpdateCosignerListing>,
+        fee_per_approval: u64,
+        active: bool,
+    ) -> Result<()> {
+        instructions::cosigner::handle_update_cosigner_listing(ctx, fee_per_approval, active)
+    }
 }

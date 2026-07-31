@@ -12,7 +12,16 @@
       "docs": [
         "Agent spends from its compartment within policy (blocks recorded, not reverted)."
       ],
-      "discriminator": [23, 170, 137, 159, 219, 53, 9, 61],
+      "discriminator": [
+        23,
+        170,
+        137,
+        159,
+        219,
+        53,
+        9,
+        61
+      ],
       "accounts": [
         {
           "name": "agent_authority",
@@ -24,7 +33,19 @@
             "seeds": [
               {
                 "kind": "const",
-                "value": [99, 111, 109, 112, 97, 114, 116, 109, 101, 110, 116]
+                "value": [
+                  99,
+                  111,
+                  109,
+                  112,
+                  97,
+                  114,
+                  116,
+                  109,
+                  101,
+                  110,
+                  116
+                ]
               },
               {
                 "kind": "account",
@@ -45,7 +66,14 @@
             "seeds": [
               {
                 "kind": "const",
-                "value": [112, 111, 108, 105, 99, 121]
+                "value": [
+                  112,
+                  111,
+                  108,
+                  105,
+                  99,
+                  121
+                ]
               },
               {
                 "kind": "account",
@@ -61,7 +89,18 @@
             "seeds": [
               {
                 "kind": "const",
-                "value": [114, 101, 112, 117, 116, 97, 116, 105, 111, 110]
+                "value": [
+                  114,
+                  101,
+                  112,
+                  117,
+                  116,
+                  97,
+                  116,
+                  105,
+                  111,
+                  110
+                ]
               },
               {
                 "kind": "account",
@@ -72,35 +111,7 @@
         },
         {
           "name": "compartment_ata",
-          "writable": true,
-          "pda": {
-            "seeds": [
-              {
-                "kind": "account",
-                "path": "compartment"
-              },
-              {
-                "kind": "const",
-                "value": [
-                  6, 221, 246, 225, 215, 101, 161, 147, 217, 203, 225, 70, 206,
-                  235, 121, 172, 28, 180, 133, 237, 95, 91, 55, 145, 58, 140,
-                  245, 133, 126, 255, 0, 169
-                ]
-              },
-              {
-                "kind": "account",
-                "path": "mint"
-              }
-            ],
-            "program": {
-              "kind": "const",
-              "value": [
-                140, 151, 37, 143, 78, 36, 137, 241, 187, 61, 16, 41, 20, 142,
-                13, 131, 11, 90, 19, 153, 218, 255, 16, 132, 4, 142, 123, 216,
-                219, 233, 248, 89
-              ]
-            }
-          }
+          "writable": true
         },
         {
           "name": "destination_ata",
@@ -108,7 +119,197 @@
         },
         {
           "name": "mint",
-          "relations": ["compartment"]
+          "relations": [
+            "compartment"
+          ]
+        },
+        {
+          "name": "token_program"
+        }
+      ],
+      "args": [
+        {
+          "name": "amount",
+          "type": "u64"
+        }
+      ]
+    },
+    {
+      "name": "agent_spend_sponsored",
+      "docs": [
+        "Agent spend routed through a clipped campaign; earns a vault-paid rebate."
+      ],
+      "discriminator": [
+        13,
+        31,
+        61,
+        87,
+        141,
+        86,
+        137,
+        207
+      ],
+      "accounts": [
+        {
+          "name": "agent_authority",
+          "signer": true
+        },
+        {
+          "name": "compartment",
+          "pda": {
+            "seeds": [
+              {
+                "kind": "const",
+                "value": [
+                  99,
+                  111,
+                  109,
+                  112,
+                  97,
+                  114,
+                  116,
+                  109,
+                  101,
+                  110,
+                  116
+                ]
+              },
+              {
+                "kind": "account",
+                "path": "compartment.treasury",
+                "account": "AgentCompartment"
+              },
+              {
+                "kind": "account",
+                "path": "agent_authority"
+              }
+            ]
+          }
+        },
+        {
+          "name": "policy",
+          "writable": true,
+          "pda": {
+            "seeds": [
+              {
+                "kind": "const",
+                "value": [
+                  112,
+                  111,
+                  108,
+                  105,
+                  99,
+                  121
+                ]
+              },
+              {
+                "kind": "account",
+                "path": "compartment"
+              }
+            ]
+          }
+        },
+        {
+          "name": "reputation",
+          "writable": true,
+          "pda": {
+            "seeds": [
+              {
+                "kind": "const",
+                "value": [
+                  114,
+                  101,
+                  112,
+                  117,
+                  116,
+                  97,
+                  116,
+                  105,
+                  111,
+                  110
+                ]
+              },
+              {
+                "kind": "account",
+                "path": "agent_authority"
+              }
+            ]
+          }
+        },
+        {
+          "name": "campaign",
+          "writable": true,
+          "pda": {
+            "seeds": [
+              {
+                "kind": "const",
+                "value": [
+                  99,
+                  97,
+                  109,
+                  112,
+                  97,
+                  105,
+                  103,
+                  110
+                ]
+              },
+              {
+                "kind": "account",
+                "path": "campaign.sponsor_authority",
+                "account": "Campaign"
+              },
+              {
+                "kind": "account",
+                "path": "campaign.campaign_id",
+                "account": "Campaign"
+              }
+            ]
+          }
+        },
+        {
+          "name": "clip",
+          "writable": true,
+          "pda": {
+            "seeds": [
+              {
+                "kind": "const",
+                "value": [
+                  99,
+                  108,
+                  105,
+                  112
+                ]
+              },
+              {
+                "kind": "account",
+                "path": "campaign"
+              },
+              {
+                "kind": "account",
+                "path": "compartment"
+              }
+            ]
+          }
+        },
+        {
+          "name": "compartment_ata",
+          "writable": true
+        },
+        {
+          "name": "destination_ata",
+          "writable": true
+        },
+        {
+          "name": "campaign_vault",
+          "writable": true
+        },
+        {
+          "name": "mint",
+          "relations": [
+            "compartment",
+            "campaign"
+          ]
         },
         {
           "name": "token_program"
@@ -123,12 +324,25 @@
     },
     {
       "name": "approve_spend",
-      "docs": ["Human co-signer + agent approve and settle a pending spend."],
-      "discriminator": [248, 201, 151, 15, 28, 162, 112, 90],
+      "docs": [
+        "Human co-signer + agent approve and settle a pending spend."
+      ],
+      "discriminator": [
+        248,
+        201,
+        151,
+        15,
+        28,
+        162,
+        112,
+        90
+      ],
       "accounts": [
         {
           "name": "rent_destination",
-          "docs": ["Receives the pending account's rent on close."],
+          "docs": [
+            "Receives the pending account's rent on close."
+          ],
           "writable": true,
           "signer": true
         },
@@ -146,7 +360,19 @@
             "seeds": [
               {
                 "kind": "const",
-                "value": [99, 111, 109, 112, 97, 114, 116, 109, 101, 110, 116]
+                "value": [
+                  99,
+                  111,
+                  109,
+                  112,
+                  97,
+                  114,
+                  116,
+                  109,
+                  101,
+                  110,
+                  116
+                ]
               },
               {
                 "kind": "account",
@@ -167,7 +393,14 @@
             "seeds": [
               {
                 "kind": "const",
-                "value": [112, 111, 108, 105, 99, 121]
+                "value": [
+                  112,
+                  111,
+                  108,
+                  105,
+                  99,
+                  121
+                ]
               },
               {
                 "kind": "account",
@@ -183,7 +416,18 @@
             "seeds": [
               {
                 "kind": "const",
-                "value": [114, 101, 112, 117, 116, 97, 116, 105, 111, 110]
+                "value": [
+                  114,
+                  101,
+                  112,
+                  117,
+                  116,
+                  97,
+                  116,
+                  105,
+                  111,
+                  110
+                ]
               },
               {
                 "kind": "account",
@@ -199,7 +443,15 @@
             "seeds": [
               {
                 "kind": "const",
-                "value": [112, 101, 110, 100, 105, 110, 103]
+                "value": [
+                  112,
+                  101,
+                  110,
+                  100,
+                  105,
+                  110,
+                  103
+                ]
               },
               {
                 "kind": "account",
@@ -215,35 +467,7 @@
         },
         {
           "name": "compartment_ata",
-          "writable": true,
-          "pda": {
-            "seeds": [
-              {
-                "kind": "account",
-                "path": "compartment"
-              },
-              {
-                "kind": "const",
-                "value": [
-                  6, 221, 246, 225, 215, 101, 161, 147, 217, 203, 225, 70, 206,
-                  235, 121, 172, 28, 180, 133, 237, 95, 91, 55, 145, 58, 140,
-                  245, 133, 126, 255, 0, 169
-                ]
-              },
-              {
-                "kind": "account",
-                "path": "mint"
-              }
-            ],
-            "program": {
-              "kind": "const",
-              "value": [
-                140, 151, 37, 143, 78, 36, 137, 241, 187, 61, 16, 41, 20, 142,
-                13, 131, 11, 90, 19, 153, 218, 255, 16, 132, 4, 142, 123, 216,
-                219, 233, 248, 89
-              ]
-            }
-          }
+          "writable": true
         },
         {
           "name": "destination_ata",
@@ -251,7 +475,252 @@
         },
         {
           "name": "mint",
-          "relations": ["compartment"]
+          "relations": [
+            "compartment"
+          ]
+        },
+        {
+          "name": "token_program"
+        },
+        {
+          "name": "listing",
+          "writable": true,
+          "optional": true,
+          "pda": {
+            "seeds": [
+              {
+                "kind": "const",
+                "value": [
+                  99,
+                  111,
+                  115,
+                  105,
+                  103,
+                  110,
+                  101,
+                  114
+                ]
+              },
+              {
+                "kind": "account",
+                "path": "listing.authority",
+                "account": "CosignerListing"
+              }
+            ]
+          }
+        },
+        {
+          "name": "cosigner_fee_ata",
+          "writable": true,
+          "optional": true
+        }
+      ],
+      "args": []
+    },
+    {
+      "name": "clip_coupon",
+      "docs": [
+        "Org enrolls a compartment in a campaign (\"clips the coupon\")."
+      ],
+      "discriminator": [
+        102,
+        140,
+        162,
+        89,
+        21,
+        149,
+        2,
+        130
+      ],
+      "accounts": [
+        {
+          "name": "org_authority",
+          "writable": true,
+          "signer": true
+        },
+        {
+          "name": "compartment",
+          "pda": {
+            "seeds": [
+              {
+                "kind": "const",
+                "value": [
+                  99,
+                  111,
+                  109,
+                  112,
+                  97,
+                  114,
+                  116,
+                  109,
+                  101,
+                  110,
+                  116
+                ]
+              },
+              {
+                "kind": "account",
+                "path": "compartment.treasury",
+                "account": "AgentCompartment"
+              },
+              {
+                "kind": "account",
+                "path": "compartment.agent_authority",
+                "account": "AgentCompartment"
+              }
+            ]
+          }
+        },
+        {
+          "name": "policy",
+          "pda": {
+            "seeds": [
+              {
+                "kind": "const",
+                "value": [
+                  112,
+                  111,
+                  108,
+                  105,
+                  99,
+                  121
+                ]
+              },
+              {
+                "kind": "account",
+                "path": "compartment"
+              }
+            ]
+          }
+        },
+        {
+          "name": "campaign",
+          "writable": true,
+          "pda": {
+            "seeds": [
+              {
+                "kind": "const",
+                "value": [
+                  99,
+                  97,
+                  109,
+                  112,
+                  97,
+                  105,
+                  103,
+                  110
+                ]
+              },
+              {
+                "kind": "account",
+                "path": "campaign.sponsor_authority",
+                "account": "Campaign"
+              },
+              {
+                "kind": "account",
+                "path": "campaign.campaign_id",
+                "account": "Campaign"
+              }
+            ]
+          }
+        },
+        {
+          "name": "clip",
+          "writable": true,
+          "pda": {
+            "seeds": [
+              {
+                "kind": "const",
+                "value": [
+                  99,
+                  108,
+                  105,
+                  112
+                ]
+              },
+              {
+                "kind": "account",
+                "path": "campaign"
+              },
+              {
+                "kind": "account",
+                "path": "compartment"
+              }
+            ]
+          }
+        },
+        {
+          "name": "system_program",
+          "address": "11111111111111111111111111111111"
+        }
+      ],
+      "args": []
+    },
+    {
+      "name": "close_campaign",
+      "docs": [
+        "Drain the vault to the sponsor and mark the campaign CLOSED (terminal)."
+      ],
+      "discriminator": [
+        65,
+        49,
+        110,
+        7,
+        63,
+        238,
+        206,
+        77
+      ],
+      "accounts": [
+        {
+          "name": "sponsor",
+          "writable": true,
+          "signer": true
+        },
+        {
+          "name": "campaign",
+          "writable": true,
+          "pda": {
+            "seeds": [
+              {
+                "kind": "const",
+                "value": [
+                  99,
+                  97,
+                  109,
+                  112,
+                  97,
+                  105,
+                  103,
+                  110
+                ]
+              },
+              {
+                "kind": "account",
+                "path": "campaign.sponsor_authority",
+                "account": "Campaign"
+              },
+              {
+                "kind": "account",
+                "path": "campaign.campaign_id",
+                "account": "Campaign"
+              }
+            ]
+          }
+        },
+        {
+          "name": "campaign_vault",
+          "writable": true
+        },
+        {
+          "name": "sponsor_ata",
+          "writable": true
+        },
+        {
+          "name": "mint",
+          "relations": [
+            "campaign"
+          ]
         },
         {
           "name": "token_program"
@@ -264,7 +733,16 @@
       "docs": [
         "Sweep residual to treasury and close the compartment + policy (not reputation)."
       ],
-      "discriminator": [33, 14, 239, 199, 134, 64, 131, 20],
+      "discriminator": [
+        33,
+        14,
+        239,
+        199,
+        134,
+        64,
+        131,
+        20
+      ],
       "accounts": [
         {
           "name": "org_authority",
@@ -278,7 +756,16 @@
             "seeds": [
               {
                 "kind": "const",
-                "value": [116, 114, 101, 97, 115, 117, 114, 121]
+                "value": [
+                  116,
+                  114,
+                  101,
+                  97,
+                  115,
+                  117,
+                  114,
+                  121
+                ]
               },
               {
                 "kind": "account",
@@ -297,7 +784,19 @@
             "seeds": [
               {
                 "kind": "const",
-                "value": [99, 111, 109, 112, 97, 114, 116, 109, 101, 110, 116]
+                "value": [
+                  99,
+                  111,
+                  109,
+                  112,
+                  97,
+                  114,
+                  116,
+                  109,
+                  101,
+                  110,
+                  116
+                ]
               },
               {
                 "kind": "account",
@@ -317,7 +816,14 @@
             "seeds": [
               {
                 "kind": "const",
-                "value": [112, 111, 108, 105, 99, 121]
+                "value": [
+                  112,
+                  111,
+                  108,
+                  105,
+                  99,
+                  121
+                ]
               },
               {
                 "kind": "account",
@@ -328,35 +834,7 @@
         },
         {
           "name": "compartment_ata",
-          "writable": true,
-          "pda": {
-            "seeds": [
-              {
-                "kind": "account",
-                "path": "compartment"
-              },
-              {
-                "kind": "const",
-                "value": [
-                  6, 221, 246, 225, 215, 101, 161, 147, 217, 203, 225, 70, 206,
-                  235, 121, 172, 28, 180, 133, 237, 95, 91, 55, 145, 58, 140,
-                  245, 133, 126, 255, 0, 169
-                ]
-              },
-              {
-                "kind": "account",
-                "path": "mint"
-              }
-            ],
-            "program": {
-              "kind": "const",
-              "value": [
-                140, 151, 37, 143, 78, 36, 137, 241, 187, 61, 16, 41, 20, 142,
-                13, 131, 11, 90, 19, 153, 218, 255, 16, 132, 4, 142, 123, 216,
-                219, 233, 248, 89
-              ]
-            }
-          }
+          "writable": true
         },
         {
           "name": "treasury_ata",
@@ -370,9 +848,38 @@
               {
                 "kind": "const",
                 "value": [
-                  6, 221, 246, 225, 215, 101, 161, 147, 217, 203, 225, 70, 206,
-                  235, 121, 172, 28, 180, 133, 237, 95, 91, 55, 145, 58, 140,
-                  245, 133, 126, 255, 0, 169
+                  6,
+                  221,
+                  246,
+                  225,
+                  215,
+                  101,
+                  161,
+                  147,
+                  217,
+                  203,
+                  225,
+                  70,
+                  206,
+                  235,
+                  121,
+                  172,
+                  28,
+                  180,
+                  133,
+                  237,
+                  95,
+                  91,
+                  55,
+                  145,
+                  58,
+                  140,
+                  245,
+                  133,
+                  126,
+                  255,
+                  0,
+                  169
                 ]
               },
               {
@@ -383,16 +890,47 @@
             "program": {
               "kind": "const",
               "value": [
-                140, 151, 37, 143, 78, 36, 137, 241, 187, 61, 16, 41, 20, 142,
-                13, 131, 11, 90, 19, 153, 218, 255, 16, 132, 4, 142, 123, 216,
-                219, 233, 248, 89
+                140,
+                151,
+                37,
+                143,
+                78,
+                36,
+                137,
+                241,
+                187,
+                61,
+                16,
+                41,
+                20,
+                142,
+                13,
+                131,
+                11,
+                90,
+                19,
+                153,
+                218,
+                255,
+                16,
+                132,
+                4,
+                142,
+                123,
+                216,
+                219,
+                233,
+                248,
+                89
               ]
             }
           }
         },
         {
           "name": "mint",
-          "relations": ["treasury"]
+          "relations": [
+            "treasury"
+          ]
         },
         {
           "name": "token_program"
@@ -401,11 +939,229 @@
       "args": []
     },
     {
+      "name": "create_campaign",
+      "docs": [
+        "Sponsor publishes a \"sponsored rule\": a rebate campaign over its destinations."
+      ],
+      "discriminator": [
+        111,
+        131,
+        187,
+        98,
+        160,
+        193,
+        114,
+        244
+      ],
+      "accounts": [
+        {
+          "name": "sponsor",
+          "writable": true,
+          "signer": true
+        },
+        {
+          "name": "protocol_config",
+          "pda": {
+            "seeds": [
+              {
+                "kind": "const",
+                "value": [
+                  112,
+                  114,
+                  111,
+                  116,
+                  111,
+                  99,
+                  111,
+                  108
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "name": "campaign",
+          "writable": true,
+          "pda": {
+            "seeds": [
+              {
+                "kind": "const",
+                "value": [
+                  99,
+                  97,
+                  109,
+                  112,
+                  97,
+                  105,
+                  103,
+                  110
+                ]
+              },
+              {
+                "kind": "account",
+                "path": "sponsor"
+              },
+              {
+                "kind": "arg",
+                "path": "campaign_id"
+              }
+            ]
+          }
+        },
+        {
+          "name": "mint"
+        },
+        {
+          "name": "campaign_vault",
+          "writable": true,
+          "pda": {
+            "seeds": [
+              {
+                "kind": "account",
+                "path": "campaign"
+              },
+              {
+                "kind": "const",
+                "value": [
+                  6,
+                  221,
+                  246,
+                  225,
+                  215,
+                  101,
+                  161,
+                  147,
+                  217,
+                  203,
+                  225,
+                  70,
+                  206,
+                  235,
+                  121,
+                  172,
+                  28,
+                  180,
+                  133,
+                  237,
+                  95,
+                  91,
+                  55,
+                  145,
+                  58,
+                  140,
+                  245,
+                  133,
+                  126,
+                  255,
+                  0,
+                  169
+                ]
+              },
+              {
+                "kind": "account",
+                "path": "mint"
+              }
+            ],
+            "program": {
+              "kind": "const",
+              "value": [
+                140,
+                151,
+                37,
+                143,
+                78,
+                36,
+                137,
+                241,
+                187,
+                61,
+                16,
+                41,
+                20,
+                142,
+                13,
+                131,
+                11,
+                90,
+                19,
+                153,
+                218,
+                255,
+                16,
+                132,
+                4,
+                142,
+                123,
+                216,
+                219,
+                233,
+                248,
+                89
+              ]
+            }
+          }
+        },
+        {
+          "name": "token_program"
+        },
+        {
+          "name": "associated_token_program",
+          "address": "ATokenGPvbdGVxr1b2hvZbsiqW5xWH25efTNsLJA8knL"
+        },
+        {
+          "name": "system_program",
+          "address": "11111111111111111111111111111111"
+        }
+      ],
+      "args": [
+        {
+          "name": "campaign_id",
+          "type": "u64"
+        },
+        {
+          "name": "name",
+          "type": {
+            "array": [
+              "u8",
+              32
+            ]
+          }
+        },
+        {
+          "name": "rebate_bps",
+          "type": "u16"
+        },
+        {
+          "name": "max_rebate_per_compartment",
+          "type": "u64"
+        },
+        {
+          "name": "end_time",
+          "type": "i64"
+        },
+        {
+          "name": "sponsored_destinations",
+          "type": {
+            "vec": "pubkey"
+          }
+        }
+      ]
+    },
+    {
       "name": "create_compartment",
       "docs": [
         "Create an isolated per-agent compartment + policy, optionally funded."
       ],
-      "discriminator": [47, 231, 205, 32, 18, 50, 58, 79],
+      "discriminator": [
+        47,
+        231,
+        205,
+        32,
+        18,
+        50,
+        58,
+        79
+      ],
       "accounts": [
         {
           "name": "org_authority",
@@ -419,7 +1175,16 @@
             "seeds": [
               {
                 "kind": "const",
-                "value": [116, 114, 101, 97, 115, 117, 114, 121]
+                "value": [
+                  116,
+                  114,
+                  101,
+                  97,
+                  115,
+                  117,
+                  114,
+                  121
+                ]
               },
               {
                 "kind": "account",
@@ -437,7 +1202,18 @@
             "seeds": [
               {
                 "kind": "const",
-                "value": [114, 101, 112, 117, 116, 97, 116, 105, 111, 110]
+                "value": [
+                  114,
+                  101,
+                  112,
+                  117,
+                  116,
+                  97,
+                  116,
+                  105,
+                  111,
+                  110
+                ]
               },
               {
                 "kind": "account",
@@ -453,7 +1229,19 @@
             "seeds": [
               {
                 "kind": "const",
-                "value": [99, 111, 109, 112, 97, 114, 116, 109, 101, 110, 116]
+                "value": [
+                  99,
+                  111,
+                  109,
+                  112,
+                  97,
+                  114,
+                  116,
+                  109,
+                  101,
+                  110,
+                  116
+                ]
               },
               {
                 "kind": "account",
@@ -473,7 +1261,14 @@
             "seeds": [
               {
                 "kind": "const",
-                "value": [112, 111, 108, 105, 99, 121]
+                "value": [
+                  112,
+                  111,
+                  108,
+                  105,
+                  99,
+                  121
+                ]
               },
               {
                 "kind": "account",
@@ -484,7 +1279,9 @@
         },
         {
           "name": "mint",
-          "relations": ["treasury"]
+          "relations": [
+            "treasury"
+          ]
         },
         {
           "name": "treasury_ata",
@@ -498,9 +1295,38 @@
               {
                 "kind": "const",
                 "value": [
-                  6, 221, 246, 225, 215, 101, 161, 147, 217, 203, 225, 70, 206,
-                  235, 121, 172, 28, 180, 133, 237, 95, 91, 55, 145, 58, 140,
-                  245, 133, 126, 255, 0, 169
+                  6,
+                  221,
+                  246,
+                  225,
+                  215,
+                  101,
+                  161,
+                  147,
+                  217,
+                  203,
+                  225,
+                  70,
+                  206,
+                  235,
+                  121,
+                  172,
+                  28,
+                  180,
+                  133,
+                  237,
+                  95,
+                  91,
+                  55,
+                  145,
+                  58,
+                  140,
+                  245,
+                  133,
+                  126,
+                  255,
+                  0,
+                  169
                 ]
               },
               {
@@ -511,9 +1337,38 @@
             "program": {
               "kind": "const",
               "value": [
-                140, 151, 37, 143, 78, 36, 137, 241, 187, 61, 16, 41, 20, 142,
-                13, 131, 11, 90, 19, 153, 218, 255, 16, 132, 4, 142, 123, 216,
-                219, 233, 248, 89
+                140,
+                151,
+                37,
+                143,
+                78,
+                36,
+                137,
+                241,
+                187,
+                61,
+                16,
+                41,
+                20,
+                142,
+                13,
+                131,
+                11,
+                90,
+                19,
+                153,
+                218,
+                255,
+                16,
+                132,
+                4,
+                142,
+                123,
+                216,
+                219,
+                233,
+                248,
+                89
               ]
             }
           }
@@ -530,9 +1385,38 @@
               {
                 "kind": "const",
                 "value": [
-                  6, 221, 246, 225, 215, 101, 161, 147, 217, 203, 225, 70, 206,
-                  235, 121, 172, 28, 180, 133, 237, 95, 91, 55, 145, 58, 140,
-                  245, 133, 126, 255, 0, 169
+                  6,
+                  221,
+                  246,
+                  225,
+                  215,
+                  101,
+                  161,
+                  147,
+                  217,
+                  203,
+                  225,
+                  70,
+                  206,
+                  235,
+                  121,
+                  172,
+                  28,
+                  180,
+                  133,
+                  237,
+                  95,
+                  91,
+                  55,
+                  145,
+                  58,
+                  140,
+                  245,
+                  133,
+                  126,
+                  255,
+                  0,
+                  169
                 ]
               },
               {
@@ -543,9 +1427,38 @@
             "program": {
               "kind": "const",
               "value": [
-                140, 151, 37, 143, 78, 36, 137, 241, 187, 61, 16, 41, 20, 142,
-                13, 131, 11, 90, 19, 153, 218, 255, 16, 132, 4, 142, 123, 216,
-                219, 233, 248, 89
+                140,
+                151,
+                37,
+                143,
+                78,
+                36,
+                137,
+                241,
+                187,
+                61,
+                16,
+                41,
+                20,
+                142,
+                13,
+                131,
+                11,
+                90,
+                19,
+                153,
+                218,
+                255,
+                16,
+                132,
+                4,
+                142,
+                123,
+                216,
+                219,
+                233,
+                248,
+                89
               ]
             }
           }
@@ -582,7 +1495,16 @@
       "docs": [
         "Fund the treasury (card->USDC ramp seam, or direct USDC deposit)."
       ],
-      "discriminator": [242, 35, 198, 137, 82, 225, 242, 182],
+      "discriminator": [
+        242,
+        35,
+        198,
+        137,
+        82,
+        225,
+        242,
+        182
+      ],
       "accounts": [
         {
           "name": "depositor",
@@ -599,7 +1521,16 @@
             "seeds": [
               {
                 "kind": "const",
-                "value": [116, 114, 101, 97, 115, 117, 114, 121]
+                "value": [
+                  116,
+                  114,
+                  101,
+                  97,
+                  115,
+                  117,
+                  114,
+                  121
+                ]
               },
               {
                 "kind": "account",
@@ -621,9 +1552,38 @@
               {
                 "kind": "const",
                 "value": [
-                  6, 221, 246, 225, 215, 101, 161, 147, 217, 203, 225, 70, 206,
-                  235, 121, 172, 28, 180, 133, 237, 95, 91, 55, 145, 58, 140,
-                  245, 133, 126, 255, 0, 169
+                  6,
+                  221,
+                  246,
+                  225,
+                  215,
+                  101,
+                  161,
+                  147,
+                  217,
+                  203,
+                  225,
+                  70,
+                  206,
+                  235,
+                  121,
+                  172,
+                  28,
+                  180,
+                  133,
+                  237,
+                  95,
+                  91,
+                  55,
+                  145,
+                  58,
+                  140,
+                  245,
+                  133,
+                  126,
+                  255,
+                  0,
+                  169
                 ]
               },
               {
@@ -634,16 +1594,47 @@
             "program": {
               "kind": "const",
               "value": [
-                140, 151, 37, 143, 78, 36, 137, 241, 187, 61, 16, 41, 20, 142,
-                13, 131, 11, 90, 19, 153, 218, 255, 16, 132, 4, 142, 123, 216,
-                219, 233, 248, 89
+                140,
+                151,
+                37,
+                143,
+                78,
+                36,
+                137,
+                241,
+                187,
+                61,
+                16,
+                41,
+                20,
+                142,
+                13,
+                131,
+                11,
+                90,
+                19,
+                153,
+                218,
+                255,
+                16,
+                132,
+                4,
+                142,
+                123,
+                216,
+                219,
+                233,
+                248,
+                89
               ]
             }
           }
         },
         {
           "name": "mint",
-          "relations": ["treasury"]
+          "relations": [
+            "treasury"
+          ]
         },
         {
           "name": "token_program"
@@ -657,11 +1648,178 @@
       ]
     },
     {
+      "name": "fund_campaign",
+      "docs": [
+        "Fund a campaign's rebate vault (protocol fee skimmed here)."
+      ],
+      "discriminator": [
+        109,
+        57,
+        56,
+        239,
+        99,
+        111,
+        221,
+        121
+      ],
+      "accounts": [
+        {
+          "name": "funder",
+          "signer": true
+        },
+        {
+          "name": "funder_ata",
+          "writable": true
+        },
+        {
+          "name": "campaign",
+          "writable": true,
+          "pda": {
+            "seeds": [
+              {
+                "kind": "const",
+                "value": [
+                  99,
+                  97,
+                  109,
+                  112,
+                  97,
+                  105,
+                  103,
+                  110
+                ]
+              },
+              {
+                "kind": "account",
+                "path": "campaign.sponsor_authority",
+                "account": "Campaign"
+              },
+              {
+                "kind": "account",
+                "path": "campaign.campaign_id",
+                "account": "Campaign"
+              }
+            ]
+          }
+        },
+        {
+          "name": "campaign_vault",
+          "writable": true
+        },
+        {
+          "name": "protocol_config",
+          "pda": {
+            "seeds": [
+              {
+                "kind": "const",
+                "value": [
+                  112,
+                  114,
+                  111,
+                  116,
+                  111,
+                  99,
+                  111,
+                  108
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "name": "protocol_fee_ata",
+          "writable": true
+        },
+        {
+          "name": "mint",
+          "relations": [
+            "campaign"
+          ]
+        },
+        {
+          "name": "token_program"
+        }
+      ],
+      "args": [
+        {
+          "name": "amount",
+          "type": "u64"
+        }
+      ]
+    },
+    {
+      "name": "initialize_protocol",
+      "docs": [
+        "One-time protocol bootstrap (deployer-gated): fee config singleton."
+      ],
+      "discriminator": [
+        188,
+        233,
+        252,
+        106,
+        134,
+        146,
+        202,
+        91
+      ],
+      "accounts": [
+        {
+          "name": "admin",
+          "writable": true,
+          "signer": true
+        },
+        {
+          "name": "protocol_config",
+          "writable": true,
+          "pda": {
+            "seeds": [
+              {
+                "kind": "const",
+                "value": [
+                  112,
+                  114,
+                  111,
+                  116,
+                  111,
+                  99,
+                  111,
+                  108
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "name": "system_program",
+          "address": "11111111111111111111111111111111"
+        }
+      ],
+      "args": [
+        {
+          "name": "fee_bps",
+          "type": "u16"
+        },
+        {
+          "name": "fee_destination",
+          "type": "pubkey"
+        }
+      ]
+    },
+    {
       "name": "initialize_treasury",
       "docs": [
         "Create the org treasury (the single custodial/fiat surface) and its ATA."
       ],
-      "discriminator": [124, 186, 211, 195, 85, 165, 129, 166],
+      "discriminator": [
+        124,
+        186,
+        211,
+        195,
+        85,
+        165,
+        129,
+        166
+      ],
       "accounts": [
         {
           "name": "org_authority",
@@ -675,7 +1833,16 @@
             "seeds": [
               {
                 "kind": "const",
-                "value": [116, 114, 101, 97, 115, 117, 114, 121]
+                "value": [
+                  116,
+                  114,
+                  101,
+                  97,
+                  115,
+                  117,
+                  114,
+                  121
+                ]
               },
               {
                 "kind": "account",
@@ -699,9 +1866,38 @@
               {
                 "kind": "const",
                 "value": [
-                  6, 221, 246, 225, 215, 101, 161, 147, 217, 203, 225, 70, 206,
-                  235, 121, 172, 28, 180, 133, 237, 95, 91, 55, 145, 58, 140,
-                  245, 133, 126, 255, 0, 169
+                  6,
+                  221,
+                  246,
+                  225,
+                  215,
+                  101,
+                  161,
+                  147,
+                  217,
+                  203,
+                  225,
+                  70,
+                  206,
+                  235,
+                  121,
+                  172,
+                  28,
+                  180,
+                  133,
+                  237,
+                  95,
+                  91,
+                  55,
+                  145,
+                  58,
+                  140,
+                  245,
+                  133,
+                  126,
+                  255,
+                  0,
+                  169
                 ]
               },
               {
@@ -712,9 +1908,38 @@
             "program": {
               "kind": "const",
               "value": [
-                140, 151, 37, 143, 78, 36, 137, 241, 187, 61, 16, 41, 20, 142,
-                13, 131, 11, 90, 19, 153, 218, 255, 16, 132, 4, 142, 123, 216,
-                219, 233, 248, 89
+                140,
+                151,
+                37,
+                143,
+                78,
+                36,
+                137,
+                241,
+                187,
+                61,
+                16,
+                41,
+                20,
+                142,
+                13,
+                131,
+                11,
+                90,
+                19,
+                153,
+                218,
+                255,
+                16,
+                132,
+                4,
+                142,
+                123,
+                216,
+                219,
+                233,
+                248,
+                89
               ]
             }
           }
@@ -735,8 +1960,19 @@
     },
     {
       "name": "register_agent",
-      "docs": ["Create an agent's global, portable reputation record."],
-      "discriminator": [135, 157, 66, 195, 2, 113, 175, 30],
+      "docs": [
+        "Create an agent's global, portable reputation record."
+      ],
+      "discriminator": [
+        135,
+        157,
+        66,
+        195,
+        2,
+        113,
+        175,
+        30
+      ],
       "accounts": [
         {
           "name": "payer",
@@ -753,7 +1989,18 @@
             "seeds": [
               {
                 "kind": "const",
-                "value": [114, 101, 112, 117, 116, 97, 116, 105, 111, 110]
+                "value": [
+                  114,
+                  101,
+                  112,
+                  117,
+                  116,
+                  97,
+                  116,
+                  105,
+                  111,
+                  110
+                ]
               },
               {
                 "kind": "account",
@@ -770,9 +2017,78 @@
       "args": []
     },
     {
+      "name": "register_cosigner",
+      "docs": [
+        "List yourself in the public co-signer marketplace directory."
+      ],
+      "discriminator": [
+        101,
+        173,
+        18,
+        50,
+        63,
+        255,
+        104,
+        12
+      ],
+      "accounts": [
+        {
+          "name": "authority",
+          "writable": true,
+          "signer": true
+        },
+        {
+          "name": "listing",
+          "writable": true,
+          "pda": {
+            "seeds": [
+              {
+                "kind": "const",
+                "value": [
+                  99,
+                  111,
+                  115,
+                  105,
+                  103,
+                  110,
+                  101,
+                  114
+                ]
+              },
+              {
+                "kind": "account",
+                "path": "authority"
+              }
+            ]
+          }
+        },
+        {
+          "name": "system_program",
+          "address": "11111111111111111111111111111111"
+        }
+      ],
+      "args": [
+        {
+          "name": "fee_per_approval",
+          "type": "u64"
+        }
+      ]
+    },
+    {
       "name": "request_human_approval",
-      "docs": ["Stage an above-threshold spend awaiting human co-signature."],
-      "discriminator": [173, 179, 207, 206, 71, 115, 134, 161],
+      "docs": [
+        "Stage an above-threshold spend awaiting human co-signature."
+      ],
+      "discriminator": [
+        173,
+        179,
+        207,
+        206,
+        71,
+        115,
+        134,
+        161
+      ],
       "accounts": [
         {
           "name": "payer",
@@ -789,7 +2105,19 @@
             "seeds": [
               {
                 "kind": "const",
-                "value": [99, 111, 109, 112, 97, 114, 116, 109, 101, 110, 116]
+                "value": [
+                  99,
+                  111,
+                  109,
+                  112,
+                  97,
+                  114,
+                  116,
+                  109,
+                  101,
+                  110,
+                  116
+                ]
               },
               {
                 "kind": "account",
@@ -809,7 +2137,14 @@
             "seeds": [
               {
                 "kind": "const",
-                "value": [112, 111, 108, 105, 99, 121]
+                "value": [
+                  112,
+                  111,
+                  108,
+                  105,
+                  99,
+                  121
+                ]
               },
               {
                 "kind": "account",
@@ -825,7 +2160,15 @@
             "seeds": [
               {
                 "kind": "const",
-                "value": [112, 101, 110, 100, 105, 110, 103]
+                "value": [
+                  112,
+                  101,
+                  110,
+                  100,
+                  105,
+                  110,
+                  103
+                ]
               },
               {
                 "kind": "account",
@@ -859,9 +2202,79 @@
       ]
     },
     {
+      "name": "set_campaign_status",
+      "docs": [
+        "Pause or resume a campaign (sponsor only)."
+      ],
+      "discriminator": [
+        228,
+        16,
+        24,
+        238,
+        203,
+        46,
+        69,
+        189
+      ],
+      "accounts": [
+        {
+          "name": "sponsor",
+          "signer": true
+        },
+        {
+          "name": "campaign",
+          "writable": true,
+          "pda": {
+            "seeds": [
+              {
+                "kind": "const",
+                "value": [
+                  99,
+                  97,
+                  109,
+                  112,
+                  97,
+                  105,
+                  103,
+                  110
+                ]
+              },
+              {
+                "kind": "account",
+                "path": "campaign.sponsor_authority",
+                "account": "Campaign"
+              },
+              {
+                "kind": "account",
+                "path": "campaign.campaign_id",
+                "account": "Campaign"
+              }
+            ]
+          }
+        }
+      ],
+      "args": [
+        {
+          "name": "status",
+          "type": "u8"
+        }
+      ]
+    },
+    {
       "name": "set_policy",
-      "docs": ["Update an existing compartment's policy (org only)."],
-      "discriminator": [40, 133, 12, 157, 235, 202, 2, 132],
+      "docs": [
+        "Update an existing compartment's policy (org only)."
+      ],
+      "discriminator": [
+        40,
+        133,
+        12,
+        157,
+        235,
+        202,
+        2,
+        132
+      ],
       "accounts": [
         {
           "name": "org_authority",
@@ -873,7 +2286,19 @@
             "seeds": [
               {
                 "kind": "const",
-                "value": [99, 111, 109, 112, 97, 114, 116, 109, 101, 110, 116]
+                "value": [
+                  99,
+                  111,
+                  109,
+                  112,
+                  97,
+                  114,
+                  116,
+                  109,
+                  101,
+                  110,
+                  116
+                ]
               },
               {
                 "kind": "account",
@@ -895,7 +2320,14 @@
             "seeds": [
               {
                 "kind": "const",
-                "value": [112, 111, 108, 105, 99, 121]
+                "value": [
+                  112,
+                  111,
+                  108,
+                  105,
+                  99,
+                  121
+                ]
               },
               {
                 "kind": "account",
@@ -915,34 +2347,595 @@
           }
         }
       ]
+    },
+    {
+      "name": "unclip_coupon",
+      "docs": [
+        "Org releases a clip after the campaign ended (rent reclaimed)."
+      ],
+      "discriminator": [
+        140,
+        26,
+        224,
+        95,
+        185,
+        2,
+        142,
+        39
+      ],
+      "accounts": [
+        {
+          "name": "org_authority",
+          "writable": true,
+          "signer": true
+        },
+        {
+          "name": "compartment",
+          "pda": {
+            "seeds": [
+              {
+                "kind": "const",
+                "value": [
+                  99,
+                  111,
+                  109,
+                  112,
+                  97,
+                  114,
+                  116,
+                  109,
+                  101,
+                  110,
+                  116
+                ]
+              },
+              {
+                "kind": "account",
+                "path": "compartment.treasury",
+                "account": "AgentCompartment"
+              },
+              {
+                "kind": "account",
+                "path": "compartment.agent_authority",
+                "account": "AgentCompartment"
+              }
+            ]
+          }
+        },
+        {
+          "name": "policy",
+          "pda": {
+            "seeds": [
+              {
+                "kind": "const",
+                "value": [
+                  112,
+                  111,
+                  108,
+                  105,
+                  99,
+                  121
+                ]
+              },
+              {
+                "kind": "account",
+                "path": "compartment"
+              }
+            ]
+          }
+        },
+        {
+          "name": "campaign",
+          "pda": {
+            "seeds": [
+              {
+                "kind": "const",
+                "value": [
+                  99,
+                  97,
+                  109,
+                  112,
+                  97,
+                  105,
+                  103,
+                  110
+                ]
+              },
+              {
+                "kind": "account",
+                "path": "campaign.sponsor_authority",
+                "account": "Campaign"
+              },
+              {
+                "kind": "account",
+                "path": "campaign.campaign_id",
+                "account": "Campaign"
+              }
+            ]
+          }
+        },
+        {
+          "name": "clip",
+          "writable": true,
+          "pda": {
+            "seeds": [
+              {
+                "kind": "const",
+                "value": [
+                  99,
+                  108,
+                  105,
+                  112
+                ]
+              },
+              {
+                "kind": "account",
+                "path": "campaign"
+              },
+              {
+                "kind": "account",
+                "path": "compartment"
+              }
+            ]
+          }
+        }
+      ],
+      "args": []
+    },
+    {
+      "name": "update_cosigner_listing",
+      "docs": [
+        "Update your co-signer listing (fee / active flag)."
+      ],
+      "discriminator": [
+        201,
+        174,
+        174,
+        232,
+        2,
+        211,
+        0,
+        25
+      ],
+      "accounts": [
+        {
+          "name": "authority",
+          "signer": true,
+          "relations": [
+            "listing"
+          ]
+        },
+        {
+          "name": "listing",
+          "writable": true,
+          "pda": {
+            "seeds": [
+              {
+                "kind": "const",
+                "value": [
+                  99,
+                  111,
+                  115,
+                  105,
+                  103,
+                  110,
+                  101,
+                  114
+                ]
+              },
+              {
+                "kind": "account",
+                "path": "authority"
+              }
+            ]
+          }
+        }
+      ],
+      "args": [
+        {
+          "name": "fee_per_approval",
+          "type": "u64"
+        },
+        {
+          "name": "active",
+          "type": "bool"
+        }
+      ]
+    },
+    {
+      "name": "update_protocol_config",
+      "docs": [
+        "Update protocol fee config (admin only)."
+      ],
+      "discriminator": [
+        197,
+        97,
+        123,
+        54,
+        221,
+        168,
+        11,
+        135
+      ],
+      "accounts": [
+        {
+          "name": "admin",
+          "signer": true
+        },
+        {
+          "name": "protocol_config",
+          "writable": true,
+          "pda": {
+            "seeds": [
+              {
+                "kind": "const",
+                "value": [
+                  112,
+                  114,
+                  111,
+                  116,
+                  111,
+                  99,
+                  111,
+                  108
+                ]
+              }
+            ]
+          }
+        }
+      ],
+      "args": [
+        {
+          "name": "fee_bps",
+          "type": "u16"
+        },
+        {
+          "name": "fee_destination",
+          "type": "pubkey"
+        }
+      ]
+    },
+    {
+      "name": "withdraw_treasury",
+      "docs": [
+        "Non-custodial exit: org withdraws USDC from the treasury to its own wallet."
+      ],
+      "discriminator": [
+        40,
+        63,
+        122,
+        158,
+        144,
+        216,
+        83,
+        96
+      ],
+      "accounts": [
+        {
+          "name": "org_authority",
+          "signer": true
+        },
+        {
+          "name": "treasury",
+          "writable": true,
+          "pda": {
+            "seeds": [
+              {
+                "kind": "const",
+                "value": [
+                  116,
+                  114,
+                  101,
+                  97,
+                  115,
+                  117,
+                  114,
+                  121
+                ]
+              },
+              {
+                "kind": "account",
+                "path": "org_authority"
+              }
+            ]
+          }
+        },
+        {
+          "name": "treasury_ata",
+          "writable": true,
+          "pda": {
+            "seeds": [
+              {
+                "kind": "account",
+                "path": "treasury"
+              },
+              {
+                "kind": "const",
+                "value": [
+                  6,
+                  221,
+                  246,
+                  225,
+                  215,
+                  101,
+                  161,
+                  147,
+                  217,
+                  203,
+                  225,
+                  70,
+                  206,
+                  235,
+                  121,
+                  172,
+                  28,
+                  180,
+                  133,
+                  237,
+                  95,
+                  91,
+                  55,
+                  145,
+                  58,
+                  140,
+                  245,
+                  133,
+                  126,
+                  255,
+                  0,
+                  169
+                ]
+              },
+              {
+                "kind": "account",
+                "path": "mint"
+              }
+            ],
+            "program": {
+              "kind": "const",
+              "value": [
+                140,
+                151,
+                37,
+                143,
+                78,
+                36,
+                137,
+                241,
+                187,
+                61,
+                16,
+                41,
+                20,
+                142,
+                13,
+                131,
+                11,
+                90,
+                19,
+                153,
+                218,
+                255,
+                16,
+                132,
+                4,
+                142,
+                123,
+                216,
+                219,
+                233,
+                248,
+                89
+              ]
+            }
+          }
+        },
+        {
+          "name": "destination_ata",
+          "writable": true
+        },
+        {
+          "name": "mint",
+          "relations": [
+            "treasury"
+          ]
+        },
+        {
+          "name": "token_program"
+        }
+      ],
+      "args": [
+        {
+          "name": "amount",
+          "type": "u64"
+        }
+      ]
     }
   ],
   "accounts": [
     {
       "name": "AgentCompartment",
-      "discriminator": [169, 212, 186, 158, 100, 177, 30, 134]
+      "discriminator": [
+        169,
+        212,
+        186,
+        158,
+        100,
+        177,
+        30,
+        134
+      ]
+    },
+    {
+      "name": "Campaign",
+      "discriminator": [
+        50,
+        40,
+        49,
+        11,
+        157,
+        220,
+        229,
+        192
+      ]
+    },
+    {
+      "name": "CosignerListing",
+      "discriminator": [
+        87,
+        72,
+        251,
+        99,
+        138,
+        57,
+        132,
+        141
+      ]
+    },
+    {
+      "name": "CouponClip",
+      "discriminator": [
+        217,
+        11,
+        100,
+        187,
+        79,
+        75,
+        176,
+        203
+      ]
     },
     {
       "name": "PendingSpend",
-      "discriminator": [193, 205, 85, 66, 25, 3, 67, 134]
+      "discriminator": [
+        193,
+        205,
+        85,
+        66,
+        25,
+        3,
+        67,
+        134
+      ]
     },
     {
       "name": "Policy",
-      "discriminator": [222, 135, 7, 163, 235, 177, 33, 68]
+      "discriminator": [
+        222,
+        135,
+        7,
+        163,
+        235,
+        177,
+        33,
+        68
+      ]
+    },
+    {
+      "name": "ProtocolConfig",
+      "discriminator": [
+        207,
+        91,
+        250,
+        28,
+        152,
+        179,
+        215,
+        209
+      ]
     },
     {
       "name": "ReputationRecord",
-      "discriminator": [140, 29, 118, 100, 134, 207, 99, 194]
+      "discriminator": [
+        140,
+        29,
+        118,
+        100,
+        134,
+        207,
+        99,
+        194
+      ]
     },
     {
       "name": "Treasury",
-      "discriminator": [238, 239, 123, 238, 89, 1, 168, 253]
+      "discriminator": [
+        238,
+        239,
+        123,
+        238,
+        89,
+        1,
+        168,
+        253
+      ]
     }
   ],
   "events": [
     {
       "name": "AuditEvent",
-      "discriminator": [241, 242, 94, 109, 175, 205, 78, 0]
+      "discriminator": [
+        241,
+        242,
+        94,
+        109,
+        175,
+        205,
+        78,
+        0
+      ]
+    },
+    {
+      "name": "CampaignEvent",
+      "discriminator": [
+        3,
+        129,
+        58,
+        227,
+        125,
+        23,
+        168,
+        136
+      ]
+    },
+    {
+      "name": "ClipEvent",
+      "discriminator": [
+        42,
+        16,
+        82,
+        27,
+        55,
+        145,
+        102,
+        157
+      ]
+    },
+    {
+      "name": "CosignEvent",
+      "discriminator": [
+        35,
+        0,
+        131,
+        116,
+        176,
+        62,
+        159,
+        55
+      ]
+    },
+    {
+      "name": "RebateEvent",
+      "discriminator": [
+        66,
+        221,
+        148,
+        82,
+        180,
+        110,
+        207,
+        40
+      ]
     }
   ],
   "errors": [
@@ -995,6 +2988,61 @@
       "code": 6009,
       "name": "PolicyMismatch",
       "msg": "Policy does not belong to the provided compartment"
+    },
+    {
+      "code": 6010,
+      "name": "SpendCapExceeded",
+      "msg": "Spend would exceed the rolling period cap"
+    },
+    {
+      "code": 6011,
+      "name": "NotAllowlisted",
+      "msg": "Destination is not on the policy allowlist"
+    },
+    {
+      "code": 6012,
+      "name": "CosignerCannotBeAgent",
+      "msg": "human_cosigner must be independent of the agent (co-sign would be a no-op)"
+    },
+    {
+      "code": 6013,
+      "name": "StalePending",
+      "msg": "Pending spend predates the current compartment; stale approval rejected"
+    },
+    {
+      "code": 6014,
+      "name": "InvalidBps",
+      "msg": "Basis points must be between 1 and 10000"
+    },
+    {
+      "code": 6015,
+      "name": "CampaignInactive",
+      "msg": "Campaign is paused or closed"
+    },
+    {
+      "code": 6016,
+      "name": "CampaignExpired",
+      "msg": "Campaign end time has passed"
+    },
+    {
+      "code": 6017,
+      "name": "TooManySponsoredDestinations",
+      "msg": "Sponsored destination list is empty or exceeds the maximum"
+    },
+    {
+      "code": 6018,
+      "name": "NotSponsoredDestination",
+      "msg": "Destination is not sponsored by this campaign; use agent_spend"
+    },
+    {
+      "code": 6019,
+      "name": "ClipMismatch",
+      "msg": "Coupon clip does not match this campaign/compartment"
+    },
+    {
+      "code": 6020,
+      "name": "ListingMismatch",
+      "msg": "Cosigner listing does not belong to the policy's human cosigner"
     }
   ],
   "types": [
@@ -1034,7 +3082,10 @@
           {
             "name": "_reserved",
             "type": {
-              "array": ["u8", 16]
+              "array": [
+                "u8",
+                16
+              ]
             }
           }
         ]
@@ -1072,6 +3123,151 @@
           {
             "name": "reason",
             "type": "u8"
+          },
+          {
+            "name": "timestamp",
+            "type": "i64"
+          }
+        ]
+      }
+    },
+    {
+      "name": "Campaign",
+      "docs": [
+        "A \"sponsored rule\": a brand funds a USDC rebate pool tied to its payment",
+        "destinations. Compartments that clip the coupon earn `rebate_bps` back on",
+        "spends that settle to a sponsored destination. Vault = ATA(campaign, mint).",
+        "CLOSED campaigns keep this account alive (vault drained) so clips can prove",
+        "the campaign ended before releasing — prevents close→re-clip cap resets."
+      ],
+      "type": {
+        "kind": "struct",
+        "fields": [
+          {
+            "name": "sponsor_authority",
+            "type": "pubkey"
+          },
+          {
+            "name": "mint",
+            "type": "pubkey"
+          },
+          {
+            "name": "campaign_id",
+            "type": "u64"
+          },
+          {
+            "name": "name",
+            "type": {
+              "array": [
+                "u8",
+                32
+              ]
+            }
+          },
+          {
+            "name": "sponsored_destinations",
+            "type": {
+              "vec": "pubkey"
+            }
+          },
+          {
+            "name": "rebate_bps",
+            "type": "u16"
+          },
+          {
+            "name": "max_rebate_per_compartment",
+            "type": "u64"
+          },
+          {
+            "name": "end_time",
+            "type": "i64"
+          },
+          {
+            "name": "status",
+            "type": "u8"
+          },
+          {
+            "name": "total_funded",
+            "type": "u64"
+          },
+          {
+            "name": "total_rebated",
+            "type": "u64"
+          },
+          {
+            "name": "clip_count",
+            "type": "u32"
+          },
+          {
+            "name": "bump",
+            "type": "u8"
+          },
+          {
+            "name": "_reserved",
+            "type": {
+              "array": [
+                "u8",
+                32
+              ]
+            }
+          }
+        ]
+      }
+    },
+    {
+      "name": "CampaignEvent",
+      "docs": [
+        "Campaign lifecycle changes (created/funded/paused/resumed/closed)."
+      ],
+      "type": {
+        "kind": "struct",
+        "fields": [
+          {
+            "name": "campaign",
+            "type": "pubkey"
+          },
+          {
+            "name": "sponsor",
+            "type": "pubkey"
+          },
+          {
+            "name": "action",
+            "type": "u8"
+          },
+          {
+            "name": "amount",
+            "type": "u64"
+          },
+          {
+            "name": "timestamp",
+            "type": "i64"
+          }
+        ]
+      }
+    },
+    {
+      "name": "ClipEvent",
+      "docs": [
+        "A compartment enrolled in (or released from) a campaign."
+      ],
+      "type": {
+        "kind": "struct",
+        "fields": [
+          {
+            "name": "campaign",
+            "type": "pubkey"
+          },
+          {
+            "name": "compartment",
+            "type": "pubkey"
+          },
+          {
+            "name": "org",
+            "type": "pubkey"
+          },
+          {
+            "name": "clipped",
+            "type": "bool"
           },
           {
             "name": "timestamp",
@@ -1123,9 +3319,137 @@
       }
     },
     {
+      "name": "CosignEvent",
+      "docs": [
+        "A listed co-signer approved a spend (fee may be zero if skipped)."
+      ],
+      "type": {
+        "kind": "struct",
+        "fields": [
+          {
+            "name": "cosigner",
+            "type": "pubkey"
+          },
+          {
+            "name": "compartment",
+            "type": "pubkey"
+          },
+          {
+            "name": "amount",
+            "type": "u64"
+          },
+          {
+            "name": "fee_paid",
+            "type": "u64"
+          },
+          {
+            "name": "timestamp",
+            "type": "i64"
+          }
+        ]
+      }
+    },
+    {
+      "name": "CosignerListing",
+      "docs": [
+        "Public directory entry for a professional human co-signer. Optional: plain",
+        "cosigners (no listing) keep working; a listing adds fee routing + stats."
+      ],
+      "type": {
+        "kind": "struct",
+        "fields": [
+          {
+            "name": "authority",
+            "type": "pubkey"
+          },
+          {
+            "name": "fee_per_approval",
+            "type": "u64"
+          },
+          {
+            "name": "active",
+            "type": "bool"
+          },
+          {
+            "name": "approvals_count",
+            "type": "u64"
+          },
+          {
+            "name": "total_volume_cosigned",
+            "type": "u64"
+          },
+          {
+            "name": "registered_at",
+            "type": "i64"
+          },
+          {
+            "name": "bump",
+            "type": "u8"
+          },
+          {
+            "name": "_reserved",
+            "type": {
+              "array": [
+                "u8",
+                16
+              ]
+            }
+          }
+        ]
+      }
+    },
+    {
+      "name": "CouponClip",
+      "docs": [
+        "Per (campaign, compartment) enrollment. Org-created; acts as an auxiliary",
+        "allowlist entry (sponsored destinations pass the allowlist check via the",
+        "clip) and carries the per-compartment rebate accounting."
+      ],
+      "type": {
+        "kind": "struct",
+        "fields": [
+          {
+            "name": "campaign",
+            "type": "pubkey"
+          },
+          {
+            "name": "compartment",
+            "type": "pubkey"
+          },
+          {
+            "name": "rebate_claimed",
+            "type": "u64"
+          },
+          {
+            "name": "spend_volume",
+            "type": "u64"
+          },
+          {
+            "name": "enrolled_at",
+            "type": "i64"
+          },
+          {
+            "name": "bump",
+            "type": "u8"
+          },
+          {
+            "name": "_reserved",
+            "type": {
+              "array": [
+                "u8",
+                16
+              ]
+            }
+          }
+        ]
+      }
+    },
+    {
       "name": "PendingSpend",
       "docs": [
-        "Ephemeral. Created for an above-threshold spend; closed on approve or expiry.",
+        "Ephemeral. Created for an above-threshold spend; closed on approve (settle).",
+        "An expired pending is inert (approve_spend rejects it past `expires_at`) but",
+        "its rent is not auto-reclaimed — reclaiming it is a documented follow-up.",
         "`nonce` seeds it uniquely and, combined with `close`, makes it replay-proof."
       ],
       "type": {
@@ -1229,6 +3553,83 @@
       }
     },
     {
+      "name": "ProtocolConfig",
+      "docs": [
+        "Singleton protocol config. Gates the fee skim on campaign funding — the",
+        "protocol's single revenue point (the rebate hot path never pays fees)."
+      ],
+      "type": {
+        "kind": "struct",
+        "fields": [
+          {
+            "name": "admin",
+            "type": "pubkey"
+          },
+          {
+            "name": "fee_destination",
+            "type": "pubkey"
+          },
+          {
+            "name": "fee_bps",
+            "type": "u16"
+          },
+          {
+            "name": "bump",
+            "type": "u8"
+          },
+          {
+            "name": "_reserved",
+            "type": {
+              "array": [
+                "u8",
+                32
+              ]
+            }
+          }
+        ]
+      }
+    },
+    {
+      "name": "RebateEvent",
+      "docs": [
+        "Emitted on every settled sponsored spend, including when the rebate paid",
+        "out as zero (paused/expired/depleted campaign or per-compartment cap hit)."
+      ],
+      "type": {
+        "kind": "struct",
+        "fields": [
+          {
+            "name": "campaign",
+            "type": "pubkey"
+          },
+          {
+            "name": "compartment",
+            "type": "pubkey"
+          },
+          {
+            "name": "agent",
+            "type": "pubkey"
+          },
+          {
+            "name": "destination",
+            "type": "pubkey"
+          },
+          {
+            "name": "spend_amount",
+            "type": "u64"
+          },
+          {
+            "name": "rebate_amount",
+            "type": "u64"
+          },
+          {
+            "name": "timestamp",
+            "type": "i64"
+          }
+        ]
+      }
+    },
+    {
       "name": "ReputationRecord",
       "docs": [
         "Global per agent identity (keyed only by `agent_authority`), NOT scoped to an",
@@ -1272,7 +3673,10 @@
           {
             "name": "_reserved",
             "type": {
-              "array": ["u8", 32]
+              "array": [
+                "u8",
+                32
+              ]
             }
           }
         ]
@@ -1315,7 +3719,10 @@
           {
             "name": "_reserved",
             "type": {
-              "array": ["u8", 32]
+              "array": [
+                "u8",
+                32
+              ]
             }
           }
         ]
@@ -1366,9 +3773,24 @@
   ],
   "constants": [
     {
+      "name": "CAMPAIGN_SEED",
+      "type": "bytes",
+      "value": "[99, 97, 109, 112, 97, 105, 103, 110]"
+    },
+    {
+      "name": "CLIP_SEED",
+      "type": "bytes",
+      "value": "[99, 108, 105, 112]"
+    },
+    {
       "name": "COMPARTMENT_SEED",
       "type": "bytes",
       "value": "[99, 111, 109, 112, 97, 114, 116, 109, 101, 110, 116]"
+    },
+    {
+      "name": "COSIGNER_SEED",
+      "type": "bytes",
+      "value": "[99, 111, 115, 105, 103, 110, 101, 114]"
     },
     {
       "name": "PENDING_SEED",
@@ -1379,6 +3801,11 @@
       "name": "POLICY_SEED",
       "type": "bytes",
       "value": "[112, 111, 108, 105, 99, 121]"
+    },
+    {
+      "name": "PROTOCOL_SEED",
+      "type": "bytes",
+      "value": "[112, 114, 111, 116, 111, 99, 111, 108]"
     },
     {
       "name": "REPUTATION_SEED",

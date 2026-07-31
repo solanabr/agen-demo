@@ -12,6 +12,9 @@ rust-version = "1.89.0"
 overflow-checks = true
 lto = "fat"
 codegen-units = 1
+# "s" keeps the .so within the on-chain ProgramData allocation budget after the
+# campaign feature grew the binary; CU impact measured in tests/test_cu.rs.
+opt-level = "s"
 [profile.release.build-override]
 opt-level = 3
 incremental = false

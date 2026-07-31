@@ -117,93 +117,7 @@ export type AgentTrustLayer = {
         },
         {
           "name": "compartmentAta",
-          "writable": true,
-          "pda": {
-            "seeds": [
-              {
-                "kind": "account",
-                "path": "compartment"
-              },
-              {
-                "kind": "const",
-                "value": [
-                  6,
-                  221,
-                  246,
-                  225,
-                  215,
-                  101,
-                  161,
-                  147,
-                  217,
-                  203,
-                  225,
-                  70,
-                  206,
-                  235,
-                  121,
-                  172,
-                  28,
-                  180,
-                  133,
-                  237,
-                  95,
-                  91,
-                  55,
-                  145,
-                  58,
-                  140,
-                  245,
-                  133,
-                  126,
-                  255,
-                  0,
-                  169
-                ]
-              },
-              {
-                "kind": "account",
-                "path": "mint"
-              }
-            ],
-            "program": {
-              "kind": "const",
-              "value": [
-                140,
-                151,
-                37,
-                143,
-                78,
-                36,
-                137,
-                241,
-                187,
-                61,
-                16,
-                41,
-                20,
-                142,
-                13,
-                131,
-                11,
-                90,
-                19,
-                153,
-                218,
-                255,
-                16,
-                132,
-                4,
-                142,
-                123,
-                216,
-                219,
-                233,
-                248,
-                89
-              ]
-            }
-          }
+          "writable": true
         },
         {
           "name": "destinationAta",
@@ -213,6 +127,194 @@ export type AgentTrustLayer = {
           "name": "mint",
           "relations": [
             "compartment"
+          ]
+        },
+        {
+          "name": "tokenProgram"
+        }
+      ],
+      "args": [
+        {
+          "name": "amount",
+          "type": "u64"
+        }
+      ]
+    },
+    {
+      "name": "agentSpendSponsored",
+      "docs": [
+        "Agent spend routed through a clipped campaign; earns a vault-paid rebate."
+      ],
+      "discriminator": [
+        13,
+        31,
+        61,
+        87,
+        141,
+        86,
+        137,
+        207
+      ],
+      "accounts": [
+        {
+          "name": "agentAuthority",
+          "signer": true
+        },
+        {
+          "name": "compartment",
+          "pda": {
+            "seeds": [
+              {
+                "kind": "const",
+                "value": [
+                  99,
+                  111,
+                  109,
+                  112,
+                  97,
+                  114,
+                  116,
+                  109,
+                  101,
+                  110,
+                  116
+                ]
+              },
+              {
+                "kind": "account",
+                "path": "compartment.treasury",
+                "account": "agentCompartment"
+              },
+              {
+                "kind": "account",
+                "path": "agentAuthority"
+              }
+            ]
+          }
+        },
+        {
+          "name": "policy",
+          "writable": true,
+          "pda": {
+            "seeds": [
+              {
+                "kind": "const",
+                "value": [
+                  112,
+                  111,
+                  108,
+                  105,
+                  99,
+                  121
+                ]
+              },
+              {
+                "kind": "account",
+                "path": "compartment"
+              }
+            ]
+          }
+        },
+        {
+          "name": "reputation",
+          "writable": true,
+          "pda": {
+            "seeds": [
+              {
+                "kind": "const",
+                "value": [
+                  114,
+                  101,
+                  112,
+                  117,
+                  116,
+                  97,
+                  116,
+                  105,
+                  111,
+                  110
+                ]
+              },
+              {
+                "kind": "account",
+                "path": "agentAuthority"
+              }
+            ]
+          }
+        },
+        {
+          "name": "campaign",
+          "writable": true,
+          "pda": {
+            "seeds": [
+              {
+                "kind": "const",
+                "value": [
+                  99,
+                  97,
+                  109,
+                  112,
+                  97,
+                  105,
+                  103,
+                  110
+                ]
+              },
+              {
+                "kind": "account",
+                "path": "campaign.sponsorAuthority",
+                "account": "campaign"
+              },
+              {
+                "kind": "account",
+                "path": "campaign.campaignId",
+                "account": "campaign"
+              }
+            ]
+          }
+        },
+        {
+          "name": "clip",
+          "writable": true,
+          "pda": {
+            "seeds": [
+              {
+                "kind": "const",
+                "value": [
+                  99,
+                  108,
+                  105,
+                  112
+                ]
+              },
+              {
+                "kind": "account",
+                "path": "campaign"
+              },
+              {
+                "kind": "account",
+                "path": "compartment"
+              }
+            ]
+          }
+        },
+        {
+          "name": "compartmentAta",
+          "writable": true
+        },
+        {
+          "name": "destinationAta",
+          "writable": true
+        },
+        {
+          "name": "campaignVault",
+          "writable": true
+        },
+        {
+          "name": "mint",
+          "relations": [
+            "compartment",
+            "campaign"
           ]
         },
         {
@@ -371,93 +473,7 @@ export type AgentTrustLayer = {
         },
         {
           "name": "compartmentAta",
-          "writable": true,
-          "pda": {
-            "seeds": [
-              {
-                "kind": "account",
-                "path": "compartment"
-              },
-              {
-                "kind": "const",
-                "value": [
-                  6,
-                  221,
-                  246,
-                  225,
-                  215,
-                  101,
-                  161,
-                  147,
-                  217,
-                  203,
-                  225,
-                  70,
-                  206,
-                  235,
-                  121,
-                  172,
-                  28,
-                  180,
-                  133,
-                  237,
-                  95,
-                  91,
-                  55,
-                  145,
-                  58,
-                  140,
-                  245,
-                  133,
-                  126,
-                  255,
-                  0,
-                  169
-                ]
-              },
-              {
-                "kind": "account",
-                "path": "mint"
-              }
-            ],
-            "program": {
-              "kind": "const",
-              "value": [
-                140,
-                151,
-                37,
-                143,
-                78,
-                36,
-                137,
-                241,
-                187,
-                61,
-                16,
-                41,
-                20,
-                142,
-                13,
-                131,
-                11,
-                90,
-                19,
-                153,
-                218,
-                255,
-                16,
-                132,
-                4,
-                142,
-                123,
-                216,
-                219,
-                233,
-                248,
-                89
-              ]
-            }
-          }
+          "writable": true
         },
         {
           "name": "destinationAta",
@@ -467,6 +483,249 @@ export type AgentTrustLayer = {
           "name": "mint",
           "relations": [
             "compartment"
+          ]
+        },
+        {
+          "name": "tokenProgram"
+        },
+        {
+          "name": "listing",
+          "writable": true,
+          "optional": true,
+          "pda": {
+            "seeds": [
+              {
+                "kind": "const",
+                "value": [
+                  99,
+                  111,
+                  115,
+                  105,
+                  103,
+                  110,
+                  101,
+                  114
+                ]
+              },
+              {
+                "kind": "account",
+                "path": "listing.authority",
+                "account": "cosignerListing"
+              }
+            ]
+          }
+        },
+        {
+          "name": "cosignerFeeAta",
+          "writable": true,
+          "optional": true
+        }
+      ],
+      "args": []
+    },
+    {
+      "name": "clipCoupon",
+      "docs": [
+        "Org enrolls a compartment in a campaign (\"clips the coupon\")."
+      ],
+      "discriminator": [
+        102,
+        140,
+        162,
+        89,
+        21,
+        149,
+        2,
+        130
+      ],
+      "accounts": [
+        {
+          "name": "orgAuthority",
+          "writable": true,
+          "signer": true
+        },
+        {
+          "name": "compartment",
+          "pda": {
+            "seeds": [
+              {
+                "kind": "const",
+                "value": [
+                  99,
+                  111,
+                  109,
+                  112,
+                  97,
+                  114,
+                  116,
+                  109,
+                  101,
+                  110,
+                  116
+                ]
+              },
+              {
+                "kind": "account",
+                "path": "compartment.treasury",
+                "account": "agentCompartment"
+              },
+              {
+                "kind": "account",
+                "path": "compartment.agentAuthority",
+                "account": "agentCompartment"
+              }
+            ]
+          }
+        },
+        {
+          "name": "policy",
+          "pda": {
+            "seeds": [
+              {
+                "kind": "const",
+                "value": [
+                  112,
+                  111,
+                  108,
+                  105,
+                  99,
+                  121
+                ]
+              },
+              {
+                "kind": "account",
+                "path": "compartment"
+              }
+            ]
+          }
+        },
+        {
+          "name": "campaign",
+          "writable": true,
+          "pda": {
+            "seeds": [
+              {
+                "kind": "const",
+                "value": [
+                  99,
+                  97,
+                  109,
+                  112,
+                  97,
+                  105,
+                  103,
+                  110
+                ]
+              },
+              {
+                "kind": "account",
+                "path": "campaign.sponsorAuthority",
+                "account": "campaign"
+              },
+              {
+                "kind": "account",
+                "path": "campaign.campaignId",
+                "account": "campaign"
+              }
+            ]
+          }
+        },
+        {
+          "name": "clip",
+          "writable": true,
+          "pda": {
+            "seeds": [
+              {
+                "kind": "const",
+                "value": [
+                  99,
+                  108,
+                  105,
+                  112
+                ]
+              },
+              {
+                "kind": "account",
+                "path": "campaign"
+              },
+              {
+                "kind": "account",
+                "path": "compartment"
+              }
+            ]
+          }
+        },
+        {
+          "name": "systemProgram",
+          "address": "11111111111111111111111111111111"
+        }
+      ],
+      "args": []
+    },
+    {
+      "name": "closeCampaign",
+      "docs": [
+        "Drain the vault to the sponsor and mark the campaign CLOSED (terminal)."
+      ],
+      "discriminator": [
+        65,
+        49,
+        110,
+        7,
+        63,
+        238,
+        206,
+        77
+      ],
+      "accounts": [
+        {
+          "name": "sponsor",
+          "writable": true,
+          "signer": true
+        },
+        {
+          "name": "campaign",
+          "writable": true,
+          "pda": {
+            "seeds": [
+              {
+                "kind": "const",
+                "value": [
+                  99,
+                  97,
+                  109,
+                  112,
+                  97,
+                  105,
+                  103,
+                  110
+                ]
+              },
+              {
+                "kind": "account",
+                "path": "campaign.sponsorAuthority",
+                "account": "campaign"
+              },
+              {
+                "kind": "account",
+                "path": "campaign.campaignId",
+                "account": "campaign"
+              }
+            ]
+          }
+        },
+        {
+          "name": "campaignVault",
+          "writable": true
+        },
+        {
+          "name": "sponsorAta",
+          "writable": true
+        },
+        {
+          "name": "mint",
+          "relations": [
+            "campaign"
           ]
         },
         {
@@ -581,93 +840,7 @@ export type AgentTrustLayer = {
         },
         {
           "name": "compartmentAta",
-          "writable": true,
-          "pda": {
-            "seeds": [
-              {
-                "kind": "account",
-                "path": "compartment"
-              },
-              {
-                "kind": "const",
-                "value": [
-                  6,
-                  221,
-                  246,
-                  225,
-                  215,
-                  101,
-                  161,
-                  147,
-                  217,
-                  203,
-                  225,
-                  70,
-                  206,
-                  235,
-                  121,
-                  172,
-                  28,
-                  180,
-                  133,
-                  237,
-                  95,
-                  91,
-                  55,
-                  145,
-                  58,
-                  140,
-                  245,
-                  133,
-                  126,
-                  255,
-                  0,
-                  169
-                ]
-              },
-              {
-                "kind": "account",
-                "path": "mint"
-              }
-            ],
-            "program": {
-              "kind": "const",
-              "value": [
-                140,
-                151,
-                37,
-                143,
-                78,
-                36,
-                137,
-                241,
-                187,
-                61,
-                16,
-                41,
-                20,
-                142,
-                13,
-                131,
-                11,
-                90,
-                19,
-                153,
-                218,
-                255,
-                16,
-                132,
-                4,
-                142,
-                123,
-                216,
-                219,
-                233,
-                248,
-                89
-              ]
-            }
-          }
+          "writable": true
         },
         {
           "name": "treasuryAta",
@@ -770,6 +943,215 @@ export type AgentTrustLayer = {
         }
       ],
       "args": []
+    },
+    {
+      "name": "createCampaign",
+      "docs": [
+        "Sponsor publishes a \"sponsored rule\": a rebate campaign over its destinations."
+      ],
+      "discriminator": [
+        111,
+        131,
+        187,
+        98,
+        160,
+        193,
+        114,
+        244
+      ],
+      "accounts": [
+        {
+          "name": "sponsor",
+          "writable": true,
+          "signer": true
+        },
+        {
+          "name": "protocolConfig",
+          "pda": {
+            "seeds": [
+              {
+                "kind": "const",
+                "value": [
+                  112,
+                  114,
+                  111,
+                  116,
+                  111,
+                  99,
+                  111,
+                  108
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "name": "campaign",
+          "writable": true,
+          "pda": {
+            "seeds": [
+              {
+                "kind": "const",
+                "value": [
+                  99,
+                  97,
+                  109,
+                  112,
+                  97,
+                  105,
+                  103,
+                  110
+                ]
+              },
+              {
+                "kind": "account",
+                "path": "sponsor"
+              },
+              {
+                "kind": "arg",
+                "path": "campaignId"
+              }
+            ]
+          }
+        },
+        {
+          "name": "mint"
+        },
+        {
+          "name": "campaignVault",
+          "writable": true,
+          "pda": {
+            "seeds": [
+              {
+                "kind": "account",
+                "path": "campaign"
+              },
+              {
+                "kind": "const",
+                "value": [
+                  6,
+                  221,
+                  246,
+                  225,
+                  215,
+                  101,
+                  161,
+                  147,
+                  217,
+                  203,
+                  225,
+                  70,
+                  206,
+                  235,
+                  121,
+                  172,
+                  28,
+                  180,
+                  133,
+                  237,
+                  95,
+                  91,
+                  55,
+                  145,
+                  58,
+                  140,
+                  245,
+                  133,
+                  126,
+                  255,
+                  0,
+                  169
+                ]
+              },
+              {
+                "kind": "account",
+                "path": "mint"
+              }
+            ],
+            "program": {
+              "kind": "const",
+              "value": [
+                140,
+                151,
+                37,
+                143,
+                78,
+                36,
+                137,
+                241,
+                187,
+                61,
+                16,
+                41,
+                20,
+                142,
+                13,
+                131,
+                11,
+                90,
+                19,
+                153,
+                218,
+                255,
+                16,
+                132,
+                4,
+                142,
+                123,
+                216,
+                219,
+                233,
+                248,
+                89
+              ]
+            }
+          }
+        },
+        {
+          "name": "tokenProgram"
+        },
+        {
+          "name": "associatedTokenProgram",
+          "address": "ATokenGPvbdGVxr1b2hvZbsiqW5xWH25efTNsLJA8knL"
+        },
+        {
+          "name": "systemProgram",
+          "address": "11111111111111111111111111111111"
+        }
+      ],
+      "args": [
+        {
+          "name": "campaignId",
+          "type": "u64"
+        },
+        {
+          "name": "name",
+          "type": {
+            "array": [
+              "u8",
+              32
+            ]
+          }
+        },
+        {
+          "name": "rebateBps",
+          "type": "u16"
+        },
+        {
+          "name": "maxRebatePerCompartment",
+          "type": "u64"
+        },
+        {
+          "name": "endTime",
+          "type": "i64"
+        },
+        {
+          "name": "sponsoredDestinations",
+          "type": {
+            "vec": "pubkey"
+          }
+        }
+      ]
     },
     {
       "name": "createCompartment",
@@ -1272,6 +1654,164 @@ export type AgentTrustLayer = {
       ]
     },
     {
+      "name": "fundCampaign",
+      "docs": [
+        "Fund a campaign's rebate vault (protocol fee skimmed here)."
+      ],
+      "discriminator": [
+        109,
+        57,
+        56,
+        239,
+        99,
+        111,
+        221,
+        121
+      ],
+      "accounts": [
+        {
+          "name": "funder",
+          "signer": true
+        },
+        {
+          "name": "funderAta",
+          "writable": true
+        },
+        {
+          "name": "campaign",
+          "writable": true,
+          "pda": {
+            "seeds": [
+              {
+                "kind": "const",
+                "value": [
+                  99,
+                  97,
+                  109,
+                  112,
+                  97,
+                  105,
+                  103,
+                  110
+                ]
+              },
+              {
+                "kind": "account",
+                "path": "campaign.sponsorAuthority",
+                "account": "campaign"
+              },
+              {
+                "kind": "account",
+                "path": "campaign.campaignId",
+                "account": "campaign"
+              }
+            ]
+          }
+        },
+        {
+          "name": "campaignVault",
+          "writable": true
+        },
+        {
+          "name": "protocolConfig",
+          "pda": {
+            "seeds": [
+              {
+                "kind": "const",
+                "value": [
+                  112,
+                  114,
+                  111,
+                  116,
+                  111,
+                  99,
+                  111,
+                  108
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "name": "protocolFeeAta",
+          "writable": true
+        },
+        {
+          "name": "mint",
+          "relations": [
+            "campaign"
+          ]
+        },
+        {
+          "name": "tokenProgram"
+        }
+      ],
+      "args": [
+        {
+          "name": "amount",
+          "type": "u64"
+        }
+      ]
+    },
+    {
+      "name": "initializeProtocol",
+      "docs": [
+        "One-time protocol bootstrap (deployer-gated): fee config singleton."
+      ],
+      "discriminator": [
+        188,
+        233,
+        252,
+        106,
+        134,
+        146,
+        202,
+        91
+      ],
+      "accounts": [
+        {
+          "name": "admin",
+          "writable": true,
+          "signer": true
+        },
+        {
+          "name": "protocolConfig",
+          "writable": true,
+          "pda": {
+            "seeds": [
+              {
+                "kind": "const",
+                "value": [
+                  112,
+                  114,
+                  111,
+                  116,
+                  111,
+                  99,
+                  111,
+                  108
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "name": "systemProgram",
+          "address": "11111111111111111111111111111111"
+        }
+      ],
+      "args": [
+        {
+          "name": "feeBps",
+          "type": "u16"
+        },
+        {
+          "name": "feeDestination",
+          "type": "pubkey"
+        }
+      ]
+    },
+    {
       "name": "initializeTreasury",
       "docs": [
         "Create the org treasury (the single custodial/fiat surface) and its ATA."
@@ -1483,6 +2023,64 @@ export type AgentTrustLayer = {
       "args": []
     },
     {
+      "name": "registerCosigner",
+      "docs": [
+        "List yourself in the public co-signer marketplace directory."
+      ],
+      "discriminator": [
+        101,
+        173,
+        18,
+        50,
+        63,
+        255,
+        104,
+        12
+      ],
+      "accounts": [
+        {
+          "name": "authority",
+          "writable": true,
+          "signer": true
+        },
+        {
+          "name": "listing",
+          "writable": true,
+          "pda": {
+            "seeds": [
+              {
+                "kind": "const",
+                "value": [
+                  99,
+                  111,
+                  115,
+                  105,
+                  103,
+                  110,
+                  101,
+                  114
+                ]
+              },
+              {
+                "kind": "account",
+                "path": "authority"
+              }
+            ]
+          }
+        },
+        {
+          "name": "systemProgram",
+          "address": "11111111111111111111111111111111"
+        }
+      ],
+      "args": [
+        {
+          "name": "feePerApproval",
+          "type": "u64"
+        }
+      ]
+    },
+    {
       "name": "requestHumanApproval",
       "docs": [
         "Stage an above-threshold spend awaiting human co-signature."
@@ -1610,6 +2208,65 @@ export type AgentTrustLayer = {
       ]
     },
     {
+      "name": "setCampaignStatus",
+      "docs": [
+        "Pause or resume a campaign (sponsor only)."
+      ],
+      "discriminator": [
+        228,
+        16,
+        24,
+        238,
+        203,
+        46,
+        69,
+        189
+      ],
+      "accounts": [
+        {
+          "name": "sponsor",
+          "signer": true
+        },
+        {
+          "name": "campaign",
+          "writable": true,
+          "pda": {
+            "seeds": [
+              {
+                "kind": "const",
+                "value": [
+                  99,
+                  97,
+                  109,
+                  112,
+                  97,
+                  105,
+                  103,
+                  110
+                ]
+              },
+              {
+                "kind": "account",
+                "path": "campaign.sponsorAuthority",
+                "account": "campaign"
+              },
+              {
+                "kind": "account",
+                "path": "campaign.campaignId",
+                "account": "campaign"
+              }
+            ]
+          }
+        }
+      ],
+      "args": [
+        {
+          "name": "status",
+          "type": "u8"
+        }
+      ]
+    },
+    {
       "name": "setPolicy",
       "docs": [
         "Update an existing compartment's policy (org only)."
@@ -1696,6 +2353,409 @@ export type AgentTrustLayer = {
           }
         }
       ]
+    },
+    {
+      "name": "unclipCoupon",
+      "docs": [
+        "Org releases a clip after the campaign ended (rent reclaimed)."
+      ],
+      "discriminator": [
+        140,
+        26,
+        224,
+        95,
+        185,
+        2,
+        142,
+        39
+      ],
+      "accounts": [
+        {
+          "name": "orgAuthority",
+          "writable": true,
+          "signer": true
+        },
+        {
+          "name": "compartment",
+          "pda": {
+            "seeds": [
+              {
+                "kind": "const",
+                "value": [
+                  99,
+                  111,
+                  109,
+                  112,
+                  97,
+                  114,
+                  116,
+                  109,
+                  101,
+                  110,
+                  116
+                ]
+              },
+              {
+                "kind": "account",
+                "path": "compartment.treasury",
+                "account": "agentCompartment"
+              },
+              {
+                "kind": "account",
+                "path": "compartment.agentAuthority",
+                "account": "agentCompartment"
+              }
+            ]
+          }
+        },
+        {
+          "name": "policy",
+          "pda": {
+            "seeds": [
+              {
+                "kind": "const",
+                "value": [
+                  112,
+                  111,
+                  108,
+                  105,
+                  99,
+                  121
+                ]
+              },
+              {
+                "kind": "account",
+                "path": "compartment"
+              }
+            ]
+          }
+        },
+        {
+          "name": "campaign",
+          "pda": {
+            "seeds": [
+              {
+                "kind": "const",
+                "value": [
+                  99,
+                  97,
+                  109,
+                  112,
+                  97,
+                  105,
+                  103,
+                  110
+                ]
+              },
+              {
+                "kind": "account",
+                "path": "campaign.sponsorAuthority",
+                "account": "campaign"
+              },
+              {
+                "kind": "account",
+                "path": "campaign.campaignId",
+                "account": "campaign"
+              }
+            ]
+          }
+        },
+        {
+          "name": "clip",
+          "writable": true,
+          "pda": {
+            "seeds": [
+              {
+                "kind": "const",
+                "value": [
+                  99,
+                  108,
+                  105,
+                  112
+                ]
+              },
+              {
+                "kind": "account",
+                "path": "campaign"
+              },
+              {
+                "kind": "account",
+                "path": "compartment"
+              }
+            ]
+          }
+        }
+      ],
+      "args": []
+    },
+    {
+      "name": "updateCosignerListing",
+      "docs": [
+        "Update your co-signer listing (fee / active flag)."
+      ],
+      "discriminator": [
+        201,
+        174,
+        174,
+        232,
+        2,
+        211,
+        0,
+        25
+      ],
+      "accounts": [
+        {
+          "name": "authority",
+          "signer": true,
+          "relations": [
+            "listing"
+          ]
+        },
+        {
+          "name": "listing",
+          "writable": true,
+          "pda": {
+            "seeds": [
+              {
+                "kind": "const",
+                "value": [
+                  99,
+                  111,
+                  115,
+                  105,
+                  103,
+                  110,
+                  101,
+                  114
+                ]
+              },
+              {
+                "kind": "account",
+                "path": "authority"
+              }
+            ]
+          }
+        }
+      ],
+      "args": [
+        {
+          "name": "feePerApproval",
+          "type": "u64"
+        },
+        {
+          "name": "active",
+          "type": "bool"
+        }
+      ]
+    },
+    {
+      "name": "updateProtocolConfig",
+      "docs": [
+        "Update protocol fee config (admin only)."
+      ],
+      "discriminator": [
+        197,
+        97,
+        123,
+        54,
+        221,
+        168,
+        11,
+        135
+      ],
+      "accounts": [
+        {
+          "name": "admin",
+          "signer": true
+        },
+        {
+          "name": "protocolConfig",
+          "writable": true,
+          "pda": {
+            "seeds": [
+              {
+                "kind": "const",
+                "value": [
+                  112,
+                  114,
+                  111,
+                  116,
+                  111,
+                  99,
+                  111,
+                  108
+                ]
+              }
+            ]
+          }
+        }
+      ],
+      "args": [
+        {
+          "name": "feeBps",
+          "type": "u16"
+        },
+        {
+          "name": "feeDestination",
+          "type": "pubkey"
+        }
+      ]
+    },
+    {
+      "name": "withdrawTreasury",
+      "docs": [
+        "Non-custodial exit: org withdraws USDC from the treasury to its own wallet."
+      ],
+      "discriminator": [
+        40,
+        63,
+        122,
+        158,
+        144,
+        216,
+        83,
+        96
+      ],
+      "accounts": [
+        {
+          "name": "orgAuthority",
+          "signer": true
+        },
+        {
+          "name": "treasury",
+          "writable": true,
+          "pda": {
+            "seeds": [
+              {
+                "kind": "const",
+                "value": [
+                  116,
+                  114,
+                  101,
+                  97,
+                  115,
+                  117,
+                  114,
+                  121
+                ]
+              },
+              {
+                "kind": "account",
+                "path": "orgAuthority"
+              }
+            ]
+          }
+        },
+        {
+          "name": "treasuryAta",
+          "writable": true,
+          "pda": {
+            "seeds": [
+              {
+                "kind": "account",
+                "path": "treasury"
+              },
+              {
+                "kind": "const",
+                "value": [
+                  6,
+                  221,
+                  246,
+                  225,
+                  215,
+                  101,
+                  161,
+                  147,
+                  217,
+                  203,
+                  225,
+                  70,
+                  206,
+                  235,
+                  121,
+                  172,
+                  28,
+                  180,
+                  133,
+                  237,
+                  95,
+                  91,
+                  55,
+                  145,
+                  58,
+                  140,
+                  245,
+                  133,
+                  126,
+                  255,
+                  0,
+                  169
+                ]
+              },
+              {
+                "kind": "account",
+                "path": "mint"
+              }
+            ],
+            "program": {
+              "kind": "const",
+              "value": [
+                140,
+                151,
+                37,
+                143,
+                78,
+                36,
+                137,
+                241,
+                187,
+                61,
+                16,
+                41,
+                20,
+                142,
+                13,
+                131,
+                11,
+                90,
+                19,
+                153,
+                218,
+                255,
+                16,
+                132,
+                4,
+                142,
+                123,
+                216,
+                219,
+                233,
+                248,
+                89
+              ]
+            }
+          }
+        },
+        {
+          "name": "destinationAta",
+          "writable": true
+        },
+        {
+          "name": "mint",
+          "relations": [
+            "treasury"
+          ]
+        },
+        {
+          "name": "tokenProgram"
+        }
+      ],
+      "args": [
+        {
+          "name": "amount",
+          "type": "u64"
+        }
+      ]
     }
   ],
   "accounts": [
@@ -1710,6 +2770,45 @@ export type AgentTrustLayer = {
         177,
         30,
         134
+      ]
+    },
+    {
+      "name": "campaign",
+      "discriminator": [
+        50,
+        40,
+        49,
+        11,
+        157,
+        220,
+        229,
+        192
+      ]
+    },
+    {
+      "name": "cosignerListing",
+      "discriminator": [
+        87,
+        72,
+        251,
+        99,
+        138,
+        57,
+        132,
+        141
+      ]
+    },
+    {
+      "name": "couponClip",
+      "discriminator": [
+        217,
+        11,
+        100,
+        187,
+        79,
+        75,
+        176,
+        203
       ]
     },
     {
@@ -1736,6 +2835,19 @@ export type AgentTrustLayer = {
         177,
         33,
         68
+      ]
+    },
+    {
+      "name": "protocolConfig",
+      "discriminator": [
+        207,
+        91,
+        250,
+        28,
+        152,
+        179,
+        215,
+        209
       ]
     },
     {
@@ -1777,6 +2889,58 @@ export type AgentTrustLayer = {
         205,
         78,
         0
+      ]
+    },
+    {
+      "name": "campaignEvent",
+      "discriminator": [
+        3,
+        129,
+        58,
+        227,
+        125,
+        23,
+        168,
+        136
+      ]
+    },
+    {
+      "name": "clipEvent",
+      "discriminator": [
+        42,
+        16,
+        82,
+        27,
+        55,
+        145,
+        102,
+        157
+      ]
+    },
+    {
+      "name": "cosignEvent",
+      "discriminator": [
+        35,
+        0,
+        131,
+        116,
+        176,
+        62,
+        159,
+        55
+      ]
+    },
+    {
+      "name": "rebateEvent",
+      "discriminator": [
+        66,
+        221,
+        148,
+        82,
+        180,
+        110,
+        207,
+        40
       ]
     }
   ],
@@ -1830,6 +2994,61 @@ export type AgentTrustLayer = {
       "code": 6009,
       "name": "policyMismatch",
       "msg": "Policy does not belong to the provided compartment"
+    },
+    {
+      "code": 6010,
+      "name": "spendCapExceeded",
+      "msg": "Spend would exceed the rolling period cap"
+    },
+    {
+      "code": 6011,
+      "name": "notAllowlisted",
+      "msg": "Destination is not on the policy allowlist"
+    },
+    {
+      "code": 6012,
+      "name": "cosignerCannotBeAgent",
+      "msg": "human_cosigner must be independent of the agent (co-sign would be a no-op)"
+    },
+    {
+      "code": 6013,
+      "name": "stalePending",
+      "msg": "Pending spend predates the current compartment; stale approval rejected"
+    },
+    {
+      "code": 6014,
+      "name": "invalidBps",
+      "msg": "Basis points must be between 1 and 10000"
+    },
+    {
+      "code": 6015,
+      "name": "campaignInactive",
+      "msg": "Campaign is paused or closed"
+    },
+    {
+      "code": 6016,
+      "name": "campaignExpired",
+      "msg": "Campaign end time has passed"
+    },
+    {
+      "code": 6017,
+      "name": "tooManySponsoredDestinations",
+      "msg": "Sponsored destination list is empty or exceeds the maximum"
+    },
+    {
+      "code": 6018,
+      "name": "notSponsoredDestination",
+      "msg": "Destination is not sponsored by this campaign; use agent_spend"
+    },
+    {
+      "code": 6019,
+      "name": "clipMismatch",
+      "msg": "Coupon clip does not match this campaign/compartment"
+    },
+    {
+      "code": 6020,
+      "name": "listingMismatch",
+      "msg": "Cosigner listing does not belong to the policy's human cosigner"
     }
   ],
   "types": [
@@ -1919,6 +3138,151 @@ export type AgentTrustLayer = {
       }
     },
     {
+      "name": "campaign",
+      "docs": [
+        "A \"sponsored rule\": a brand funds a USDC rebate pool tied to its payment",
+        "destinations. Compartments that clip the coupon earn `rebate_bps` back on",
+        "spends that settle to a sponsored destination. Vault = ATA(campaign, mint).",
+        "CLOSED campaigns keep this account alive (vault drained) so clips can prove",
+        "the campaign ended before releasing — prevents close→re-clip cap resets."
+      ],
+      "type": {
+        "kind": "struct",
+        "fields": [
+          {
+            "name": "sponsorAuthority",
+            "type": "pubkey"
+          },
+          {
+            "name": "mint",
+            "type": "pubkey"
+          },
+          {
+            "name": "campaignId",
+            "type": "u64"
+          },
+          {
+            "name": "name",
+            "type": {
+              "array": [
+                "u8",
+                32
+              ]
+            }
+          },
+          {
+            "name": "sponsoredDestinations",
+            "type": {
+              "vec": "pubkey"
+            }
+          },
+          {
+            "name": "rebateBps",
+            "type": "u16"
+          },
+          {
+            "name": "maxRebatePerCompartment",
+            "type": "u64"
+          },
+          {
+            "name": "endTime",
+            "type": "i64"
+          },
+          {
+            "name": "status",
+            "type": "u8"
+          },
+          {
+            "name": "totalFunded",
+            "type": "u64"
+          },
+          {
+            "name": "totalRebated",
+            "type": "u64"
+          },
+          {
+            "name": "clipCount",
+            "type": "u32"
+          },
+          {
+            "name": "bump",
+            "type": "u8"
+          },
+          {
+            "name": "reserved",
+            "type": {
+              "array": [
+                "u8",
+                32
+              ]
+            }
+          }
+        ]
+      }
+    },
+    {
+      "name": "campaignEvent",
+      "docs": [
+        "Campaign lifecycle changes (created/funded/paused/resumed/closed)."
+      ],
+      "type": {
+        "kind": "struct",
+        "fields": [
+          {
+            "name": "campaign",
+            "type": "pubkey"
+          },
+          {
+            "name": "sponsor",
+            "type": "pubkey"
+          },
+          {
+            "name": "action",
+            "type": "u8"
+          },
+          {
+            "name": "amount",
+            "type": "u64"
+          },
+          {
+            "name": "timestamp",
+            "type": "i64"
+          }
+        ]
+      }
+    },
+    {
+      "name": "clipEvent",
+      "docs": [
+        "A compartment enrolled in (or released from) a campaign."
+      ],
+      "type": {
+        "kind": "struct",
+        "fields": [
+          {
+            "name": "campaign",
+            "type": "pubkey"
+          },
+          {
+            "name": "compartment",
+            "type": "pubkey"
+          },
+          {
+            "name": "org",
+            "type": "pubkey"
+          },
+          {
+            "name": "clipped",
+            "type": "bool"
+          },
+          {
+            "name": "timestamp",
+            "type": "i64"
+          }
+        ]
+      }
+    },
+    {
       "name": "compartmentPolicyArgs",
       "docs": [
         "Parameters for a compartment's initial policy. Grouped to keep the handler",
@@ -1961,9 +3325,137 @@ export type AgentTrustLayer = {
       }
     },
     {
+      "name": "cosignEvent",
+      "docs": [
+        "A listed co-signer approved a spend (fee may be zero if skipped)."
+      ],
+      "type": {
+        "kind": "struct",
+        "fields": [
+          {
+            "name": "cosigner",
+            "type": "pubkey"
+          },
+          {
+            "name": "compartment",
+            "type": "pubkey"
+          },
+          {
+            "name": "amount",
+            "type": "u64"
+          },
+          {
+            "name": "feePaid",
+            "type": "u64"
+          },
+          {
+            "name": "timestamp",
+            "type": "i64"
+          }
+        ]
+      }
+    },
+    {
+      "name": "cosignerListing",
+      "docs": [
+        "Public directory entry for a professional human co-signer. Optional: plain",
+        "cosigners (no listing) keep working; a listing adds fee routing + stats."
+      ],
+      "type": {
+        "kind": "struct",
+        "fields": [
+          {
+            "name": "authority",
+            "type": "pubkey"
+          },
+          {
+            "name": "feePerApproval",
+            "type": "u64"
+          },
+          {
+            "name": "active",
+            "type": "bool"
+          },
+          {
+            "name": "approvalsCount",
+            "type": "u64"
+          },
+          {
+            "name": "totalVolumeCosigned",
+            "type": "u64"
+          },
+          {
+            "name": "registeredAt",
+            "type": "i64"
+          },
+          {
+            "name": "bump",
+            "type": "u8"
+          },
+          {
+            "name": "reserved",
+            "type": {
+              "array": [
+                "u8",
+                16
+              ]
+            }
+          }
+        ]
+      }
+    },
+    {
+      "name": "couponClip",
+      "docs": [
+        "Per (campaign, compartment) enrollment. Org-created; acts as an auxiliary",
+        "allowlist entry (sponsored destinations pass the allowlist check via the",
+        "clip) and carries the per-compartment rebate accounting."
+      ],
+      "type": {
+        "kind": "struct",
+        "fields": [
+          {
+            "name": "campaign",
+            "type": "pubkey"
+          },
+          {
+            "name": "compartment",
+            "type": "pubkey"
+          },
+          {
+            "name": "rebateClaimed",
+            "type": "u64"
+          },
+          {
+            "name": "spendVolume",
+            "type": "u64"
+          },
+          {
+            "name": "enrolledAt",
+            "type": "i64"
+          },
+          {
+            "name": "bump",
+            "type": "u8"
+          },
+          {
+            "name": "reserved",
+            "type": {
+              "array": [
+                "u8",
+                16
+              ]
+            }
+          }
+        ]
+      }
+    },
+    {
       "name": "pendingSpend",
       "docs": [
-        "Ephemeral. Created for an above-threshold spend; closed on approve or expiry.",
+        "Ephemeral. Created for an above-threshold spend; closed on approve (settle).",
+        "An expired pending is inert (approve_spend rejects it past `expires_at`) but",
+        "its rent is not auto-reclaimed — reclaiming it is a documented follow-up.",
         "`nonce` seeds it uniquely and, combined with `close`, makes it replay-proof."
       ],
       "type": {
@@ -2062,6 +3554,83 @@ export type AgentTrustLayer = {
           {
             "name": "bump",
             "type": "u8"
+          }
+        ]
+      }
+    },
+    {
+      "name": "protocolConfig",
+      "docs": [
+        "Singleton protocol config. Gates the fee skim on campaign funding — the",
+        "protocol's single revenue point (the rebate hot path never pays fees)."
+      ],
+      "type": {
+        "kind": "struct",
+        "fields": [
+          {
+            "name": "admin",
+            "type": "pubkey"
+          },
+          {
+            "name": "feeDestination",
+            "type": "pubkey"
+          },
+          {
+            "name": "feeBps",
+            "type": "u16"
+          },
+          {
+            "name": "bump",
+            "type": "u8"
+          },
+          {
+            "name": "reserved",
+            "type": {
+              "array": [
+                "u8",
+                32
+              ]
+            }
+          }
+        ]
+      }
+    },
+    {
+      "name": "rebateEvent",
+      "docs": [
+        "Emitted on every settled sponsored spend, including when the rebate paid",
+        "out as zero (paused/expired/depleted campaign or per-compartment cap hit)."
+      ],
+      "type": {
+        "kind": "struct",
+        "fields": [
+          {
+            "name": "campaign",
+            "type": "pubkey"
+          },
+          {
+            "name": "compartment",
+            "type": "pubkey"
+          },
+          {
+            "name": "agent",
+            "type": "pubkey"
+          },
+          {
+            "name": "destination",
+            "type": "pubkey"
+          },
+          {
+            "name": "spendAmount",
+            "type": "u64"
+          },
+          {
+            "name": "rebateAmount",
+            "type": "u64"
+          },
+          {
+            "name": "timestamp",
+            "type": "i64"
           }
         ]
       }
@@ -2210,9 +3779,24 @@ export type AgentTrustLayer = {
   ],
   "constants": [
     {
+      "name": "campaignSeed",
+      "type": "bytes",
+      "value": "[99, 97, 109, 112, 97, 105, 103, 110]"
+    },
+    {
+      "name": "clipSeed",
+      "type": "bytes",
+      "value": "[99, 108, 105, 112]"
+    },
+    {
       "name": "compartmentSeed",
       "type": "bytes",
       "value": "[99, 111, 109, 112, 97, 114, 116, 109, 101, 110, 116]"
+    },
+    {
+      "name": "cosignerSeed",
+      "type": "bytes",
+      "value": "[99, 111, 115, 105, 103, 110, 101, 114]"
     },
     {
       "name": "pendingSeed",
@@ -2223,6 +3807,11 @@ export type AgentTrustLayer = {
       "name": "policySeed",
       "type": "bytes",
       "value": "[112, 111, 108, 105, 99, 121]"
+    },
+    {
+      "name": "protocolSeed",
+      "type": "bytes",
+      "value": "[112, 114, 111, 116, 111, 99, 111, 108]"
     },
     {
       "name": "reputationSeed",

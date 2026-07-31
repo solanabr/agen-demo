@@ -65,6 +65,73 @@ pub struct ReputationRecord {
     pub _reserved: [u8; 32],
 }
 
+/// Singleton protocol config. Gates the fee skim on campaign funding — the
+/// protocol's single revenue point (the rebate hot path never pays fees).
+#[account]
+#[derive(InitSpace)]
+pub struct ProtocolConfig {
+    pub admin: Pubkey,           // may update fee_bps / fee_destination
+    pub fee_destination: Pubkey, // owner wallet; fees land in ATA(fee_destination, mint)
+    pub fee_bps: u16,            // skimmed from every fund_campaign
+    pub bump: u8,
+    pub _reserved: [u8; 32],
+}
+
+/// A "sponsored rule": a brand funds a USDC rebate pool tied to its payment
+/// destinations. Compartments that clip the coupon earn `rebate_bps` back on
+/// spends that settle to a sponsored destination. Vault = ATA(campaign, mint).
+/// CLOSED campaigns keep this account alive (vault drained) so clips can prove
+/// the campaign ended before releasing — prevents close→re-clip cap resets.
+#[account]
+#[derive(InitSpace)]
+pub struct Campaign {
+    pub sponsor_authority: Pubkey,
+    pub mint: Pubkey,
+    pub campaign_id: u64, // seed component; a sponsor can run many campaigns
+    pub name: [u8; 32],   // utf8, zero-padded
+    #[max_len(5)]
+    pub sponsored_destinations: Vec<Pubkey>, // destination *owner* wallets
+    pub rebate_bps: u16,
+    pub max_rebate_per_compartment: u64, // lifetime per-clip cap (anti-farming)
+    pub end_time: i64,                   // 0 = no expiry
+    pub status: u8,                      // constants::CAMPAIGN_*
+    pub total_funded: u64,               // net of protocol fee
+    pub total_rebated: u64,
+    pub clip_count: u32,
+    pub bump: u8,
+    pub _reserved: [u8; 32],
+}
+
+/// Per (campaign, compartment) enrollment. Org-created; acts as an auxiliary
+/// allowlist entry (sponsored destinations pass the allowlist check via the
+/// clip) and carries the per-compartment rebate accounting.
+#[account]
+#[derive(InitSpace)]
+pub struct CouponClip {
+    pub campaign: Pubkey,
+    pub compartment: Pubkey,
+    pub rebate_claimed: u64, // enforces Campaign::max_rebate_per_compartment
+    pub spend_volume: u64,   // gross sponsored volume (sponsor-facing stat)
+    pub enrolled_at: i64,
+    pub bump: u8,
+    pub _reserved: [u8; 16],
+}
+
+/// Public directory entry for a professional human co-signer. Optional: plain
+/// cosigners (no listing) keep working; a listing adds fee routing + stats.
+#[account]
+#[derive(InitSpace)]
+pub struct CosignerListing {
+    pub authority: Pubkey,
+    pub fee_per_approval: u64, // USDC base units, paid from the compartment ATA
+    pub active: bool,
+    pub approvals_count: u64,
+    pub total_volume_cosigned: u64,
+    pub registered_at: i64,
+    pub bump: u8,
+    pub _reserved: [u8; 16],
+}
+
 /// Ephemeral. Created for an above-threshold spend; closed on approve (settle).
 /// An expired pending is inert (approve_spend rejects it past `expires_at`) but
 /// its rent is not auto-reclaimed — reclaiming it is a documented follow-up.

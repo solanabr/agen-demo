@@ -36,4 +36,18 @@ pub enum AtlError {
     CosignerCannotBeAgent,
     #[msg("Pending spend predates the current compartment; stale approval rejected")]
     StalePending,
+    #[msg("Basis points must be between 1 and 10000")]
+    InvalidBps,
+    #[msg("Campaign is paused or closed")]
+    CampaignInactive,
+    #[msg("Campaign end time has passed")]
+    CampaignExpired,
+    #[msg("Sponsored destination list is empty or exceeds the maximum")]
+    TooManySponsoredDestinations,
+    #[msg("Destination is not sponsored by this campaign; use agent_spend")]
+    NotSponsoredDestination,
+    #[msg("Coupon clip does not match this campaign/compartment")]
+    ClipMismatch,
+    #[msg("Cosigner listing does not belong to the policy's human cosigner")]
+    ListingMismatch,
 }

@@ -60,49 +60,63 @@ pub struct AgentSpend<'info> {
     pub token_program: Interface<'info, TokenInterface>,
 }
 
+/// Rolls the policy window, enforces the approval threshold (hard error), and
+/// returns the blockable-check reason code. Shared by `agent_spend` and
+/// `agent_spend_sponsored` so the two paths cannot drift; operates on plain
+/// references to keep caller stack frames flat. `clip_authorizes_dest` lets a
+/// valid coupon clip satisfy the allowlist check for sponsored destinations.
+pub(crate) fn roll_window_and_evaluate(
+    policy: &mut Policy,
+    amount: u64,
+    now: i64,
+    dest_owner: &Pubkey,
+    clip_authorizes_dest: bool,
+) -> Result<u8> {
+    // Rolling-window reset.
+    let window_end = policy
+        .window_start
+        .checked_add(policy.period_duration)
+        .ok_or(AtlError::Overflow)?;
+    if now >= window_end {
+        policy.window_start = now;
+        policy.spent_in_window = 0;
+    }
+
+    // Above-threshold spends must go through the human-approval flow (hard error).
+    require!(
+        amount <= policy.approval_threshold,
+        AtlError::AboveThresholdRequiresApproval
+    );
+
+    // Blockable policy checks (recorded, not reverted).
+    let reason = if amount > policy.max_amount_per_tx {
+        REASON_MAX_PER_TX
+    } else if policy
+        .spent_in_window
+        .checked_add(amount)
+        .ok_or(AtlError::Overflow)?
+        > policy.spend_cap_per_period
+    {
+        REASON_CAP_EXCEEDED
+    } else if policy.allowlist_enabled
+        && !clip_authorizes_dest
+        && !policy.allowlist.contains(dest_owner)
+    {
+        REASON_NOT_ALLOWLISTED
+    } else {
+        REASON_OK
+    };
+    Ok(reason)
+}
+
 pub fn handle_agent_spend(ctx: Context<AgentSpend>, amount: u64) -> Result<()> {
     require!(amount > 0, AtlError::InvalidAmount);
 
     let now = Clock::get()?.unix_timestamp;
     let dest_owner = ctx.accounts.destination_ata.owner;
 
-    // Rolling-window reset.
-    let window_end = ctx
-        .accounts
-        .policy
-        .window_start
-        .checked_add(ctx.accounts.policy.period_duration)
-        .ok_or(AtlError::Overflow)?;
-    if now >= window_end {
-        ctx.accounts.policy.window_start = now;
-        ctx.accounts.policy.spent_in_window = 0;
-    }
-
-    // Above-threshold spends must go through the human-approval flow (hard error).
-    require!(
-        amount <= ctx.accounts.policy.approval_threshold,
-        AtlError::AboveThresholdRequiresApproval
-    );
-
-    // Blockable policy checks (recorded, not reverted).
-    let reason = if amount > ctx.accounts.policy.max_amount_per_tx {
-        REASON_MAX_PER_TX
-    } else if ctx
-        .accounts
-        .policy
-        .spent_in_window
-        .checked_add(amount)
-        .ok_or(AtlError::Overflow)?
-        > ctx.accounts.policy.spend_cap_per_period
-    {
-        REASON_CAP_EXCEEDED
-    } else if ctx.accounts.policy.allowlist_enabled
-        && !ctx.accounts.policy.allowlist.contains(&dest_owner)
-    {
-        REASON_NOT_ALLOWLISTED
-    } else {
-        REASON_OK
-    };
+    let reason =
+        roll_window_and_evaluate(&mut ctx.accounts.policy, amount, now, &dest_owner, false)?;
 
     if reason != REASON_OK {
         ctx.accounts.reputation.violations_blocked = ctx
