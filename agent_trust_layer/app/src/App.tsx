@@ -67,6 +67,15 @@ function App() {
               <span className="muted" style={{ fontSize: 12 }}>
                 {t("trust layer for AI agents · devnet")}
               </span>
+              <a
+                href="https://github.com/solanabr/agen-demo"
+                target="_blank"
+                rel="noreferrer"
+                className="mono muted"
+                style={{ fontSize: 11, textDecoration: "none" }}
+              >
+                GitHub ↗
+              </a>
             </div>
             {mode === "advanced" && (
               <div
