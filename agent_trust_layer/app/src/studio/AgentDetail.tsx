@@ -28,6 +28,7 @@ import { CopyAddress } from "./ui/CopyAddress";
 import { ProgressRing } from "./ui/ProgressRing";
 import { Money } from "./ui/Money";
 import { ActivityFeed } from "./ActivityFeed";
+import { useT } from "../i18n";
 
 export function AgentDetail({
   compartmentPk,
@@ -36,6 +37,7 @@ export function AgentDetail({
   compartmentPk: PublicKey;
   onBack: () => void;
 }) {
+  const { t } = useT();
   const program = useProgram();
   const { publicKey } = useWallet();
   const { mint } = useMint();
@@ -70,10 +72,10 @@ export function AgentDetail({
     return (
       <div className="card" style={{ padding: 24, borderRadius: 16 }}>
         <button className="btn secondary small" onClick={onBack}>
-          ← Back
+          ← {t("Back")}
         </button>
         <p className="muted" style={{ marginTop: 12 }}>
-          Loading agent…
+          {t("Loading agent…")}
         </p>
       </div>
     );
@@ -108,7 +110,7 @@ export function AgentDetail({
     setRuleError(null);
     setRuleBusy(true);
     try {
-      if (!program || !publicKey) throw new Error("Connect a wallet first.");
+      if (!program || !publicKey) throw new Error(t("Connect a wallet first."));
       const [policyPk] = policyPda(compartmentPk);
       const allowlist = recipients
         .split(",")
@@ -146,13 +148,13 @@ export function AgentDetail({
     setPayError(null);
     setPayResult(null);
     if (!payRecipient.trim()) {
-      setPayError("Enter a recipient wallet address.");
+      setPayError(t("Enter a recipient wallet address."));
       return;
     }
     setPayBusy(true);
     try {
       if (!program || !publicKey || !mint)
-        throw new Error("Connect a wallet first.");
+        throw new Error(t("Connect a wallet first."));
       const result = await runAgentPaymentOrRequestApproval(
         program,
         publicKey,
@@ -180,7 +182,7 @@ export function AgentDetail({
     setApproveBusy(pendingPk.toBase58());
     try {
       if (!program || !publicKey || !mint)
-        throw new Error("Connect a wallet first.");
+        throw new Error(t("Connect a wallet first."));
       await runApproveSpend(
         program,
         publicKey,
@@ -206,7 +208,7 @@ export function AgentDetail({
         onClick={onBack}
         style={{ marginBottom: 14 }}
       >
-        ← Back
+        ← {t("Back")}
       </button>
 
       <div
@@ -236,8 +238,8 @@ export function AgentDetail({
             <CopyAddress value={agentPubkey} />
           </div>
           <div style={{ fontSize: 13 }} className="muted">
-            <Money amount={spent} /> spent of <Money amount={cap} /> daily
-            budget
+            <Money amount={spent} /> {t("spent of")} <Money amount={cap} />{" "}
+            {t("daily budget")}
           </div>
           <div
             style={{
@@ -247,9 +249,9 @@ export function AgentDetail({
               color: trustColor(score),
             }}
           >
-            Trust score {score}{" "}
+            {t("Trust score")} {score}{" "}
             <span className="muted" style={{ fontWeight: 400, fontSize: 11.5 }}>
-              · {trustLabel(score)}
+              · {trustLabel(score, t)}
             </span>
           </div>
         </div>
@@ -265,21 +267,21 @@ export function AgentDetail({
               marginBottom: 10,
             }}
           >
-            <h3 style={{ margin: 0, fontSize: 14 }}>Spending rules</h3>
+            <h3 style={{ margin: 0, fontSize: 14 }}>{t("Spending rules")}</h3>
             {!editing && (
               <button
                 className="btn secondary small"
                 onClick={startEditing}
                 disabled={!policy}
               >
-                Edit rules
+                {t("Edit rules")}
               </button>
             )}
           </div>
 
           {!policy ? (
             <p className="muted" style={{ fontSize: 12.5 }}>
-              Loading…
+              {t("Loading…")}
             </p>
           ) : !editing ? (
             <ul
@@ -292,37 +294,39 @@ export function AgentDetail({
               }}
             >
               <li>
-                💰 Daily budget:{" "}
+                💰 {t("Daily budget:")}{" "}
                 <Money amount={BigInt(policy.spendCapPerPeriod.toString())} />{" "}
-                every {formatDuration(policy.periodDuration.toNumber())}
+                {t("every")} {formatDuration(policy.periodDuration.toNumber())}
               </li>
               <li>
-                🔒 Max per payment:{" "}
+                🔒 {t("Max per payment:")}{" "}
                 <Money amount={BigInt(policy.maxAmountPerTx.toString())} />
               </li>
               <li>
-                🙋 Needs my approval above:{" "}
+                🙋 {t("Needs my approval above:")}{" "}
                 <Money amount={BigInt(policy.approvalThreshold.toString())} />
               </li>
               <li>
-                📋 Allowed recipients:{" "}
+                📋 {t("Allowed recipients:")}{" "}
                 {policy.allowlistEnabled
-                  ? `${policy.allowlist.length} approved wallet(s)`
-                  : "any wallet"}
+                  ? t("{n} approved wallet(s)", {
+                      n: policy.allowlist.length,
+                    })
+                  : t("any wallet")}
               </li>
             </ul>
           ) : (
             <div>
               <div className="row">
                 <div className="field">
-                  <label>Daily budget (USDC)</label>
+                  <label>{t("Daily budget (USDC)")}</label>
                   <input
                     value={dailyBudget}
                     onChange={(e) => setDailyBudget(e.target.value)}
                   />
                 </div>
                 <div className="field">
-                  <label>Max per payment (USDC)</label>
+                  <label>{t("Max per payment (USDC)")}</label>
                   <input
                     value={maxPerPayment}
                     onChange={(e) => setMaxPerPayment(e.target.value)}
@@ -330,18 +334,18 @@ export function AgentDetail({
                 </div>
               </div>
               <div className="field">
-                <label>Require approval above (USDC)</label>
+                <label>{t("Require approval above (USDC)")}</label>
                 <input
                   value={approveOver}
                   onChange={(e) => setApproveOver(e.target.value)}
                 />
               </div>
               <div className="field">
-                <label>Allowed recipients (optional)</label>
+                <label>{t("Allowed recipients (optional)")}</label>
                 <input
                   value={recipients}
                   onChange={(e) => setRecipients(e.target.value)}
-                  placeholder="comma-separated addresses"
+                  placeholder={t("comma-separated addresses")}
                 />
               </div>
               {ruleError && <div className="result-box err">{ruleError}</div>}
@@ -351,7 +355,7 @@ export function AgentDetail({
                   onClick={() => setEditing(false)}
                   disabled={ruleBusy}
                 >
-                  Cancel
+                  {t("Cancel")}
                 </button>
                 <button
                   className="btn"
@@ -359,7 +363,7 @@ export function AgentDetail({
                   disabled={ruleBusy}
                   style={{ flex: 1 }}
                 >
-                  {ruleBusy ? "Saving…" : "Save rules"}
+                  {ruleBusy ? t("Saving…") : t("Save rules")}
                 </button>
               </div>
             </div>
@@ -368,23 +372,23 @@ export function AgentDetail({
 
         <div className="card" style={{ borderRadius: 16, padding: 20 }}>
           <h3 style={{ margin: "0 0 4px", fontSize: 14 }}>
-            Make a test payment
+            {t("Make a test payment")}
           </h3>
           <p className="muted" style={{ fontSize: 12, margin: "0 0 12px" }}>
-            See the rules in action — a payment within budget goes straight
-            through; a blocked or over-threshold one shows up below and in
-            Activity.
+            {t(
+              "See the rules in action — a payment within budget goes straight through; a blocked or over-threshold one shows up below and in Activity.",
+            )}
           </p>
           <div className="field">
-            <label>Recipient wallet</label>
+            <label>{t("Recipient wallet")}</label>
             <input
               value={payRecipient}
               onChange={(e) => setPayRecipient(e.target.value)}
-              placeholder="wallet address"
+              placeholder={t("wallet address")}
             />
           </div>
           <div className="field">
-            <label>Amount (USDC)</label>
+            <label>{t("Amount (USDC)")}</label>
             <input
               value={payAmount}
               onChange={(e) => setPayAmount(e.target.value)}
@@ -394,8 +398,10 @@ export function AgentDetail({
           {payResult && (
             <div className="result-box ok">
               {payResult.mode === "paid"
-                ? "Payment sent."
-                : "Above the approval threshold — sent to your approvals inbox."}
+                ? t("Payment sent.")
+                : t(
+                    "Above the approval threshold — sent to your approvals inbox.",
+                  )}
             </div>
           )}
           <button
@@ -404,7 +410,7 @@ export function AgentDetail({
             disabled={payBusy}
             style={{ marginTop: 10 }}
           >
-            {payBusy ? "Sending…" : "Send payment"}
+            {payBusy ? t("Sending…") : t("Send payment")}
           </button>
         </div>
       </div>
@@ -415,7 +421,7 @@ export function AgentDetail({
           style={{ borderRadius: 16, padding: 20, marginBottom: 16 }}
         >
           <h3 style={{ margin: "0 0 10px", fontSize: 14 }}>
-            Waiting on your approval
+            {t("Waiting on your approval")}
           </h3>
           {approveError && (
             <div className="result-box err" style={{ marginBottom: 10 }}>
@@ -436,8 +442,8 @@ export function AgentDetail({
                 }}
               >
                 <div style={{ fontSize: 13 }}>
-                  Pay <Money amount={BigInt(p.amount.toString())} /> to{" "}
-                  {friendlyNameOf(p.destinationOwner.toBase58())}
+                  {t("Pay")} <Money amount={BigInt(p.amount.toString())} />{" "}
+                  {t("to")} {friendlyNameOf(p.destinationOwner.toBase58())}
                 </div>
                 <button
                   className="btn small"
@@ -446,7 +452,7 @@ export function AgentDetail({
                     approvePending(pubkey, p.destinationOwner.toBase58())
                   }
                 >
-                  {approveBusy === pubkey.toBase58() ? "…" : "Approve"}
+                  {approveBusy === pubkey.toBase58() ? "…" : t("Approve")}
                 </button>
               </div>
             ))}

@@ -8,6 +8,7 @@ import { Money } from "../studio/ui/Money";
 import { Avatar, friendlyNameOf } from "../studio/ui/Avatar";
 import { ProgressBar } from "../studio/ui/ProgressBar";
 import { formatTokenAmount } from "../lib/format";
+import { useT } from "../i18n";
 
 function statusTone(status: number): "good" | "warn" | "" {
   if (status === 0) return "good";
@@ -24,6 +25,7 @@ export function CampaignCard({
   enrolled: number;
   onOpen: () => void;
 }) {
+  const { t } = useT();
   const a = campaign.account;
   const funded = BigInt(a.totalFunded.toString());
   const rebated = BigInt(a.totalRebated.toString());
@@ -75,7 +77,7 @@ export function CampaignCard({
           </div>
         </div>
         <span className={`pill ${statusTone(a.status)}`}>
-          {CAMPAIGN_STATUS[a.status] ?? "—"}
+          {CAMPAIGN_STATUS[a.status] ? t(CAMPAIGN_STATUS[a.status]) : "—"}
         </span>
       </div>
 
@@ -85,7 +87,7 @@ export function CampaignCard({
             {(a.rebateBps / 100).toFixed(2)}%
           </div>
           <div className="muted" style={{ fontSize: 10.5 }}>
-            rebate
+            {t("rebate")}
           </div>
         </div>
         <div>
@@ -93,7 +95,7 @@ export function CampaignCard({
             {enrolled}
           </div>
           <div className="muted" style={{ fontSize: 10.5 }}>
-            enrolled
+            {t("enrolled")}
           </div>
         </div>
         <div>
@@ -101,7 +103,7 @@ export function CampaignCard({
             {a.sponsoredDestinations.length}
           </div>
           <div className="muted" style={{ fontSize: 10.5 }}>
-            destinations
+            {t("destinations")}
           </div>
         </div>
       </div>
@@ -115,7 +117,7 @@ export function CampaignCard({
             marginBottom: 5,
           }}
         >
-          <span className="muted">Pool remaining</span>
+          <span className="muted">{t("Pool remaining")}</span>
           <span className="tnum">
             {formatTokenAmount(remaining)} / {formatTokenAmount(funded)}
           </span>
@@ -124,7 +126,7 @@ export function CampaignCard({
       </div>
 
       <div className="muted" style={{ fontSize: 11 }}>
-        max rebate / agent <Money amount={a.maxRebatePerCompartment} />
+        {t("max rebate / agent")} <Money amount={a.maxRebatePerCompartment} />
       </div>
     </button>
   );

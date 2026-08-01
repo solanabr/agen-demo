@@ -18,6 +18,7 @@ import { ProgressBar } from "../studio/ui/ProgressBar";
 import { TxResult } from "../components/TxResult";
 import { enrolledCount, type EcosystemData } from "../hooks/useExplorerReads";
 import { formatTokenAmount } from "../lib/format";
+import { useT } from "../i18n";
 
 export function CampaignDetail({
   campaign,
@@ -30,6 +31,7 @@ export function CampaignDetail({
   onBack: () => void;
   onClipped: () => void;
 }) {
+  const { t } = useT();
   const a = campaign.account;
   const funded = BigInt(a.totalFunded.toString());
   const rebated = BigInt(a.totalRebated.toString());
@@ -46,7 +48,7 @@ export function CampaignDetail({
         onClick={onBack}
         style={{ borderRadius: 100, marginBottom: 14 }}
       >
-        ← Back to campaigns
+        {t("← Back to campaigns")}
       </button>
 
       <div className="card" style={{ borderRadius: 18, padding: 24 }}>
@@ -69,7 +71,7 @@ export function CampaignDetail({
             >
               <Avatar pubkey={sponsor} size={20} />
               <span style={{ fontSize: 12.5 }}>
-                sponsored by {friendlyNameOf(sponsor)}
+                {t("sponsored by {name}", { name: friendlyNameOf(sponsor) })}
               </span>
               <CopyAddress value={sponsor} />
             </div>
@@ -77,7 +79,7 @@ export function CampaignDetail({
           <span
             className={`pill ${a.status === 0 ? "good" : a.status === 1 ? "warn" : ""}`}
           >
-            {CAMPAIGN_STATUS[a.status] ?? "—"}
+            {CAMPAIGN_STATUS[a.status] ? t(CAMPAIGN_STATUS[a.status]) : "—"}
           </span>
         </div>
 
@@ -89,17 +91,20 @@ export function CampaignDetail({
             flexWrap: "wrap",
           }}
         >
-          <Metric label="Rebate" value={`${(a.rebateBps / 100).toFixed(2)}%`} />
           <Metric
-            label="Enrolled agents"
+            label={t("Rebate")}
+            value={`${(a.rebateBps / 100).toFixed(2)}%`}
+          />
+          <Metric
+            label={t("Enrolled agents")}
             value={enrolledCount(data.clips, campaign.pubkey)}
           />
           <Metric
-            label="Max rebate / agent"
+            label={t("Max rebate / agent")}
             value={formatTokenAmount(a.maxRebatePerCompartment)}
           />
           <Metric
-            label="Total rebated"
+            label={t("Total rebated")}
             value={formatTokenAmount(a.totalRebated)}
           />
         </div>
@@ -113,7 +118,7 @@ export function CampaignDetail({
               marginBottom: 5,
             }}
           >
-            <span className="muted">Pool remaining</span>
+            <span className="muted">{t("Pool remaining")}</span>
             <span className="tnum">
               {formatTokenAmount(remaining)} / {formatTokenAmount(funded)} USDC
             </span>
@@ -124,10 +129,10 @@ export function CampaignDetail({
           />
         </div>
 
-        <div className="section-label">Sponsored destinations</div>
+        <div className="section-label">{t("Sponsored destinations")}</div>
         {a.sponsoredDestinations.length === 0 ? (
           <div className="muted" style={{ fontSize: 12.5 }}>
-            No destinations configured.
+            {t("No destinations configured.")}
           </div>
         ) : (
           <div style={{ display: "flex", flexDirection: "column", gap: 8 }}>
@@ -180,6 +185,7 @@ function ClipCoupon({
   const { treasuryPk } = useTreasury(publicKey ?? null);
   const { compartments } = useCompartments(treasuryPk);
   const { loading, sig, error, run } = useTxRunner();
+  const { t } = useT();
   const [selected, setSelected] = useState("");
 
   const clippedSet = useMemo(() => {
@@ -193,8 +199,8 @@ function ClipCoupon({
 
   const submit = () =>
     run(async () => {
-      if (!program || !publicKey) throw new Error("Connect a wallet first.");
-      if (!selected) throw new Error("Pick an agent to enroll.");
+      if (!program || !publicKey) throw new Error(t("Connect a wallet first."));
+      if (!selected) throw new Error(t("Pick an agent to enroll."));
       const compartment = new PublicKey(selected);
       const [policy] = policyPda(compartment);
       const sigStr = await clipCoupon(program, {
@@ -215,38 +221,39 @@ function ClipCoupon({
       style={{ borderRadius: 16, padding: 20, marginTop: 16 }}
     >
       <h3 style={{ margin: "0 0 4px", fontSize: 15, fontWeight: 650 }}>
-        Clip this coupon
+        {t("Clip this coupon")}
       </h3>
       <p className="muted" style={{ fontSize: 12.5, margin: "0 0 14px" }}>
-        Enroll one of your agent compartments — qualifying spends to the
-        sponsored destinations earn the{" "}
-        {(campaign.account.rebateBps / 100).toFixed(2)}% rebate.
+        {t(
+          "Enroll one of your agent compartments — qualifying spends to the sponsored destinations earn the {pct}% rebate.",
+          { pct: (campaign.account.rebateBps / 100).toFixed(2) },
+        )}
       </p>
 
       {!publicKey ? (
         <div className="result-box" style={{ marginTop: 0 }}>
-          Connect your organization's wallet to enroll an agent.
+          {t("Connect your organization's wallet to enroll an agent.")}
         </div>
       ) : compartments.length === 0 ? (
         <div className="muted" style={{ fontSize: 12.5 }}>
-          No agent compartments found for this wallet.
+          {t("No agent compartments found for this wallet.")}
         </div>
       ) : (
         <>
           <div className="field">
-            <label>Agent compartment</label>
+            <label>{t("Agent compartment")}</label>
             <select
               value={selected}
               onChange={(e) => setSelected(e.target.value)}
             >
-              <option value="">Select an agent…</option>
+              <option value="">{t("Select an agent…")}</option>
               {compartments.map(({ pubkey, account }) => {
                 const key = pubkey.toBase58();
                 const already = clippedSet.has(key);
                 return (
                   <option key={key} value={key} disabled={already}>
                     {friendlyNameOf(account.agentAuthority.toBase58())}
-                    {already ? " (enrolled)" : ""}
+                    {already ? t(" (enrolled)") : ""}
                   </option>
                 );
               })}
@@ -257,7 +264,7 @@ function ClipCoupon({
             disabled={!program || loading || !selected}
             onClick={submit}
           >
-            {loading ? "Clipping…" : "Clip coupon"}
+            {loading ? t("Clipping…") : t("Clip coupon")}
           </button>
         </>
       )}
@@ -266,7 +273,9 @@ function ClipCoupon({
         <div className="muted" style={{ fontSize: 11.5, marginTop: 8 }}>
           {(() => {
             const [clip] = clipPda(campaign.pubkey, new PublicKey(selected));
-            return <>Clip account {friendlyNameOf(clip.toBase58())}</>;
+            return t("Clip account {name}", {
+              name: friendlyNameOf(clip.toBase58()),
+            });
           })()}
         </div>
       )}

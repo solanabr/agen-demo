@@ -10,24 +10,26 @@ import { ApproveSpendCard } from "./components/cards/spend/ApproveSpendCard";
 import { CloseCompartmentCard } from "./components/cards/admin/CloseCompartmentCard";
 import { LiveReadsPanel } from "./components/LiveReadsPanel";
 import { AuditFeed } from "./components/AuditFeed";
+import { useT } from "./i18n";
 
 /** The original raw-instruction operator panel — kept fully intact as "Advanced" mode. */
 export function AdvancedPanel() {
+  const { t } = useT();
   return (
     <div>
-      <div className="section-label">Devnet test setup</div>
+      <div className="section-label">{t("Devnet test setup")}</div>
       <div className="grid">
         <DevnetSetupPanel />
       </div>
 
-      <div className="section-label">Org setup — treasury &amp; funding</div>
+      <div className="section-label">{t("Org setup — treasury & funding")}</div>
       <div className="grid">
         <InitializeTreasuryCard />
         <DepositCard />
       </div>
 
       <div className="section-label">
-        Agent — identity, compartments &amp; policy
+        {t("Agent — identity, compartments & policy")}
       </div>
       <div className="grid">
         <RegisterAgentCard />
@@ -36,7 +38,7 @@ export function AdvancedPanel() {
       </div>
 
       <div className="section-label">
-        Spend — agent execution &amp; human approval
+        {t("Spend — agent execution & human approval")}
       </div>
       <div className="grid">
         <AgentSpendCard />
@@ -44,15 +46,15 @@ export function AdvancedPanel() {
         <ApproveSpendCard />
       </div>
 
-      <div className="section-label">Admin</div>
+      <div className="section-label">{t("Admin")}</div>
       <div className="grid">
         <CloseCompartmentCard />
       </div>
 
-      <div className="section-label">Live reads</div>
+      <div className="section-label">{t("Live reads")}</div>
       <LiveReadsPanel />
 
-      <div className="section-label">Audit trail</div>
+      <div className="section-label">{t("Audit trail")}</div>
       <AuditFeed />
     </div>
   );

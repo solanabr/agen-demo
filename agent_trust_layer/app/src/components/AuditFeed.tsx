@@ -11,6 +11,7 @@ import {
   REASON_LABELS,
 } from "../lib/format";
 import { Addr } from "./Addr";
+import { useT } from "../i18n";
 import type { PublicKey } from "@solana/web3.js";
 import type BN from "bn.js";
 
@@ -30,6 +31,7 @@ const HISTORY_LIMIT = 25;
 export function AuditFeed() {
   const { connection } = useConnection();
   const program = useReadOnlyProgram();
+  const { t } = useT();
   const [events, setEvents] = useState<AuditEntry[]>([]);
   const [live, setLive] = useState(false);
   const seen = useRef<Set<string>>(new Set());
@@ -133,31 +135,31 @@ export function AuditFeed() {
           alignItems: "center",
         }}
       >
-        <h3 style={{ margin: 0 }}>Audit trail</h3>
+        <h3 style={{ margin: 0 }}>{t("Audit trail")}</h3>
         <span className={`pill ${live ? "good" : ""}`}>
-          {live ? "live" : "connecting…"}
+          {live ? t("live") : t("connecting…")}
         </span>
       </div>
       <p className="card-desc">
-        Every agent_spend / approve_spend emits an AuditEvent — settled or
-        blocked, with reason. This is the product's core value: a portable,
-        program-enforced record of agent spend behavior.
+        {t(
+          "Every agent_spend / approve_spend emits an AuditEvent — settled or blocked, with reason. This is the product's core value: a portable, program-enforced record of agent spend behavior.",
+        )}
       </p>
       {events.length === 0 ? (
         <div className="muted" style={{ fontSize: 12 }}>
-          No audit events yet on this program.
+          {t("No audit events yet on this program.")}
         </div>
       ) : (
         <div className="scroll-y">
           <table>
             <thead>
               <tr>
-                <th>time</th>
-                <th>agent</th>
-                <th>destination</th>
-                <th>amount</th>
-                <th>status</th>
-                <th>tx</th>
+                <th>{t("time")}</th>
+                <th>{t("agent")}</th>
+                <th>{t("destination")}</th>
+                <th>{t("amount")}</th>
+                <th>{t("status")}</th>
+                <th>{t("tx")}</th>
               </tr>
             </thead>
             <tbody>
@@ -176,10 +178,10 @@ export function AuditFeed() {
                   <td>
                     {e.blocked ? (
                       <span className="pill crit">
-                        blocked · {REASON_LABELS[e.reason] ?? e.reason}
+                        {t("blocked")} · {REASON_LABELS[e.reason] ?? e.reason}
                       </span>
                     ) : (
-                      <span className="pill good">settled</span>
+                      <span className="pill good">{t("settled")}</span>
                     )}
                   </td>
                   <td>

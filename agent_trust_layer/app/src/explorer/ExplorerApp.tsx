@@ -1,5 +1,6 @@
 import { useState } from "react";
 import { useEcosystem } from "../hooks/useExplorerReads";
+import { useT } from "../i18n";
 import { EcosystemStats } from "./EcosystemStats";
 import { CampaignList } from "./CampaignList";
 import { CampaignDetail } from "./CampaignDetail";
@@ -15,6 +16,7 @@ type Screen =
 
 export function ExplorerApp() {
   const { data, loading, refresh, fromSnapshot, generatedAt } = useEcosystem();
+  const { t } = useT();
   const [screen, setScreen] = useState<Screen>({ name: "overview" });
 
   const selected =
@@ -30,22 +32,22 @@ export function ExplorerApp() {
       style={{ display: "flex", gap: 6, marginBottom: 18, flexWrap: "wrap" }}
     >
       <NavButton
-        label="Overview"
+        label={t("Overview")}
         active={tabActive === "overview"}
         onClick={() => setScreen({ name: "overview" })}
       />
       <NavButton
-        label="Campaigns"
+        label={t("Campaigns")}
         active={tabActive === "campaigns"}
         onClick={() => setScreen({ name: "campaigns" })}
       />
       <NavButton
-        label="Leaderboard"
+        label={t("Leaderboard")}
         active={tabActive === "leaderboard"}
         onClick={() => setScreen({ name: "leaderboard" })}
       />
       <NavButton
-        label="Co-signers"
+        label={t("Co-signers")}
         active={tabActive === "cosigners"}
         onClick={() => setScreen({ name: "cosigners" })}
       />

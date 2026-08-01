@@ -10,6 +10,7 @@ import {
   truncate,
 } from "../lib/format";
 import { Addr } from "./Addr";
+import { useT } from "../i18n";
 import type {
   TreasuryAccount,
   CompartmentAccount,
@@ -23,6 +24,7 @@ const POLL_MS = 20_000;
 export function LiveReadsPanel() {
   const program = useReadOnlyProgram();
   const { publicKey } = useWallet();
+  const { t } = useT();
 
   const [orgAuthority, setOrgAuthority] = useState("");
   const [treasury, setTreasury] = useState<TreasuryAccount | null>(null);
@@ -119,7 +121,7 @@ export function LiveReadsPanel() {
       setRepError(
         e instanceof Error
           ? e.message
-          : "Not found — agent may not be registered.",
+          : t("Not found — agent may not be registered."),
       );
     }
   };
@@ -135,9 +137,9 @@ export function LiveReadsPanel() {
           }}
         >
           <div style={{ flex: 1 }}>
-            <h3>Treasury</h3>
+            <h3>{t("Treasury")}</h3>
             <p className="card-desc">
-              Org authority (connected wallet by default).
+              {t("Org authority (connected wallet by default).")}
             </p>
           </div>
           <button
@@ -145,11 +147,11 @@ export function LiveReadsPanel() {
             onClick={refresh}
             disabled={busy}
           >
-            {busy ? "…" : "Refresh"}
+            {busy ? "…" : t("Refresh")}
           </button>
         </div>
         <div className="field">
-          <label>Org authority pubkey</label>
+          <label>{t("Org authority pubkey")}</label>
           <input
             value={orgAuthority}
             onChange={(e) => setOrgAuthority(e.target.value)}
@@ -157,20 +159,20 @@ export function LiveReadsPanel() {
         </div>
         {treasuryAddr && (
           <div className="pill" style={{ marginBottom: 8 }}>
-            treasury pda <Addr value={treasuryAddr} />
+            {t("treasury pda")} <Addr value={treasuryAddr} />
           </div>
         )}
         {treasury ? (
           <table>
             <tbody>
               <tr>
-                <th>mint</th>
+                <th>{t("mint")}</th>
                 <td>
                   <Addr value={treasury.mint.toBase58()} />
                 </td>
               </tr>
               <tr>
-                <th>total deposited</th>
+                <th>{t("total deposited")}</th>
                 <td className="tnum">
                   {formatTokenAmount(
                     BigInt(treasury.totalDeposited.toString()),
@@ -178,7 +180,7 @@ export function LiveReadsPanel() {
                 </td>
               </tr>
               <tr>
-                <th>total allocated</th>
+                <th>{t("total allocated")}</th>
                 <td className="tnum">
                   {formatTokenAmount(
                     BigInt(treasury.totalAllocated.toString()),
@@ -186,35 +188,35 @@ export function LiveReadsPanel() {
                 </td>
               </tr>
               <tr>
-                <th>compartments</th>
+                <th>{t("compartments")}</th>
                 <td className="tnum">{treasury.compartmentCount}</td>
               </tr>
             </tbody>
           </table>
         ) : (
           <div className="muted" style={{ fontSize: 12 }}>
-            No treasury found for this org authority yet.
+            {t("No treasury found for this org authority yet.")}
           </div>
         )}
       </div>
 
       <div className="card" style={{ marginBottom: 12 }}>
-        <h3>Compartments</h3>
+        <h3>{t("Compartments")}</h3>
         <p className="card-desc">
-          Click a row to inspect its policy + pending spends below.
+          {t("Click a row to inspect its policy + pending spends below.")}
         </p>
         {compartments.length === 0 ? (
           <div className="muted" style={{ fontSize: 12 }}>
-            No compartments found.
+            {t("No compartments found.")}
           </div>
         ) : (
           <div className="scroll-y">
             <table>
               <thead>
                 <tr>
-                  <th>agent</th>
-                  <th>total funded</th>
-                  <th>created</th>
+                  <th>{t("agent")}</th>
+                  <th>{t("total funded")}</th>
+                  <th>{t("created")}</th>
                 </tr>
               </thead>
               <tbody>
@@ -247,13 +249,13 @@ export function LiveReadsPanel() {
 
       {selected && (
         <div className="card" style={{ marginBottom: 12 }}>
-          <h3>Policy — {truncate(selected, 5)}</h3>
+          <h3>{t("Policy — {id}", { id: truncate(selected, 5) })}</h3>
           {policy ? (
             <>
               <table>
                 <tbody>
                   <tr>
-                    <th>spent / cap (window)</th>
+                    <th>{t("spent / cap (window)")}</th>
                     <td className="tnum">
                       {formatTokenAmount(
                         BigInt(policy.spentInWindow.toString()),
@@ -265,15 +267,15 @@ export function LiveReadsPanel() {
                     </td>
                   </tr>
                   <tr>
-                    <th>period</th>
+                    <th>{t("period")}</th>
                     <td>{formatDuration(policy.periodDuration.toNumber())}</td>
                   </tr>
                   <tr>
-                    <th>window start</th>
+                    <th>{t("window start")}</th>
                     <td>{formatTimestamp(policy.windowStart)}</td>
                   </tr>
                   <tr>
-                    <th>max / tx</th>
+                    <th>{t("max / tx")}</th>
                     <td className="tnum">
                       {formatTokenAmount(
                         BigInt(policy.maxAmountPerTx.toString()),
@@ -281,7 +283,7 @@ export function LiveReadsPanel() {
                     </td>
                   </tr>
                   <tr>
-                    <th>approval threshold</th>
+                    <th>{t("approval threshold")}</th>
                     <td className="tnum">
                       {formatTokenAmount(
                         BigInt(policy.approvalThreshold.toString()),
@@ -289,20 +291,22 @@ export function LiveReadsPanel() {
                     </td>
                   </tr>
                   <tr>
-                    <th>human co-signer</th>
+                    <th>{t("human co-signer")}</th>
                     <td>
                       <Addr value={policy.humanCosigner.toBase58()} />
                     </td>
                   </tr>
                   <tr>
-                    <th>allowlist</th>
+                    <th>{t("allowlist")}</th>
                     <td>
                       <span
                         className={`pill ${policy.allowlistEnabled ? "good" : ""}`}
                       >
-                        {policy.allowlistEnabled ? "enforced" : "disabled"}
+                        {policy.allowlistEnabled
+                          ? t("enforced")
+                          : t("disabled")}
                       </span>{" "}
-                      {policy.allowlist.length} entries
+                      {t("{n} entries", { n: policy.allowlist.length })}
                     </td>
                   </tr>
                 </tbody>
@@ -330,19 +334,19 @@ export function LiveReadsPanel() {
             </div>
           )}
 
-          <h3 style={{ marginTop: 16 }}>Pending spends</h3>
+          <h3 style={{ marginTop: 16 }}>{t("Pending spends")}</h3>
           {pending.length === 0 ? (
             <div className="muted" style={{ fontSize: 12 }}>
-              None pending.
+              {t("None pending.")}
             </div>
           ) : (
             <table>
               <thead>
                 <tr>
-                  <th>nonce</th>
-                  <th>amount</th>
-                  <th>destination</th>
-                  <th>expires</th>
+                  <th>{t("nonce")}</th>
+                  <th>{t("amount")}</th>
+                  <th>{t("destination")}</th>
+                  <th>{t("expires")}</th>
                 </tr>
               </thead>
               <tbody>
@@ -365,22 +369,22 @@ export function LiveReadsPanel() {
       )}
 
       <div className="card">
-        <h3>Reputation lookup</h3>
+        <h3>{t("Reputation lookup")}</h3>
         <p className="card-desc">
-          Global, portable per-agent record — not org-scoped.
+          {t("Global, portable per-agent record — not org-scoped.")}
         </p>
         <div className="row">
           <input
             value={repAgent}
             onChange={(e) => setRepAgent(e.target.value)}
-            placeholder="agent authority pubkey"
+            placeholder={t("agent authority pubkey")}
           />
           <button
             className="btn secondary"
             onClick={lookupReputation}
             disabled={!repAgent}
           >
-            Look up
+            {t("Look up")}
           </button>
         </div>
         {repError && (
@@ -392,7 +396,7 @@ export function LiveReadsPanel() {
           <table style={{ marginTop: 8 }}>
             <tbody>
               <tr>
-                <th>total settled</th>
+                <th>{t("total settled")}</th>
                 <td className="tnum">
                   {formatTokenAmount(
                     BigInt(reputation.totalSettled.toString()),
@@ -400,21 +404,21 @@ export function LiveReadsPanel() {
                 </td>
               </tr>
               <tr>
-                <th>spend count</th>
+                <th>{t("spend count")}</th>
                 <td className="tnum">{reputation.spendCount.toString()}</td>
               </tr>
               <tr>
-                <th>violations blocked</th>
+                <th>{t("violations blocked")}</th>
                 <td className="tnum">
                   {reputation.violationsBlocked.toString()}
                 </td>
               </tr>
               <tr>
-                <th>first seen</th>
+                <th>{t("first seen")}</th>
                 <td>{formatTimestamp(reputation.firstSeen)}</td>
               </tr>
               <tr>
-                <th>last activity</th>
+                <th>{t("last activity")}</th>
                 <td>{formatTimestamp(reputation.lastActivity)}</td>
               </tr>
             </tbody>

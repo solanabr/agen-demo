@@ -11,10 +11,12 @@ import { useMint } from "../context/MintContext";
 import { createTestMint } from "../lib/testMint";
 import { treasuryPda, ataFor } from "../lib/pda";
 import { toBaseUnits, decodeAnchorError } from "../lib/format";
+import { useT } from "../i18n";
 
 type Step = "intro" | "creating" | "funding" | "done";
 
 export function Onboarding({ onDone }: { onDone: () => void }) {
+  const { t } = useT();
   const program = useProgram();
   const { connection } = useConnection();
   const wallet = useWallet();
@@ -29,7 +31,7 @@ export function Onboarding({ onDone }: { onDone: () => void }) {
     setBusy(true);
     try {
       if (!program || !wallet.publicKey)
-        throw new Error("Connect a wallet first.");
+        throw new Error(t("Connect a wallet first."));
       let mintPk = mint ? new PublicKey(mint) : null;
       if (!mintPk) {
         const result = await createTestMint(connection, wallet, 10_000);
@@ -63,7 +65,7 @@ export function Onboarding({ onDone }: { onDone: () => void }) {
     setBusy(true);
     try {
       if (!program || !wallet.publicKey || !mint)
-        throw new Error("Missing wallet or mint.");
+        throw new Error(t("Missing wallet or mint."));
       const mintPk = new PublicKey(mint);
       const [treasury] = treasuryPda(wallet.publicKey);
       const treasuryAta = ataFor(mintPk, treasury, true);
@@ -89,9 +91,9 @@ export function Onboarding({ onDone }: { onDone: () => void }) {
   };
 
   const steps: { key: Step; label: string }[] = [
-    { key: "intro", label: "Create account" },
-    { key: "funding", label: "Add funds" },
-    { key: "done", label: "Done" },
+    { key: "intro", label: t("Create account") },
+    { key: "funding", label: t("Add funds") },
+    { key: "done", label: t("Done") },
   ];
   const activeIndex = steps.findIndex(
     (s) => s.key === (step === "creating" ? "intro" : step),
@@ -150,14 +152,16 @@ export function Onboarding({ onDone }: { onDone: () => void }) {
           style={{ padding: "32px 28px", borderRadius: 18 }}
         >
           <div style={{ fontSize: 40, marginBottom: 8 }}>🏢</div>
-          <h2 style={{ margin: "0 0 8px", fontSize: 20 }}>Welcome to Agen</h2>
+          <h2 style={{ margin: "0 0 8px", fontSize: 20 }}>
+            {t("Welcome to Agen")}
+          </h2>
           <p
             className="muted"
             style={{ fontSize: 14, lineHeight: 1.6, margin: "0 0 22px" }}
           >
-            Give AI agents a spending allowance you control — daily budgets,
-            per-payment limits, and approvals for anything larger. Let's set up
-            your company account.
+            {t(
+              "Give AI agents a spending allowance you control — daily budgets, per-payment limits, and approvals for anything larger. Let's set up your company account.",
+            )}
           </p>
           {error && (
             <div
@@ -173,11 +177,11 @@ export function Onboarding({ onDone }: { onDone: () => void }) {
             disabled={!wallet.connected || busy}
             onClick={createCompanyAccount}
           >
-            {busy ? "Setting up…" : "Create your company account"}
+            {busy ? t("Setting up…") : t("Create your company account")}
           </button>
           {!wallet.connected && (
             <p className="muted" style={{ fontSize: 12, marginTop: 10 }}>
-              Connect a wallet first.
+              {t("Connect a wallet first.")}
             </p>
           )}
         </div>
@@ -187,14 +191,14 @@ export function Onboarding({ onDone }: { onDone: () => void }) {
           style={{ padding: "32px 28px", borderRadius: 18 }}
         >
           <div style={{ fontSize: 40, marginBottom: 8 }}>💵</div>
-          <h2 style={{ margin: "0 0 8px", fontSize: 20 }}>Add funds</h2>
+          <h2 style={{ margin: "0 0 8px", fontSize: 20 }}>{t("Add funds")}</h2>
           <p
             className="muted"
             style={{ fontSize: 14, lineHeight: 1.6, margin: "0 0 18px" }}
           >
-            We've minted 10,000 test USDC to your wallet for devnet testing.
-            Move some into your company account so agents can start spending
-            from it.
+            {t(
+              "We've minted 10,000 test USDC to your wallet for devnet testing. Move some into your company account so agents can start spending from it.",
+            )}
           </p>
           {error && (
             <div
@@ -224,7 +228,7 @@ export function Onboarding({ onDone }: { onDone: () => void }) {
             disabled={busy}
             onClick={addFunds}
           >
-            {busy ? "Adding…" : "Add funds"}
+            {busy ? t("Adding…") : t("Add funds")}
           </button>
         </div>
       ) : (
@@ -233,20 +237,23 @@ export function Onboarding({ onDone }: { onDone: () => void }) {
           style={{ padding: "32px 28px", borderRadius: 18 }}
         >
           <div style={{ fontSize: 40, marginBottom: 8 }}>🎉</div>
-          <h2 style={{ margin: "0 0 8px", fontSize: 20 }}>You're all set</h2>
+          <h2 style={{ margin: "0 0 8px", fontSize: 20 }}>
+            {t("You're all set")}
+          </h2>
           <p
             className="muted"
             style={{ fontSize: 14, lineHeight: 1.6, margin: "0 0 20px" }}
           >
-            Your company account is funded and ready. Add your first agent to
-            give it a spending allowance.
+            {t(
+              "Your company account is funded and ready. Add your first agent to give it a spending allowance.",
+            )}
           </p>
           <button
             className="btn"
             style={{ padding: "10px 20px" }}
             onClick={onDone}
           >
-            Go to overview
+            {t("Go to overview")}
           </button>
         </div>
       )}

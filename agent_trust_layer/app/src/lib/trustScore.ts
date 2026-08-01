@@ -1,4 +1,5 @@
 import type { ReputationAccount } from "./types";
+import type { TranslateFn } from "../i18n";
 
 /**
  * Cosmetic 0–100 "trust score" derived from on-chain reputation counters.
@@ -16,11 +17,11 @@ export function trustScore(rep: ReputationAccount | null): number {
   return Math.max(0, Math.min(100, Math.round(score)));
 }
 
-export function trustLabel(score: number): string {
-  if (score >= 85) return "Excellent";
-  if (score >= 65) return "Good";
-  if (score >= 40) return "Fair";
-  return "Watch closely";
+export function trustLabel(score: number, t: TranslateFn): string {
+  if (score >= 85) return t("Excellent");
+  if (score >= 65) return t("Good");
+  if (score >= 40) return t("Fair");
+  return t("Watch closely");
 }
 
 export function trustColor(score: number): string {

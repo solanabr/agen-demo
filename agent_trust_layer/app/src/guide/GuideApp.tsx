@@ -1,23 +1,27 @@
 import { useState } from "react";
 import { copyToClipboard } from "../lib/format";
 import { GUIDE_INTRO, GUIDE_STEPS, phaseColor, type GuideStep } from "./steps";
+import { useT } from "../i18n";
 
 export function GuideApp() {
+  const { t } = useT();
   return (
     <div style={{ maxWidth: 820 }}>
       <div
         className="card"
         style={{ borderRadius: 18, padding: "24px 26px", marginBottom: 22 }}
       >
-        <h2 style={{ margin: "0 0 10px", fontSize: 20 }}>How we built Agen</h2>
+        <h2 style={{ margin: "0 0 10px", fontSize: 20 }}>
+          {t("How we built Agen")}
+        </h2>
         <p
           className="muted"
           style={{ fontSize: 13.5, lineHeight: 1.6, margin: 0 }}
         >
-          {GUIDE_INTRO}
+          {t(GUIDE_INTRO)}
         </p>
         <p className="muted" style={{ fontSize: 12, margin: "12px 0 0" }}>
-          Distilled from the build journal at{" "}
+          {t("Distilled from the build journal at")}{" "}
           <span className="mono" style={{ color: "var(--text)" }}>
             docs/BUILD-JOURNAL.md
           </span>
@@ -40,7 +44,9 @@ export function GuideApp() {
         className="muted"
         style={{ fontSize: 11.5, marginTop: 20, textAlign: "center" }}
       >
-        Workshop transcripts coming soon — these are the reconstructed prompts.
+        {t(
+          "Workshop transcripts coming soon — these are the reconstructed prompts.",
+        )}
       </div>
     </div>
   );
@@ -55,6 +61,7 @@ function StepRow({
   step: GuideStep;
   last: boolean;
 }) {
+  const { t } = useT();
   const color = phaseColor(step.phase);
   return (
     <div style={{ display: "flex", gap: 16, alignItems: "stretch" }}>
@@ -116,10 +123,10 @@ function StepRow({
           }}
         >
           <span className="pill" style={{ color, borderColor: `${color}55` }}>
-            {step.phase}
+            {t(step.phase)}
           </span>
           <h3 style={{ margin: 0, fontSize: 15.5, fontWeight: 650 }}>
-            {step.title}
+            {t(step.title)}
           </h3>
         </div>
 
@@ -127,7 +134,7 @@ function StepRow({
           className="muted"
           style={{ fontSize: 13, lineHeight: 1.6, margin: "0 0 14px" }}
         >
-          {step.story}
+          {t(step.story)}
         </p>
 
         <PromptBlock prompt={step.prompt} />
@@ -152,9 +159,9 @@ function StepRow({
               letterSpacing: "0.06em",
             }}
           >
-            Tip
+            {t("Tip")}
           </span>
-          <div style={{ marginTop: 3 }}>{step.tip}</div>
+          <div style={{ marginTop: 3 }}>{t(step.tip)}</div>
         </div>
       </div>
     </div>
@@ -162,6 +169,7 @@ function StepRow({
 }
 
 function PromptBlock({ prompt }: { prompt: string }) {
+  const { t, lang } = useT();
   const [copied, setCopied] = useState(false);
 
   const copy = () => {
@@ -171,56 +179,66 @@ function PromptBlock({ prompt }: { prompt: string }) {
   };
 
   return (
-    <div
-      style={{
-        background: "var(--ink)",
-        border: "1px solid var(--hairline)",
-        borderRadius: 8,
-        padding: "12px 14px",
-        display: "flex",
-        gap: 10,
-        alignItems: "flex-start",
-      }}
-    >
-      <span
-        className="mono"
-        aria-hidden
-        style={{ color: "var(--accent)", fontSize: 12.5, lineHeight: 1.6 }}
-      >
-        {">"}
-      </span>
-      <p
-        className="mono"
+    <div>
+      {lang !== "en" && (
+        <div
+          className="muted"
+          style={{ fontSize: 10.5, marginBottom: 5, fontStyle: "italic" }}
+        >
+          {t("prompt in English — paste as-is")}
+        </div>
+      )}
+      <div
         style={{
-          margin: 0,
-          flex: 1,
-          fontSize: 12.5,
-          lineHeight: 1.6,
-          color: "var(--text)",
-          whiteSpace: "pre-wrap",
-          minWidth: 0,
-        }}
-      >
-        {prompt}
-      </p>
-      <button
-        type="button"
-        onClick={copy}
-        title="Copy prompt"
-        className="mono"
-        style={{
-          flexShrink: 0,
-          background: "none",
+          background: "var(--ink)",
           border: "1px solid var(--hairline)",
-          borderRadius: 6,
-          color: copied ? "var(--accent)" : "var(--muted)",
-          fontSize: 10.5,
-          padding: "3px 8px",
-          cursor: "pointer",
+          borderRadius: 8,
+          padding: "12px 14px",
+          display: "flex",
+          gap: 10,
+          alignItems: "flex-start",
         }}
       >
-        {copied ? "copied" : "copy"}
-      </button>
+        <span
+          className="mono"
+          aria-hidden
+          style={{ color: "var(--accent)", fontSize: 12.5, lineHeight: 1.6 }}
+        >
+          {">"}
+        </span>
+        <p
+          className="mono"
+          style={{
+            margin: 0,
+            flex: 1,
+            fontSize: 12.5,
+            lineHeight: 1.6,
+            color: "var(--text)",
+            whiteSpace: "pre-wrap",
+            minWidth: 0,
+          }}
+        >
+          {prompt}
+        </p>
+        <button
+          type="button"
+          onClick={copy}
+          title={t("Copy prompt")}
+          className="mono"
+          style={{
+            flexShrink: 0,
+            background: "none",
+            border: "1px solid var(--hairline)",
+            borderRadius: 6,
+            color: copied ? "var(--accent)" : "var(--muted)",
+            fontSize: 10.5,
+            padding: "3px 8px",
+            cursor: "pointer",
+          }}
+        >
+          {copied ? t("copied") : t("copy")}
+        </button>
+      </div>
     </div>
   );
 }

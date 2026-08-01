@@ -11,6 +11,7 @@ import { Money } from "../studio/ui/Money";
 import { TxResult } from "../components/TxResult";
 import { CampaignsPending } from "./CampaignsPending";
 import { toBaseUnits } from "../lib/format";
+import { useT } from "../i18n";
 
 export function CosignerDirectory({
   data,
@@ -19,6 +20,7 @@ export function CosignerDirectory({
   data: EcosystemData;
   onRegistered: () => void;
 }) {
+  const { t } = useT();
   if (!data.campaignsAvailable)
     return <CampaignsPending what="The co-signer marketplace" />;
 
@@ -26,17 +28,19 @@ export function CosignerDirectory({
     <div style={{ display: "flex", flexDirection: "column", gap: 16 }}>
       <div className="card" style={{ borderRadius: 16, padding: 20 }}>
         <h2 style={{ fontSize: 15, margin: "0 0 4px", fontWeight: 650 }}>
-          Co-signer marketplace
+          {t("Co-signer marketplace")}
         </h2>
         <p className="muted" style={{ fontSize: 12.5, margin: "0 0 16px" }}>
-          Registered co-signers who approve high-value agent spends for a fee.
+          {t(
+            "Registered co-signers who approve high-value agent spends for a fee.",
+          )}
         </p>
 
         {data.cosigners.length === 0 ? (
           <div style={{ textAlign: "center", padding: "24px 0" }}>
             <div style={{ fontSize: 26, marginBottom: 6 }}>🤝</div>
             <div className="muted" style={{ fontSize: 13 }}>
-              No co-signers registered yet.
+              {t("No co-signers registered yet.")}
             </div>
           </div>
         ) : (
@@ -44,11 +48,11 @@ export function CosignerDirectory({
             <table>
               <thead>
                 <tr>
-                  <th>Co-signer</th>
-                  <th>Fee / approval</th>
-                  <th>Approvals</th>
-                  <th>Volume cosigned</th>
-                  <th>Status</th>
+                  <th>{t("Co-signer")}</th>
+                  <th>{t("Fee / approval")}</th>
+                  <th>{t("Approvals")}</th>
+                  <th>{t("Volume cosigned")}</th>
+                  <th>{t("Status")}</th>
                 </tr>
               </thead>
               <tbody>
@@ -82,7 +86,7 @@ export function CosignerDirectory({
                         <span
                           className={`pill ${c.account.active ? "good" : ""}`}
                         >
-                          {c.account.active ? "Active" : "Inactive"}
+                          {c.account.active ? t("Active") : t("Inactive")}
                         </span>
                       </td>
                     </tr>
@@ -103,11 +107,12 @@ function RegisterCosigner({ onRegistered }: { onRegistered: () => void }) {
   const program = useProgram();
   const { publicKey } = useWallet();
   const { loading, sig, error, run } = useTxRunner();
+  const { t } = useT();
   const [fee, setFee] = useState("1");
 
   const submit = () =>
     run(async () => {
-      if (!program || !publicKey) throw new Error("Connect a wallet first.");
+      if (!program || !publicKey) throw new Error(t("Connect a wallet first."));
       const feePerApproval = new BN(toBaseUnits(fee).toString());
       const sigStr = await registerCosigner(program, {
         authority: publicKey,
@@ -120,20 +125,20 @@ function RegisterCosigner({ onRegistered }: { onRegistered: () => void }) {
   return (
     <div className="card" style={{ borderRadius: 16, padding: 20 }}>
       <h3 style={{ margin: "0 0 4px", fontSize: 15, fontWeight: 650 }}>
-        Register as a co-signer
+        {t("Register as a co-signer")}
       </h3>
       <p className="muted" style={{ fontSize: 12.5, margin: "0 0 14px" }}>
-        List your wallet as a paid approver for high-value agent spends.
+        {t("List your wallet as a paid approver for high-value agent spends.")}
       </p>
 
       {!publicKey ? (
         <div className="result-box" style={{ marginTop: 0 }}>
-          Connect a wallet to register.
+          {t("Connect a wallet to register.")}
         </div>
       ) : (
         <>
           <div className="field">
-            <label>Fee per approval (USDC)</label>
+            <label>{t("Fee per approval (USDC)")}</label>
             <input value={fee} onChange={(e) => setFee(e.target.value)} />
           </div>
           <button
@@ -141,7 +146,7 @@ function RegisterCosigner({ onRegistered }: { onRegistered: () => void }) {
             disabled={!program || loading || !fee}
             onClick={submit}
           >
-            {loading ? "Registering…" : "Register"}
+            {loading ? t("Registering…") : t("Register")}
           </button>
         </>
       )}

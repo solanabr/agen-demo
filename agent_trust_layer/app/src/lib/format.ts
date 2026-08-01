@@ -1,6 +1,7 @@
 import { PublicKey } from "@solana/web3.js";
 import BN from "bn.js";
 import { TOKEN_DECIMALS } from "./constants";
+import type { TranslateFn } from "../i18n";
 
 export function truncate(addr: string | PublicKey, chars = 4): string {
   const s = typeof addr === "string" ? addr : addr.toBase58();
@@ -79,16 +80,17 @@ export function formatTimestamp(unixSecs: number | BN): string {
   return new Date(n * 1000).toLocaleString();
 }
 
-export function relativeTime(iso: string): string {
+export function relativeTime(iso: string, t?: TranslateFn): string {
+  const tr: TranslateFn = t ?? ((en) => en);
   const then = new Date(iso).getTime();
-  if (Number.isNaN(then)) return "recently";
+  if (Number.isNaN(then)) return tr("recently");
   const secs = Math.max(0, Math.round((Date.now() - then) / 1000));
-  if (secs < 60) return "just now";
+  if (secs < 60) return tr("just now");
   const mins = Math.round(secs / 60);
-  if (mins < 60) return `${mins}m ago`;
+  if (mins < 60) return tr("{n}m ago", { n: mins });
   const hours = Math.round(mins / 60);
-  if (hours < 24) return `${hours}h ago`;
-  return `${Math.round(hours / 24)}d ago`;
+  if (hours < 24) return tr("{n}h ago", { n: hours });
+  return tr("{n}d ago", { n: Math.round(hours / 24) });
 }
 
 const ANCHOR_ERROR_RE =

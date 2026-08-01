@@ -6,12 +6,14 @@ import { useMint } from "../context/MintContext";
 import { useTxRunner } from "../hooks/useTxRunner";
 import { TxResult } from "./TxResult";
 import { Addr } from "./Addr";
+import { useT } from "../i18n";
 
 export function DevnetSetupPanel() {
   const { connection } = useConnection();
   const wallet = useWallet();
   const { mint, setMint } = useMint();
   const { loading, sig, error, run } = useTxRunner();
+  const { t } = useT();
   const [topUpAmount, setTopUpAmount] = useState("10000");
 
   const handleCreate = () =>
@@ -33,20 +35,20 @@ export function DevnetSetupPanel() {
 
   return (
     <div className="card">
-      <h3>Devnet test mint</h3>
+      <h3>{t("Devnet test mint")}</h3>
       <p className="card-desc">
-        Creates a fresh 6-decimal SPL mint (mint authority = your wallet), your
-        ATA, and mints 10,000 test tokens. All later forms default to this mint
-        so you can exercise the full flow without real USDC.
+        {t(
+          "Creates a fresh 6-decimal SPL mint (mint authority = your wallet), your ATA, and mints 10,000 test tokens. All later forms default to this mint so you can exercise the full flow without real USDC.",
+        )}
       </p>
 
       {mint ? (
         <div className="pill good" style={{ marginBottom: 10 }}>
-          active mint <Addr value={mint} chars={6} />
+          {t("active mint")} <Addr value={mint} chars={6} />
         </div>
       ) : (
         <div className="pill warn" style={{ marginBottom: 10 }}>
-          no test mint yet
+          {t("no test mint yet")}
         </div>
       )}
 
@@ -56,7 +58,7 @@ export function DevnetSetupPanel() {
           disabled={!wallet.connected || loading}
           onClick={handleCreate}
         >
-          {loading ? "Working…" : "Create new test mint + mint 10,000"}
+          {loading ? t("Working…") : t("Create new test mint + mint 10,000")}
         </button>
       </div>
 
@@ -65,24 +67,24 @@ export function DevnetSetupPanel() {
           <input
             value={topUpAmount}
             onChange={(e) => setTopUpAmount(e.target.value)}
-            placeholder="amount"
+            placeholder={t("amount")}
           />
           <button
             className="btn secondary"
             disabled={!wallet.connected || loading}
             onClick={handleTopUp}
           >
-            Top up
+            {t("Top up")}
           </button>
         </div>
       )}
 
       <div className="field" style={{ marginTop: 10 }}>
-        <label>Or use an existing mint</label>
+        <label>{t("Or use an existing mint")}</label>
         <input
           value={mint}
           onChange={(e) => setMint(e.target.value)}
-          placeholder="mint pubkey"
+          placeholder={t("mint pubkey")}
         />
       </div>
 

@@ -12,17 +12,19 @@ import {
 } from "../../../lib/pda";
 import { useMint } from "../../../context/MintContext";
 import { TxResult } from "../../TxResult";
+import { useT } from "../../../i18n";
 
 export function CloseCompartmentCard() {
   const program = useProgram();
   const { publicKey } = useWallet();
   const { mint } = useMint();
   const { loading, sig, error, run } = useTxRunner();
+  const { t } = useT();
   const [agentAuthority, setAgentAuthority] = useState("");
 
   const submit = () =>
     run(async () => {
-      if (!program || !publicKey) throw new Error("Connect a wallet first.");
+      if (!program || !publicKey) throw new Error(t("Connect a wallet first."));
       const mintPk = new PublicKey(mint);
       const agentPk = new PublicKey(agentAuthority);
       const [treasury] = treasuryPda(publicKey);
@@ -49,14 +51,14 @@ export function CloseCompartmentCard() {
 
   return (
     <div className="card">
-      <h3>Close compartment</h3>
+      <h3>{t("Close compartment")}</h3>
       <p className="card-desc">
-        Sweeps residual compartment balance back to treasury and closes the
-        compartment + policy (reputation record is preserved). Org authority
-        only.
+        {t(
+          "Sweeps residual compartment balance back to treasury and closes the compartment + policy (reputation record is preserved). Org authority only.",
+        )}
       </p>
       <div className="field">
-        <label>Agent authority pubkey</label>
+        <label>{t("Agent authority pubkey")}</label>
         <input
           value={agentAuthority}
           onChange={(e) => setAgentAuthority(e.target.value)}
@@ -67,7 +69,7 @@ export function CloseCompartmentCard() {
         disabled={!program || loading || !agentAuthority || !mint}
         onClick={submit}
       >
-        {loading ? "Sending…" : "Close compartment"}
+        {loading ? t("Sending…") : t("Close compartment")}
       </button>
       <TxResult sig={sig} error={error} />
     </div>

@@ -7,17 +7,19 @@ import { usePolicyForm } from "../../../hooks/usePolicyForm";
 import { treasuryPda, compartmentPda, policyPda } from "../../../lib/pda";
 import { TxResult } from "../../TxResult";
 import { PolicyFields } from "../PolicyFields";
+import { useT } from "../../../i18n";
 
 export function SetPolicyCard() {
   const program = useProgram();
   const { publicKey } = useWallet();
   const { loading, sig, error, run } = useTxRunner();
+  const { t } = useT();
   const [agentAuthority, setAgentAuthority] = useState("");
   const form = usePolicyForm(publicKey?.toBase58() ?? "");
 
   const submit = () =>
     run(async () => {
-      if (!program || !publicKey) throw new Error("Connect a wallet first.");
+      if (!program || !publicKey) throw new Error(t("Connect a wallet first."));
       const agentPk = new PublicKey(agentAuthority);
       const [treasury] = treasuryPda(publicKey);
       const [compartment] = compartmentPda(treasury, agentPk);
@@ -35,12 +37,12 @@ export function SetPolicyCard() {
 
   return (
     <div className="card">
-      <h3>Set policy</h3>
+      <h3>{t("Set policy")}</h3>
       <p className="card-desc">
-        Updates an existing compartment's policy. Org authority only.
+        {t("Updates an existing compartment's policy. Org authority only.")}
       </p>
       <div className="field">
-        <label>Agent authority pubkey</label>
+        <label>{t("Agent authority pubkey")}</label>
         <input
           value={agentAuthority}
           onChange={(e) => setAgentAuthority(e.target.value)}
@@ -52,7 +54,7 @@ export function SetPolicyCard() {
         disabled={!program || loading || !agentAuthority}
         onClick={submit}
       >
-        {loading ? "Sending…" : "Update policy"}
+        {loading ? t("Sending…") : t("Update policy")}
       </button>
       <TxResult sig={sig} error={error} />
     </div>

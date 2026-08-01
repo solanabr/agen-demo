@@ -3,6 +3,8 @@ import { MintProvider } from "./context/MintContext";
 import { ExplorerApp } from "./explorer/ExplorerApp";
 import { PROGRAM_ID, explorerAddr } from "./lib/constants";
 import { Addr } from "./components/Addr";
+import { LanguageSwitcher } from "./components/LanguageSwitcher";
+import { useT } from "./i18n";
 
 // Explore is the landing view (eager); the rest split into their own chunks —
 // Studio drags in the wallet-adapter signing surface, so it benefits most.
@@ -27,6 +29,7 @@ function App() {
   // Explore is the landing view: it's fully wallet-less (read-only program via
   // useReadOnlyProgram), so first paint shows live network state for everyone.
   const [mode, setMode] = useState<Mode>("explore");
+  const { t } = useT();
 
   return (
     <MintProvider>
@@ -62,7 +65,7 @@ function App() {
                 Agen
               </span>
               <span className="muted" style={{ fontSize: 12 }}>
-                trust layer for AI agents · devnet
+                {t("trust layer for AI agents · devnet")}
               </span>
             </div>
             {mode === "advanced" && (
@@ -70,7 +73,7 @@ function App() {
                 className="mono muted"
                 style={{ fontSize: 10.5, marginTop: 4 }}
               >
-                program{" "}
+                {t("program")}{" "}
                 <a
                   href={explorerAddr(PROGRAM_ID.toBase58())}
                   target="_blank"
@@ -92,6 +95,7 @@ function App() {
             }}
           >
             <ModeToggle mode={mode} onChange={setMode} />
+            <LanguageSwitcher />
             <Suspense fallback={<WalletBarFallback />}>
               <WalletBar />
             </Suspense>
@@ -129,12 +133,13 @@ function WalletBarFallback() {
 }
 
 function ModeLoading() {
+  const { t } = useT();
   return (
     <div
       className="muted"
       style={{ textAlign: "center", padding: "80px 20px", fontSize: 13 }}
     >
-      Loading…
+      {t("Loading…")}
     </div>
   );
 }
@@ -146,10 +151,11 @@ function ModeToggle({
   mode: Mode;
   onChange: (m: Mode) => void;
 }) {
+  const { t } = useT();
   return (
     <div
       role="tablist"
-      aria-label="View mode"
+      aria-label={t("View mode")}
       style={{
         display: "flex",
         border: "1px solid var(--hairline)",
@@ -177,12 +183,12 @@ function ModeToggle({
           }}
         >
           {m === "studio"
-            ? "Simple"
+            ? t("Simple")
             : m === "explore"
-              ? "Explore"
+              ? t("Explore")
               : m === "guide"
-                ? "How we built it"
-                : "Advanced"}
+                ? t("How we built it")
+                : t("Advanced")}
         </button>
       ))}
     </div>

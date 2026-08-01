@@ -1,3 +1,5 @@
+import { useT } from "../../i18n";
+
 export function ProgressRing({
   fraction,
   size = 96,
@@ -7,6 +9,7 @@ export function ProgressRing({
   size?: number;
   tone?: "good" | "warn" | "crit";
 }) {
+  const { t } = useT();
   const pct = Math.max(0, Math.min(100, fraction * 100));
   const color =
     tone === "crit"
@@ -43,7 +46,7 @@ export function ProgressRing({
           {Math.round(pct)}%
         </span>
         <span className="muted" style={{ fontSize: 9 }}>
-          of daily
+          {t("of daily")}
         </span>
       </div>
     </div>

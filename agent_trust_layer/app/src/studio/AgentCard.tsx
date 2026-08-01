@@ -11,6 +11,7 @@ import { Money } from "./ui/Money";
 import { CopyAddress } from "./ui/CopyAddress";
 import { getStudioAgent } from "../lib/agentKeys";
 import type { CompartmentAccount } from "../lib/types";
+import { useT } from "../i18n";
 
 export function AgentCard({
   compartmentPk,
@@ -21,6 +22,7 @@ export function AgentCard({
   account: CompartmentAccount;
   onOpen: () => void;
 }) {
+  const { t } = useT();
   const { policy } = usePolicy(compartmentPk);
   const { pending } = usePendingForCompartment(compartmentPk);
   const { reputation } = useReputation(account.agentAuthority);
@@ -37,8 +39,8 @@ export function AgentCard({
 
   const status =
     pending.length > 0
-      ? { label: "Needs approval", cls: "warn" }
-      : { label: "Active", cls: "good" };
+      ? { label: t("Needs approval"), cls: "warn" }
+      : { label: t("Active"), cls: "good" };
 
   return (
     <button
@@ -82,7 +84,7 @@ export function AgentCard({
             marginBottom: 5,
           }}
         >
-          <span className="muted">Spent today</span>
+          <span className="muted">{t("Spent today")}</span>
           <span className="tnum">
             {policy ? (
               <>
@@ -105,20 +107,20 @@ export function AgentCard({
         }}
       >
         <div style={{ fontSize: 11.5 }} className="muted">
-          Trust score
+          {t("Trust score")}
         </div>
         <div
           style={{ fontSize: 13, fontWeight: 650, color: trustColor(score) }}
         >
           {score}{" "}
           <span className="muted" style={{ fontWeight: 400, fontSize: 11 }}>
-            · {trustLabel(score)}
+            · {trustLabel(score, t)}
           </span>
         </div>
       </div>
 
       <div className="hairline-top" style={{ paddingTop: 10, fontSize: 11.5 }}>
-        <span className="muted">Funded </span>
+        <span className="muted">{t("Funded")} </span>
         <Money amount={account.totalFunded} />
       </div>
     </button>

@@ -9,17 +9,19 @@ import { treasuryPda, ataFor } from "../../../lib/pda";
 import { useMint } from "../../../context/MintContext";
 import { toBaseUnits } from "../../../lib/format";
 import { TxResult } from "../../TxResult";
+import { useT } from "../../../i18n";
 
 export function DepositCard() {
   const program = useProgram();
   const { publicKey } = useWallet();
   const { mint } = useMint();
   const { loading, sig, error, run } = useTxRunner();
+  const { t } = useT();
   const [amount, setAmount] = useState("500");
 
   const submit = () =>
     run(async () => {
-      if (!program || !publicKey) throw new Error("Connect a wallet first.");
+      if (!program || !publicKey) throw new Error(t("Connect a wallet first."));
       const mintPk = new PublicKey(mint);
       const [treasury] = treasuryPda(publicKey);
       const treasuryAta = ataFor(mintPk, treasury, true);
@@ -41,12 +43,14 @@ export function DepositCard() {
 
   return (
     <div className="card">
-      <h3>Deposit</h3>
+      <h3>{t("Deposit")}</h3>
       <p className="card-desc">
-        Moves test tokens from your wallet's ATA into the org treasury ATA.
+        {t(
+          "Moves test tokens from your wallet's ATA into the org treasury ATA.",
+        )}
       </p>
       <div className="field">
-        <label>Amount (tokens)</label>
+        <label>{t("Amount (tokens)")}</label>
         <input value={amount} onChange={(e) => setAmount(e.target.value)} />
       </div>
       <button
@@ -54,7 +58,7 @@ export function DepositCard() {
         disabled={!program || loading || !mint}
         onClick={submit}
       >
-        {loading ? "Sending…" : "Deposit"}
+        {loading ? t("Sending…") : t("Deposit")}
       </button>
       <TxResult sig={sig} error={error} />
     </div>

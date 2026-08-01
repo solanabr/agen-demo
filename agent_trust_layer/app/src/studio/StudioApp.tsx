@@ -8,6 +8,7 @@ import { AgentDetail } from "./AgentDetail";
 import { ApprovalsInbox } from "./ApprovalsInbox";
 import { ActivityFeed } from "./ActivityFeed";
 import { PublicKey } from "@solana/web3.js";
+import { useT } from "../i18n";
 
 type Screen =
   | { name: "home" }
@@ -17,6 +18,7 @@ type Screen =
   | { name: "activity" };
 
 export function StudioApp() {
+  const { t } = useT();
   const { publicKey, connected } = useWallet();
   const { treasury, loading, refresh } = useTreasury(publicKey ?? null);
   const [screen, setScreen] = useState<Screen>({ name: "home" });
@@ -26,9 +28,13 @@ export function StudioApp() {
     return (
       <div style={{ textAlign: "center", padding: "80px 20px" }}>
         <div style={{ fontSize: 42, marginBottom: 10 }}>👋</div>
-        <h2 style={{ margin: "0 0 6px" }}>Connect a wallet to get started</h2>
+        <h2 style={{ margin: "0 0 6px" }}>
+          {t("Connect a wallet to get started")}
+        </h2>
         <p className="muted" style={{ fontSize: 13.5 }}>
-          Your wallet is your company account — connect one to set up Agen.
+          {t(
+            "Your wallet is your company account — connect one to set up Agen.",
+          )}
         </p>
       </div>
     );
@@ -48,17 +54,17 @@ export function StudioApp() {
   const nav = (
     <div style={{ display: "flex", gap: 6, marginBottom: 18 }}>
       <NavButton
-        label="Overview"
+        label={t("Overview")}
         active={screen.name === "home" || screen.name === "agent"}
         onClick={() => setScreen({ name: "home" })}
       />
       <NavButton
-        label="Approvals"
+        label={t("Approvals")}
         active={screen.name === "approvals"}
         onClick={() => setScreen({ name: "approvals" })}
       />
       <NavButton
-        label="Activity"
+        label={t("Activity")}
         active={screen.name === "activity"}
         onClick={() => setScreen({ name: "activity" })}
       />

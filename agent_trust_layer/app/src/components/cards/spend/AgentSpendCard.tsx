@@ -15,19 +15,21 @@ import {
 import { useMint } from "../../../context/MintContext";
 import { toBaseUnits } from "../../../lib/format";
 import { TxResult } from "../../TxResult";
+import { useT } from "../../../i18n";
 
 export function AgentSpendCard() {
   const program = useProgram();
   const { publicKey } = useWallet();
   const { mint } = useMint();
   const { loading, sig, error, run } = useTxRunner();
+  const { t } = useT();
   const [orgAuthority, setOrgAuthority] = useState("");
   const [destinationOwner, setDestinationOwner] = useState("");
   const [amount, setAmount] = useState("10");
 
   const submit = () =>
     run(async () => {
-      if (!program || !publicKey) throw new Error("Connect a wallet first.");
+      if (!program || !publicKey) throw new Error(t("Connect a wallet first."));
       const mintPk = new PublicKey(mint);
       const orgPk = new PublicKey(orgAuthority);
       const destOwnerPk = new PublicKey(destinationOwner);
@@ -56,30 +58,28 @@ export function AgentSpendCard() {
 
   return (
     <div className="card">
-      <h3>Agent spend</h3>
+      <h3>{t("Agent spend")}</h3>
       <p className="card-desc">
-        Your connected wallet acts as the agent authority (signer). Routine
-        policy blocks (over max/tx, over rolling cap, not allowlisted) do NOT
-        revert — they succeed as a recorded, blocked AuditEvent (see live feed
-        below). Amounts above the approval threshold will error — use "Request
-        human approval" instead.
+        {t(
+          'Your connected wallet acts as the agent authority (signer). Routine policy blocks (over max/tx, over rolling cap, not allowlisted) do NOT revert — they succeed as a recorded, blocked AuditEvent (see live feed below). Amounts above the approval threshold will error — use "Request human approval" instead.',
+        )}
       </p>
       <div className="field">
-        <label>Org authority pubkey (treasury owner)</label>
+        <label>{t("Org authority pubkey (treasury owner)")}</label>
         <input
           value={orgAuthority}
           onChange={(e) => setOrgAuthority(e.target.value)}
         />
       </div>
       <div className="field">
-        <label>Destination owner wallet</label>
+        <label>{t("Destination owner wallet")}</label>
         <input
           value={destinationOwner}
           onChange={(e) => setDestinationOwner(e.target.value)}
         />
       </div>
       <div className="field">
-        <label>Amount (tokens)</label>
+        <label>{t("Amount (tokens)")}</label>
         <input value={amount} onChange={(e) => setAmount(e.target.value)} />
       </div>
       <button
@@ -89,7 +89,7 @@ export function AgentSpendCard() {
         }
         onClick={submit}
       >
-        {loading ? "Sending…" : "Spend"}
+        {loading ? t("Sending…") : t("Spend")}
       </button>
       <TxResult sig={sig} error={error} />
     </div>

@@ -17,6 +17,7 @@ import {
   ataFor,
 } from "../lib/pda";
 import { toBaseUnits, decodeAnchorError } from "../lib/format";
+import { useT } from "../i18n";
 
 export function AddAgentFlow({
   onCreated,
@@ -25,6 +26,7 @@ export function AddAgentFlow({
   onCreated: (agentPubkey: string) => void;
   onCancel: () => void;
 }) {
+  const { t } = useT();
   const program = useProgram();
   const { publicKey } = useWallet();
   const { mint } = useMint();
@@ -42,12 +44,12 @@ export function AddAgentFlow({
     setError(null);
     if (!program || !publicKey || !mint) {
       setError(
-        "Connect a wallet and make sure your company account is funded.",
+        t("Connect a wallet and make sure your company account is funded."),
       );
       return;
     }
     if (!name.trim()) {
-      setError("Give your agent a name.");
+      setError(t("Give your agent a name."));
       return;
     }
     setBusy(true);
@@ -120,31 +122,31 @@ export function AddAgentFlow({
       className="card"
       style={{ maxWidth: 480, margin: "0 auto", borderRadius: 16, padding: 24 }}
     >
-      <h2 style={{ margin: "0 0 4px", fontSize: 18 }}>Add an agent</h2>
+      <h2 style={{ margin: "0 0 4px", fontSize: 18 }}>{t("Add an agent")}</h2>
       <p className="muted" style={{ fontSize: 13, margin: "0 0 20px" }}>
-        Give it a name and set the spending rules it has to follow.
+        {t("Give it a name and set the spending rules it has to follow.")}
       </p>
 
       <div className="field">
-        <label>Agent name</label>
+        <label>{t("Agent name")}</label>
         <input
           value={name}
           onChange={(e) => setName(e.target.value)}
-          placeholder="e.g. Support Bot"
+          placeholder={t("e.g. Support Bot")}
           style={{ fontFamily: "var(--sans)" }}
         />
       </div>
 
       <div className="row">
         <div className="field">
-          <label>Daily budget (USDC)</label>
+          <label>{t("Daily budget (USDC)")}</label>
           <input
             value={dailyBudget}
             onChange={(e) => setDailyBudget(e.target.value)}
           />
         </div>
         <div className="field">
-          <label>Max per payment (USDC)</label>
+          <label>{t("Max per payment (USDC)")}</label>
           <input
             value={maxPerPayment}
             onChange={(e) => setMaxPerPayment(e.target.value)}
@@ -153,7 +155,7 @@ export function AddAgentFlow({
       </div>
 
       <div className="field">
-        <label>Require my approval above (USDC)</label>
+        <label>{t("Require my approval above (USDC)")}</label>
         <input
           value={approveOver}
           onChange={(e) => setApproveOver(e.target.value)}
@@ -161,7 +163,7 @@ export function AddAgentFlow({
       </div>
 
       <div className="field">
-        <label>Starting allowance (USDC, optional)</label>
+        <label>{t("Starting allowance (USDC, optional)")}</label>
         <input
           value={startingAllowance}
           onChange={(e) => setStartingAllowance(e.target.value)}
@@ -169,11 +171,13 @@ export function AddAgentFlow({
       </div>
 
       <div className="field">
-        <label>Allowed recipients (optional — leave blank to allow any)</label>
+        <label>
+          {t("Allowed recipients (optional — leave blank to allow any)")}
+        </label>
         <input
           value={recipients}
           onChange={(e) => setRecipients(e.target.value)}
-          placeholder="comma-separated wallet addresses"
+          placeholder={t("comma-separated wallet addresses")}
         />
       </div>
 
@@ -181,7 +185,7 @@ export function AddAgentFlow({
 
       <div style={{ display: "flex", gap: 10, marginTop: 16 }}>
         <button className="btn secondary" onClick={onCancel} disabled={busy}>
-          Cancel
+          {t("Cancel")}
         </button>
         <button
           className="btn"
@@ -189,7 +193,7 @@ export function AddAgentFlow({
           disabled={busy}
           style={{ flex: 1 }}
         >
-          {busy ? "Creating…" : "Add agent"}
+          {busy ? t("Creating…") : t("Add agent")}
         </button>
       </div>
     </div>

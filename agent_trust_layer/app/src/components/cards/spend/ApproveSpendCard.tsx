@@ -16,12 +16,14 @@ import {
 import { useMint } from "../../../context/MintContext";
 import { formatTokenAmount, decodeAnchorError } from "../../../lib/format";
 import { TxResult } from "../../TxResult";
+import { useT } from "../../../i18n";
 
 export function ApproveSpendCard() {
   const program = useProgram();
   const { publicKey } = useWallet();
   const { mint } = useMint();
   const { loading, sig, error, run } = useTxRunner();
+  const { t } = useT();
   const [orgAuthority, setOrgAuthority] = useState("");
   const [agentAuthority, setAgentAuthority] = useState("");
   const [nonce, setNonce] = useState("");
@@ -33,7 +35,7 @@ export function ApproveSpendCard() {
     setLoadError(null);
     setLoadedAmount(null);
     try {
-      if (!program) throw new Error("Connect a wallet first.");
+      if (!program) throw new Error(t("Connect a wallet first."));
       const orgPk = new PublicKey(orgAuthority);
       const agentPk = new PublicKey(agentAuthority);
       const [treasury] = treasuryPda(orgPk);
@@ -49,7 +51,7 @@ export function ApproveSpendCard() {
 
   const submit = () =>
     run(async () => {
-      if (!program || !publicKey) throw new Error("Connect a wallet first.");
+      if (!program || !publicKey) throw new Error(t("Connect a wallet first."));
       const mintPk = new PublicKey(mint);
       const orgPk = new PublicKey(orgAuthority);
       const agentPk = new PublicKey(agentAuthority);
@@ -82,23 +84,25 @@ export function ApproveSpendCard() {
 
   return (
     <div className="card">
-      <h3>Approve spend</h3>
+      <h3>{t("Approve spend")}</h3>
       <p className="card-desc">
-        Settles a pending above-threshold spend and closes it. This dashboard
-        requires your connected wallet to be <em>all three</em> of
-        rent_destination, human_cosigner and agent_authority — set
-        human_cosigner to your own wallet when creating the policy to test this
-        flow single-handedly.
+        {t(
+          "Settles a pending above-threshold spend and closes it. This dashboard requires your connected wallet to be",
+        )}{" "}
+        <em>{t("all three")}</em>{" "}
+        {t(
+          "of rent_destination, human_cosigner and agent_authority — set human_cosigner to your own wallet when creating the policy to test this flow single-handedly.",
+        )}
       </p>
       <div className="field">
-        <label>Org authority pubkey (treasury owner)</label>
+        <label>{t("Org authority pubkey (treasury owner)")}</label>
         <input
           value={orgAuthority}
           onChange={(e) => setOrgAuthority(e.target.value)}
         />
       </div>
       <div className="field">
-        <label>Agent authority pubkey</label>
+        <label>{t("Agent authority pubkey")}</label>
         <input
           value={agentAuthority}
           onChange={(e) => setAgentAuthority(e.target.value)}
@@ -106,7 +110,7 @@ export function ApproveSpendCard() {
       </div>
       <div className="row">
         <div className="field">
-          <label>Nonce</label>
+          <label>{t("Nonce")}</label>
           <input value={nonce} onChange={(e) => setNonce(e.target.value)} />
         </div>
         <div
@@ -118,18 +122,18 @@ export function ApproveSpendCard() {
             onClick={loadPending}
             type="button"
           >
-            Load pending
+            {t("Load pending")}
           </button>
         </div>
       </div>
       {loadedAmount && (
         <div className="pill good" style={{ marginBottom: 8 }}>
-          amount: {loadedAmount}
+          {t("amount:")} {loadedAmount}
         </div>
       )}
       {loadError && <div className="result-box err">{loadError}</div>}
       <div className="field">
-        <label>Destination owner wallet</label>
+        <label>{t("Destination owner wallet")}</label>
         <input
           value={destinationOwner}
           onChange={(e) => setDestinationOwner(e.target.value)}
@@ -148,7 +152,7 @@ export function ApproveSpendCard() {
         }
         onClick={submit}
       >
-        {loading ? "Sending…" : "Approve + settle"}
+        {loading ? t("Sending…") : t("Approve + settle")}
       </button>
       <TxResult sig={sig} error={error} />
     </div>

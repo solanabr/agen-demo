@@ -12,6 +12,7 @@ import {
 } from "../../../lib/pda";
 import { toBaseUnits } from "../../../lib/format";
 import { TxResult } from "../../TxResult";
+import { useT } from "../../../i18n";
 
 function randomNonce(): string {
   return (
@@ -24,6 +25,7 @@ export function RequestHumanApprovalCard() {
   const program = useProgram();
   const { publicKey } = useWallet();
   const { loading, sig, error, run } = useTxRunner();
+  const { t } = useT();
   const [orgAuthority, setOrgAuthority] = useState("");
   const [destinationOwner, setDestinationOwner] = useState("");
   const [amount, setAmount] = useState("500");
@@ -31,7 +33,7 @@ export function RequestHumanApprovalCard() {
 
   const submit = () =>
     run(async () => {
-      if (!program || !publicKey) throw new Error("Connect a wallet first.");
+      if (!program || !publicKey) throw new Error(t("Connect a wallet first."));
       const orgPk = new PublicKey(orgAuthority);
       const destOwnerPk = new PublicKey(destinationOwner);
       const [treasury] = treasuryPda(orgPk);
@@ -56,21 +58,21 @@ export function RequestHumanApprovalCard() {
 
   return (
     <div className="card">
-      <h3>Request human approval</h3>
+      <h3>{t("Request human approval")}</h3>
       <p className="card-desc">
-        Stages an above-threshold spend for human co-signature. Your wallet acts
-        as the agent authority + payer. Note the nonce — you'll need it to
-        approve.
+        {t(
+          "Stages an above-threshold spend for human co-signature. Your wallet acts as the agent authority + payer. Note the nonce — you'll need it to approve.",
+        )}
       </p>
       <div className="field">
-        <label>Org authority pubkey (treasury owner)</label>
+        <label>{t("Org authority pubkey (treasury owner)")}</label>
         <input
           value={orgAuthority}
           onChange={(e) => setOrgAuthority(e.target.value)}
         />
       </div>
       <div className="field">
-        <label>Destination owner wallet</label>
+        <label>{t("Destination owner wallet")}</label>
         <input
           value={destinationOwner}
           onChange={(e) => setDestinationOwner(e.target.value)}
@@ -78,11 +80,11 @@ export function RequestHumanApprovalCard() {
       </div>
       <div className="row">
         <div className="field">
-          <label>Amount (tokens)</label>
+          <label>{t("Amount (tokens)")}</label>
           <input value={amount} onChange={(e) => setAmount(e.target.value)} />
         </div>
         <div className="field">
-          <label>Nonce</label>
+          <label>{t("Nonce")}</label>
           <input value={nonce} onChange={(e) => setNonce(e.target.value)} />
         </div>
       </div>
@@ -91,7 +93,7 @@ export function RequestHumanApprovalCard() {
         disabled={!program || loading || !orgAuthority || !destinationOwner}
         onClick={submit}
       >
-        {loading ? "Sending…" : "Request approval"}
+        {loading ? t("Sending…") : t("Request approval")}
       </button>
       <TxResult sig={sig} error={error} />
     </div>

@@ -12,8 +12,10 @@ import { runApproveSpend } from "../lib/actions";
 import { formatTokenAmount, decodeAnchorError } from "../lib/format";
 import { getStudioAgent } from "../lib/agentKeys";
 import { Avatar, friendlyNameOf } from "./ui/Avatar";
+import { useT } from "../i18n";
 
 export function ApprovalsInbox({ orgAuthority }: { orgAuthority: PublicKey }) {
+  const { t } = useT();
   const program = useProgram();
   const { publicKey } = useWallet();
   const { mint } = useMint();
@@ -37,9 +39,9 @@ export function ApprovalsInbox({ orgAuthority }: { orgAuthority: PublicKey }) {
     setBusySig(pendingPk.toBase58());
     try {
       if (!program || !publicKey || !mint)
-        throw new Error("Connect a wallet first.");
+        throw new Error(t("Connect a wallet first."));
       const compartmentAccount = compartmentByPubkey.get(compartmentPk);
-      if (!compartmentAccount) throw new Error("Agent not found.");
+      if (!compartmentAccount) throw new Error(t("Agent not found."));
       await runApproveSpend(
         program,
         publicKey,
@@ -60,11 +62,12 @@ export function ApprovalsInbox({ orgAuthority }: { orgAuthority: PublicKey }) {
   return (
     <div className="card" style={{ borderRadius: 16, padding: 20 }}>
       <h2 style={{ fontSize: 15, margin: "0 0 4px", fontWeight: 650 }}>
-        Approvals
+        {t("Approvals")}
       </h2>
       <p className="muted" style={{ fontSize: 12.5, margin: "0 0 16px" }}>
-        Payments above an agent's approval threshold wait here for your
-        sign-off.
+        {t(
+          "Payments above an agent's approval threshold wait here for your sign-off.",
+        )}
       </p>
 
       {error && (
@@ -77,7 +80,7 @@ export function ApprovalsInbox({ orgAuthority }: { orgAuthority: PublicKey }) {
         <div style={{ textAlign: "center", padding: "24px 0" }}>
           <div style={{ fontSize: 26, marginBottom: 6 }}>✅</div>
           <div className="muted" style={{ fontSize: 13 }}>
-            Nothing needs your approval.
+            {t("Nothing needs your approval.")}
           </div>
         </div>
       ) : (
@@ -105,8 +108,9 @@ export function ApprovalsInbox({ orgAuthority }: { orgAuthority: PublicKey }) {
               >
                 <Avatar pubkey={agentPubkey} size={30} />
                 <div style={{ flex: 1, fontSize: 13, lineHeight: 1.4 }}>
-                  <strong>{agentName}</strong> wants to pay{" "}
-                  <strong className="tnum">{amount} USDC</strong> to {destName}.
+                  <strong>{agentName}</strong> {t("wants to pay")}{" "}
+                  <strong className="tnum">{amount} USDC</strong> {t("to")}{" "}
+                  {destName}.
                 </div>
                 <button
                   className="btn"
@@ -119,7 +123,7 @@ export function ApprovalsInbox({ orgAuthority }: { orgAuthority: PublicKey }) {
                     )
                   }
                 >
-                  {isBusy ? "Approving…" : "Approve"}
+                  {isBusy ? t("Approving…") : t("Approve")}
                 </button>
               </div>
             );

@@ -10,6 +10,7 @@ import {
 import { ataFor } from "../lib/pda";
 import { Money } from "./ui/Money";
 import { AgentCard } from "./AgentCard";
+import { useT } from "../i18n";
 
 export function Home({
   orgAuthority,
@@ -24,6 +25,7 @@ export function Home({
   onOpenApprovals: () => void;
   onOpenActivity: () => void;
 }) {
+  const { t } = useT();
   const { treasury, treasuryPk } = useTreasury(orgAuthority);
   const treasuryAta = useMemo(
     () =>
@@ -52,28 +54,33 @@ export function Home({
       >
         <div>
           <div className="muted" style={{ fontSize: 12, marginBottom: 6 }}>
-            Company balance
+            {t("Company balance")}
           </div>
           <Money amount={balance} big />
         </div>
         <div style={{ display: "flex", gap: 22 }}>
           <Tile
-            label="Agents"
+            label={t("Agents")}
             value={compartments.length}
             onClick={undefined}
           />
           <Tile
-            label="Needs approval"
+            label={t("Needs approval")}
             value={pending.length}
             onClick={onOpenApprovals}
             tone={pending.length > 0 ? "warn" : undefined}
           />
           <Tile
-            label="Spent this period"
+            label={t("Spent this period")}
             value={(Number(spentThisPeriod) / 1e6).toLocaleString()}
             onClick={undefined}
           />
-          <Tile label="Activity" value="View" onClick={onOpenActivity} isLink />
+          <Tile
+            label={t("Activity")}
+            value={t("View")}
+            onClick={onOpenActivity}
+            isLink
+          />
         </div>
       </div>
 
@@ -86,10 +93,10 @@ export function Home({
         }}
       >
         <h2 style={{ fontSize: 15, margin: 0, fontWeight: 650 }}>
-          Your agents
+          {t("Your agents")}
         </h2>
         <button className="btn" onClick={onAddAgent}>
-          ＋ Add agent
+          ＋ {t("Add agent")}
         </button>
       </div>
 
@@ -99,12 +106,14 @@ export function Home({
           style={{ borderRadius: 16, padding: 28, textAlign: "center" }}
         >
           <div style={{ fontSize: 32, marginBottom: 8 }}>🤖</div>
-          <div style={{ fontWeight: 600, marginBottom: 4 }}>No agents yet</div>
+          <div style={{ fontWeight: 600, marginBottom: 4 }}>
+            {t("No agents yet")}
+          </div>
           <p className="muted" style={{ fontSize: 13, margin: "0 0 16px" }}>
-            Add your first AI agent and give it a spending allowance.
+            {t("Add your first AI agent and give it a spending allowance.")}
           </p>
           <button className="btn" onClick={onAddAgent}>
-            ＋ Add agent
+            ＋ {t("Add agent")}
           </button>
         </div>
       ) : (

@@ -5,6 +5,7 @@ import { Avatar } from "./ui/Avatar";
 import { getStudioAgent } from "../lib/agentKeys";
 import { explorerTx } from "../lib/constants";
 import { formatTimestamp } from "../lib/format";
+import { useT } from "../i18n";
 
 export function ActivityFeed({
   agentFilter,
@@ -14,6 +15,7 @@ export function ActivityFeed({
   title?: string;
 }) {
   const { events, live } = useAuditEvents(agentFilter);
+  const { t } = useT();
 
   return (
     <div className="card" style={{ borderRadius: 16, padding: 20 }}>
@@ -25,20 +27,20 @@ export function ActivityFeed({
           marginBottom: 4,
         }}
       >
-        <h2 style={{ fontSize: 15, margin: 0, fontWeight: 650 }}>{title}</h2>
+        <h2 style={{ fontSize: 15, margin: 0, fontWeight: 650 }}>{t(title)}</h2>
         <span className={`pill ${live ? "good" : ""}`}>
-          {live ? "live" : "connecting…"}
+          {live ? t("live") : t("connecting…")}
         </span>
       </div>
       <p className="muted" style={{ fontSize: 12.5, margin: "0 0 16px" }}>
-        Every payment attempt your agents make, in plain terms.
+        {t("Every payment attempt your agents make, in plain terms.")}
       </p>
 
       {events.length === 0 ? (
         <div style={{ textAlign: "center", padding: "24px 0" }}>
           <div style={{ fontSize: 26, marginBottom: 6 }}>📭</div>
           <div className="muted" style={{ fontSize: 13 }}>
-            No activity yet.
+            {t("No activity yet.")}
           </div>
         </div>
       ) : (
@@ -69,7 +71,7 @@ export function ActivityFeed({
                 <Avatar pubkey={e.agent} size={28} />
                 <div style={{ flex: 1 }}>
                   <div style={{ fontSize: 13, lineHeight: 1.4 }}>
-                    {activitySentence(e, agentName, destName)}
+                    {activitySentence(e, agentName, destName, t)}
                   </div>
                   <div
                     className="muted"
@@ -82,7 +84,7 @@ export function ActivityFeed({
                   className={`pill ${e.blocked ? "crit" : "good"}`}
                   style={{ flexShrink: 0 }}
                 >
-                  {e.blocked ? blockedReasonSentence(e.reason) : "Paid"}
+                  {e.blocked ? blockedReasonSentence(e.reason, t) : t("Paid")}
                 </span>
               </a>
             );

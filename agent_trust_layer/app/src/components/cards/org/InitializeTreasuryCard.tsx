@@ -9,16 +9,18 @@ import { useTxRunner } from "../../../hooks/useTxRunner";
 import { treasuryPda, ataFor } from "../../../lib/pda";
 import { useMint } from "../../../context/MintContext";
 import { TxResult } from "../../TxResult";
+import { useT } from "../../../i18n";
 
 export function InitializeTreasuryCard() {
   const program = useProgram();
   const { publicKey } = useWallet();
   const { mint } = useMint();
   const { loading, sig, error, run } = useTxRunner();
+  const { t } = useT();
 
   const submit = () =>
     run(async () => {
-      if (!program || !publicKey) throw new Error("Connect a wallet first.");
+      if (!program || !publicKey) throw new Error(t("Connect a wallet first."));
       const mintPk = new PublicKey(mint);
       const [treasury] = treasuryPda(publicKey);
       const treasuryAta = ataFor(mintPk, treasury, true);
@@ -39,17 +41,18 @@ export function InitializeTreasuryCard() {
 
   return (
     <div className="card">
-      <h3>Initialize treasury</h3>
+      <h3>{t("Initialize treasury")}</h3>
       <p className="card-desc">
-        Creates your org treasury PDA + its USDC ATA. One per connected wallet
-        (org authority). Uses the active test mint above.
+        {t(
+          "Creates your org treasury PDA + its USDC ATA. One per connected wallet (org authority). Uses the active test mint above.",
+        )}
       </p>
       <button
         className="btn"
         disabled={!program || loading || !mint}
         onClick={submit}
       >
-        {loading ? "Sending…" : "Initialize treasury"}
+        {loading ? t("Sending…") : t("Initialize treasury")}
       </button>
       <TxResult sig={sig} error={error} />
     </div>

@@ -15,6 +15,8 @@ A pill toggle in the header (`src/App.tsx`) switches between four views of the s
 
 Explore mode detects whether the connected RPC's on-chain IDL carries the campaign/cosigner instructions (`hasCampaigns()` in `src/lib/campaigns.ts`) and shows a "rolling out" placeholder instead of erroring if it doesn't.
 
+The UI ships in English, Brazilian Portuguese, and Spanish (`src/i18n/` — English-string-keyed dictionaries, no i18n library). The default follows the browser language; the EN/PT/ES pills in the header persist the choice in `localStorage`. On-chain identifiers, addresses, and the guide's copy-paste prompts stay in English in every locale.
+
 ## Environment setup
 
 Copy `app/.env.local.example` if present, or create `app/.env.local` directly:

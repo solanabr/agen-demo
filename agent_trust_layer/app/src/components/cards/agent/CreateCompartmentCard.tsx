@@ -20,19 +20,21 @@ import { useMint } from "../../../context/MintContext";
 import { toBaseUnits } from "../../../lib/format";
 import { TxResult } from "../../TxResult";
 import { PolicyFields } from "../PolicyFields";
+import { useT } from "../../../i18n";
 
 export function CreateCompartmentCard() {
   const program = useProgram();
   const { publicKey } = useWallet();
   const { mint } = useMint();
   const { loading, sig, error, run } = useTxRunner();
+  const { t } = useT();
   const [agentAuthority, setAgentAuthority] = useState("");
   const [initialFund, setInitialFund] = useState("0");
   const form = usePolicyForm(publicKey?.toBase58() ?? "");
 
   const submit = () =>
     run(async () => {
-      if (!program || !publicKey) throw new Error("Connect a wallet first.");
+      if (!program || !publicKey) throw new Error(t("Connect a wallet first."));
       const mintPk = new PublicKey(mint);
       const agentPk = new PublicKey(agentAuthority);
       const [treasury] = treasuryPda(publicKey);
@@ -64,13 +66,14 @@ export function CreateCompartmentCard() {
 
   return (
     <div className="card">
-      <h3>Create compartment</h3>
+      <h3>{t("Create compartment")}</h3>
       <p className="card-desc">
-        Isolated per-agent sub-vault + policy under your treasury. The agent
-        must already be registered (reputation PDA must exist).
+        {t(
+          "Isolated per-agent sub-vault + policy under your treasury. The agent must already be registered (reputation PDA must exist).",
+        )}
       </p>
       <div className="field">
-        <label>Agent authority pubkey</label>
+        <label>{t("Agent authority pubkey")}</label>
         <input
           value={agentAuthority}
           onChange={(e) => setAgentAuthority(e.target.value)}
@@ -78,7 +81,7 @@ export function CreateCompartmentCard() {
       </div>
       <PolicyFields form={form} />
       <div className="field">
-        <label>Initial fund (tokens, from treasury)</label>
+        <label>{t("Initial fund (tokens, from treasury)")}</label>
         <input
           value={initialFund}
           onChange={(e) => setInitialFund(e.target.value)}
@@ -89,7 +92,7 @@ export function CreateCompartmentCard() {
         disabled={!program || loading || !agentAuthority || !mint}
         onClick={submit}
       >
-        {loading ? "Sending…" : "Create compartment"}
+        {loading ? t("Sending…") : t("Create compartment")}
       </button>
       <TxResult sig={sig} error={error} />
     </div>

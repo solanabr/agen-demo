@@ -2,24 +2,26 @@ import { leaderboard, type EcosystemData } from "../hooks/useExplorerReads";
 import { Avatar, friendlyNameOf } from "../studio/ui/Avatar";
 import { Money } from "../studio/ui/Money";
 import { trustScore, trustLabel, trustColor } from "../lib/trustScore";
+import { useT } from "../i18n";
 
 export function Leaderboard({ data }: { data: EcosystemData }) {
   const ranked = leaderboard(data.reputations);
+  const { t } = useT();
 
   return (
     <div className="card" style={{ borderRadius: 16, padding: 20 }}>
       <h2 style={{ fontSize: 15, margin: "0 0 4px", fontWeight: 650 }}>
-        Agent leaderboard
+        {t("Agent leaderboard")}
       </h2>
       <p className="muted" style={{ fontSize: 12.5, margin: "0 0 16px" }}>
-        Every agent on the network, ranked by settled volume.
+        {t("Every agent on the network, ranked by settled volume.")}
       </p>
 
       {ranked.length === 0 ? (
         <div style={{ textAlign: "center", padding: "24px 0" }}>
           <div style={{ fontSize: 26, marginBottom: 6 }}>🏁</div>
           <div className="muted" style={{ fontSize: 13 }}>
-            No agents registered yet.
+            {t("No agents registered yet.")}
           </div>
         </div>
       ) : (
@@ -28,11 +30,11 @@ export function Leaderboard({ data }: { data: EcosystemData }) {
             <thead>
               <tr>
                 <th>#</th>
-                <th>Agent</th>
-                <th>Settled</th>
-                <th>Spends</th>
-                <th>Violations</th>
-                <th>Trust</th>
+                <th>{t("Agent")}</th>
+                <th>{t("Settled")}</th>
+                <th>{t("Spends")}</th>
+                <th>{t("Violations")}</th>
+                <th>{t("Trust")}</th>
               </tr>
             </thead>
             <tbody>
@@ -77,7 +79,7 @@ export function Leaderboard({ data }: { data: EcosystemData }) {
                           borderColor: `${trustColor(score)}55`,
                         }}
                       >
-                        {score} · {trustLabel(score)}
+                        {score} · {trustLabel(score, t)}
                       </span>
                     </td>
                   </tr>
