@@ -6,6 +6,7 @@
 <p align="center"><b>A non-custodial spend-control layer for AI agents on Solana.</b></p>
 
 <p align="center">
+  <a href="https://agen-demo-bootcamp.vercel.app"><img alt="live demo" src="https://img.shields.io/badge/demo-live-14b872?style=flat-square"></a>
   <a href="https://explorer.solana.com/address/3N9bnMAZhvZDHSzfNM6NR7mhzXsjsSJ3Rdgv8WQXQ9Xi?cluster=devnet"><img alt="devnet" src="https://img.shields.io/badge/devnet-live-14b872?style=flat-square"></a>
   <img alt="anchor" src="https://img.shields.io/badge/anchor-1.1.2-6f5bd6?style=flat-square">
   <img alt="status" src="https://img.shields.io/badge/status-unaudited%20%E2%80%94%20devnet%20only-e0a800?style=flat-square">
@@ -49,6 +50,8 @@ flowchart LR
     R -- yes --> RB["Rebate: campaign vault → compartment ATA\n(best-effort, never blocks the spend)"]
     R -- no --> Z["Rebate = 0 — spend already settled"]
 ```
+
+Live demo: **[agen-demo-bootcamp.vercel.app](https://agen-demo-bootcamp.vercel.app)** — wallet-less Explore mode, no setup needed.
 
 ## Quickstart
 

@@ -49,7 +49,7 @@ PDA-gated signing with seeds from validated account-data (never client args) →
 | INFRA-03 | High | All GitHub Actions unpinned (tags/branches, not SHAs). | Recommend: pin every `uses:` to a commit SHA. |
 | INFRA-04 | High | `cargo install --git …/anchor avm` unpinned (builds HEAD at run time). | Recommend: `--tag`/`--rev` pin. |
 | INFRA-05 | High | No top-level `permissions:` in any workflow (`GITHUB_TOKEN` gets default scope). | Recommend: `permissions: contents: read`, elevate per-job. |
-| INFRA-06 | Med | `sudo snap install surfpool` unpinned in e2e.yml. | Recommend: pinned release binary + checksum. |
+| INFRA-06 | Med | `sudo snap install surfpool` unpinned in e2e.yml. | **REMEDIATED** — `e2e.yml` now installs a pinned `surfpool` release binary (v1.5.0) instead of `snap`. |
 | INFRA-07 | Med | Transitive npm advisories (`bigint-buffer` HIGH, `uuid` MODERATE) via web3.js 1.x. | Ecosystem-wide, no clean fix; track upstream. |
 | INFRA-08 | Info | `cargo audit`: 0 CVEs, 6 unmaintained-advisory warnings in deep Solana deps. | Informational (CI treats as non-gating). |
 

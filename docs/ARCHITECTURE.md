@@ -106,6 +106,8 @@ useProgram.ts (wallet-scoped Anchor Program + a wallet-less read-only variant)
 
 `useEcosystem` is the single ecosystem-wide read: it feature-detects the campaign account namespaces on the connected program's IDL (`hasCampaigns()`) and returns an empty campaign/clip/cosigner set rather than throwing when the RPC's IDL predates the campaign feature — so Explore mode degrades gracefully instead of erroring.
 
+Explore is the landing view: `useExplorerReads.ts` and `useAuditEvents.ts` pre-seed from a baked snapshot (`src/generated/ecosystem-snapshot.json`, refreshed via `npm run snapshot`) so first paint shows real devnet numbers in well under a second, before any RPC call resolves, then hydrates live over it. The UI itself ships in English, Brazilian Portuguese, and Spanish (`src/i18n/`), with a header language switcher persisting the choice in `localStorage`; on-chain identifiers and addresses stay in English in every locale.
+
 ## Compute units
 
 Measured with LiteSVM's `compute_units_consumed` (`programs/agent_trust_layer/tests/test_cu.rs`) against the current release build (`opt-level = "s"`):

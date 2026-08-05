@@ -407,6 +407,12 @@ async function main(): Promise<void> {
         destinationAta: merchantAta,
         mint: USDC_MINT,
         tokenProgram: TOKEN_PROGRAM_ID,
+        // Trailing marketplace optionals omitted: the listing PDA's seeds depend
+        // on listing.authority (self-referential → unresolvable client-side), so
+        // pass null explicitly to mark them as None instead of letting Anchor's
+        // resolver recurse. This is the pre-marketplace approve flow.
+        listing: null,
+        cosignerFeeAta: null,
       })
       .signers([human, agent])
       .rpc();
@@ -415,6 +421,13 @@ async function main(): Promise<void> {
   }
 
   if (approveErr) {
+    // The rejection must be the on-chain period-cap check, not a client-side
+    // account-resolution error — assert the reason so a resolver regression can't
+    // masquerade as a policy rejection.
+    checkTrue(
+      "approve_spend(90) reverted with SpendCapExceeded (6010)",
+      approveErr.includes("SpendCapExceeded") || approveErr.includes("6010"),
+    );
     // Faithful record: the task's step-7 expectation does not hold on-chain.
     finding(
       "STEP 7 (task-spec): co-signed approve_spend(90) was REJECTED, not settled. " +
@@ -424,9 +437,9 @@ async function main(): Promise<void> {
         approveErr,
     );
     finding(
-      'The cap-exceeded rejection is surfaced as AtlError::Overflow ("Arithmetic overflow") from the ' +
-        "require! at approval.rs:163-171 (Anchor reports line 164) — a misleading label for a policy-limit " +
-        "violation (no SpendCapExceeded error variant exists).",
+      "The cap-exceeded rejection now surfaces as the dedicated AtlError::SpendCapExceeded (6010) at " +
+        "approval.rs:195-203 — the earlier mislabeling as AtlError::Overflow has been resolved in the " +
+        "program, so clients and auditors read cap rejections correctly.",
     );
     // Evidence: state is unchanged (no partial settlement), reputation intact.
     check(
@@ -549,6 +562,10 @@ async function main(): Promise<void> {
       destinationAta: merchantCAta,
       mint: USDC_MINT,
       tokenProgram: TOKEN_PROGRAM_ID,
+      // Trailing marketplace optionals omitted (see step 7): null → resolved as
+      // None, exercising the plain co-signed settlement path.
+      listing: null,
+      cosignerFeeAta: null,
     })
     .signers([human, agentC])
     .rpc();

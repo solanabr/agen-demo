@@ -73,12 +73,12 @@ star-namespace — `src/lib.ts` and `src/demo.ts` resolve a runtime namespace ac
 | 4 | agent_spend 40 | merchant +40, compartment 460, treasury **unchanged** 500, `total_settled` 40, `spend_count` 1, AuditEvent `blocked:false` |
 | 5 | agent_spend 60 (> max/tx 50) | no-op block: balances unchanged, `violations_blocked` 1, AuditEvent `blocked:true reason:1` |
 | 6 | agent_spend 90 (> threshold 80) | **hard error** `AboveThresholdRequiresApproval` |
-| 7 | request_human_approval(90) + approve_spend | **FINDING** (see below): co-sign rejected by period cap; state unchanged, pending stays open |
+| 7 | request_human_approval(90) + approve_spend | **FINDING** (see below): co-sign **reverts** `SpendCapExceeded` (6010); state unchanged, pending stays open |
 | 8 | within-cap co-signed approval (fresh compartment) | merchantC +90, compartmentC 110, `spend_count` 1, pending closed, AuditEvent `blocked:false` — **approval path proven working** |
 | 9 | blast radius (2nd agent/compartment) | agent B legit spend ok; agent A → B's compartment **reverts** (`ConstraintSeeds` 2006); agent A → treasury ATA as source **reverts** (`ConstraintTokenOwner` 2015); B + treasury untouched |
 | 10 | close_compartment | residual swept to treasury; compartment + policy closed; **reputation still readable** and persisted |
 
-Result: **49 passed, 0 failed, 2 findings.**
+Result: **50 passed, 0 failed, 2 findings.**
 
 ## Findings (behavior diverges from the task spec — reported, `src/` NOT modified)
 
@@ -95,11 +95,13 @@ Result: **49 passed, 0 failed, 2 findings.**
    which undercuts the feature's purpose. Step 8 demonstrates the path working when the
    window has room (0 spent + 90 ≤ 100).
 
-2. **The cap-exceeded rejection is mislabeled `AtlError::Overflow` ("Arithmetic
-   overflow").** The `require!(... <= spend_cap_per_period, AtlError::Overflow)` at
-   `approval.rs:163-171` reports a legitimate policy-limit violation as an arithmetic
-   overflow. There is no dedicated `SpendCapExceeded` variant, so clients and auditors
-   will misread cap rejections as an arithmetic bug. (Same pattern would apply if the
-   agent_spend cap path ever returned a hard error, but there it is a recorded no-op.)
+2. **(Resolved) The cap-exceeded rejection now uses a dedicated `SpendCapExceeded`
+   variant.** Earlier the `require!(... <= spend_cap_per_period, ...)` reported the
+   policy-limit violation as `AtlError::Overflow` ("Arithmetic overflow"), which clients
+   and auditors would misread as an arithmetic bug. The program now throws
+   `AtlError::SpendCapExceeded` (6010, "Spend would exceed the rolling period cap") at
+   `approval.rs:195-203`, so cap rejections read correctly. The demo asserts this exact
+   error in step 7.
 
-Neither finding was fixed here — `programs/**` is owned by other agents.
+Finding 1 is a design question for the program owners; finding 2 has been resolved in
+`programs/**`.

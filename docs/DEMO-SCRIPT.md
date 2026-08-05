@@ -4,7 +4,7 @@ Target: 3–4 minutes. One take per section is fine; cut between sections. Recor
 
 ## Prep (before hitting record)
 
-- [ ] Deploy the app (or `npm run dev`) and open it in a clean browser profile. Load **Explore** once so the devnet reads are warm.
+- [ ] Open the live demo (`https://agen-demo-bootcamp.vercel.app`) or `npm run dev` in a clean browser profile. **Explore** is the landing view and paints a baked snapshot instantly — no warm-up needed — but load it once beforehand to confirm the live hydration comes in cleanly on your network.
 - [ ] Open two spare tabs: the program on Solana Explorer (`3N9bnMAZhvZDHSzfNM6NR7mhzXsjsSJ3Rdgv8WQXQ9Xi`, devnet) and one seeded transaction (grab any `agent_spend_sponsored` signature from a campaign's recent activity).
 - [ ] Do one full Studio dry-run with your own wallet BEFORE recording: Devnet Setup → paste the seeded test mint `n2TaMtQvEAA6irTSP3FBn2VvkuhisgxVYEDHf7VxXXt` → initialize treasury → deposit → create one agent with a small allowance (e.g. cap 100 / per-tx 25 / threshold 50). This warms every account so nothing stalls on camera.
 - [ ] Know your three demo numbers in advance: a spend that settles (e.g. 10), one that gets blocked (e.g. 40 > per-tx 25), one that needs approval (e.g. 60 > threshold 50).
