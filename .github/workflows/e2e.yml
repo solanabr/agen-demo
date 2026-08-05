@@ -69,12 +69,15 @@ jobs:
           avm use "${ANCHOR_VERSION}"
 
       - name: Install Surfpool CLI
-        # snap ships surfpool for Linux; --classic is the fallback confinement.
-        # Known-unpinned (audit INFRA-06, accepted): this job is non-gating and
-        # nightly-only. To pin, swap for a checksummed release-binary download
-        # from https://github.com/txtx/surfpool/releases.
+        # Pinned release binary (closes audit INFRA-06). The snap channel lags
+        # far behind (0.9.x) and its --version exits non-zero.
+        env:
+          SURFPOOL_VERSION: v1.5.0
         run: |
-          sudo snap install surfpool || sudo snap install surfpool --classic
+          curl -sSfL -o /tmp/surfpool.tar.gz \
+            "https://github.com/txtx/surfpool/releases/download/${SURFPOOL_VERSION}/surfpool-linux-x64.tar.gz"
+          tar -xzf /tmp/surfpool.tar.gz -C /tmp
+          sudo install -m 0755 /tmp/surfpool /usr/local/bin/surfpool
           surfpool --version
 
       - name: Build program & sync program id (reproducible, no committed keys)
