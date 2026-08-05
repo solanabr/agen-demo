@@ -59,6 +59,10 @@ jobs:
           echo "$HOME/.local/share/solana/install/active_release/bin" >> "$GITHUB_PATH"
 
       - name: Install Anchor ${{ env.ANCHOR_VERSION }} via AVM
+        # RUSTUP_TOOLCHAIN=stable: the repo's rust-toolchain.toml pins 1.89 for
+        # the program build, but avm/anchor-cli deps require a newer rustc.
+        env:
+          RUSTUP_TOOLCHAIN: stable
         run: |
           cargo install --git https://github.com/coral-xyz/anchor --tag "v${ANCHOR_VERSION}" avm --locked --force
           avm install "${ANCHOR_VERSION}"
