@@ -42,3 +42,4 @@ agent_trust_layer/deploy-artifacts/*.so
 
 # Devnet seed-script state (derived addresses, local only)
 agent_trust_layer/scripts/.seed-state.json
+.vercel

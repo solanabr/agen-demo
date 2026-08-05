@@ -4,7 +4,7 @@
 // Usage:
 //   node scripts/test-spending-cap.mjs [path/to/agent-keypair.json]
 //
-// Defaults to /Users/azrael/Developer/GigaClaude/demo-thu/agent1.json
+// Defaults to the repo-root agent1.json (gitignored)
 //
 // This script resolves imports against ../app/node_modules and the IDL at
 // ../app/src/idl/agent_trust_layer.idl.json, so it must remain physically inside
@@ -58,8 +58,7 @@ const DEPLOYER_KEYPAIR_PATH = path.resolve(
   __dirname,
   "../keys/deployer.json"
 );
-const DEFAULT_AGENT_KEYPAIR_PATH =
-  "/Users/azrael/Developer/GigaClaude/demo-thu/agent1.json";
+const DEFAULT_AGENT_KEYPAIR_PATH = path.resolve(__dirname, "../../agent1.json");
 
 const USDC = (n) => new BN(n).mul(new BN(1_000_000)); // 6 decimals
 

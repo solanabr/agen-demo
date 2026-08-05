@@ -1,17 +1,28 @@
 import { chromium } from "playwright-core";
+import os from "node:os";
+import path from "node:path";
+import { fileURLToPath } from "node:url";
 
+const __dirname = path.dirname(fileURLToPath(import.meta.url));
+const brandDir = path.resolve(__dirname, "../../../brand");
+
+// Chromium: CHROMIUM_PATH env override, else Playwright's browser cache.
 const EXEC =
-  "/Users/azrael/Library/Caches/ms-playwright/chromium-1228/chrome-mac-arm64/Google Chrome for Testing.app/Contents/MacOS/Google Chrome for Testing";
+  process.env.CHROMIUM_PATH ??
+  path.join(
+    os.homedir(),
+    "Library/Caches/ms-playwright/chromium-1228/chrome-mac-arm64/Google Chrome for Testing.app/Contents/MacOS/Google Chrome for Testing",
+  );
 
 // [input.html, output.pdf] pairs
 const JOBS = [
   [
-    "file:///Users/azrael/Developer/GigaClaude/demo-thu/brand/agen-brand-guide.html",
-    "/Users/azrael/Developer/GigaClaude/demo-thu/brand/agen-brand-guide.pdf",
+    `file://${path.join(brandDir, "agen-brand-guide.html")}`,
+    path.join(brandDir, "agen-brand-guide.pdf"),
   ],
   [
-    "file:///Users/azrael/Developer/GigaClaude/demo-thu/brand/agen-landing.html",
-    "/Users/azrael/Developer/GigaClaude/demo-thu/brand/agen-landing.pdf",
+    `file://${path.join(brandDir, "agen-landing.html")}`,
+    path.join(brandDir, "agen-landing.pdf"),
   ],
 ];
 

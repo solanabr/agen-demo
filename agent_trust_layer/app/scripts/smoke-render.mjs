@@ -2,10 +2,16 @@
 // asserts the app mounted with zero console/page errors. This is what would have
 // caught a Buffer-polyfill-style runtime crash that a type-check + build cannot see.
 import { chromium } from "playwright-core";
+import os from "node:os";
+import path from "node:path";
 
 const URL = process.env.SMOKE_URL ?? "http://localhost:5174/";
 const CHROMIUM_PATH =
-  "/Users/azrael/Library/Caches/ms-playwright/chromium-1228/chrome-mac-arm64/Google Chrome for Testing.app/Contents/MacOS/Google Chrome for Testing";
+  process.env.CHROMIUM_PATH ??
+  path.join(
+    os.homedir(),
+    "Library/Caches/ms-playwright/chromium-1228/chrome-mac-arm64/Google Chrome for Testing.app/Contents/MacOS/Google Chrome for Testing",
+  );
 
 const consoleErrors = [];
 const pageErrors = [];
